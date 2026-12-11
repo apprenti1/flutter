@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// Les spots, commentaires et notes sont écrits uniquement par l'API (Admin SDK,
+// qui n'est pas soumis à ces règles). L'app ne peut que les lire.
+// L'utilisateur gère lui-même son profil et ses favoris.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /spots/{spotId} {
+      allow read: if signedIn();
+      allow write: if false;
+
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow write: if false;
+      }
+
+      match /ratings/{uid} {
+        allow read: if signedIn();
+        allow write: if false;
+      }
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'bio', 'avatarUrl', 'language', 'themeMode', 'createdAt'])
+        && request.resource.data.get('displayName', '') is string
+        && request.resource.data.get('displayName', '').size() <= 50
+        && request.resource.data.get('bio', '') is string
+        && request.resource.data.get('bio', '').size() <= 300;
+      allow delete: if false;
+
+      match /favorites/{spotId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+  }
+}
