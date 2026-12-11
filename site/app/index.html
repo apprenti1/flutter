@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpotShare · Télécharger</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../">← SpotShare</a>
+  <h1>Télécharger <span>SpotShare</span></h1>
+  <p class="lead" id="version">Chargement…</p>
+  <div class="grid">
+    <div class="card"><h2>Android</h2><p>Fichier APK à installer sur le téléphone (autoriser les sources inconnues).</p><a class="btn off" data-file="android">Non publiée</a></div>
+    <div class="card"><h2>Windows</h2><p>Archive ZIP : décompresser puis lancer <code>spotshare.exe</code>.</p><a class="btn off" data-file="windows">Non publiée</a></div>
+    <div class="card"><h2>iOS</h2><p>Apple n'autorise pas l'installation par téléchargement sans compte développeur payant. L'app s'installe depuis un Mac avec Xcode sur un iPhone branché.</p></div>
+  </div>
+</main>
+<script>
+  // versions.json décrit les fichiers publiés, par exemple :
+  // { "version": "1.0.0", "date": "2026-12-20", "files": { "android": "spotshare-1.0.0.apk", "windows": "spotshare-1.0.0-windows.zip" } }
+  fetch('versions.json', { cache: 'no-store' })
+    .then((r) => r.json())
+    .then((info) => {
+      document.getElementById('version').textContent = info.version
+        ? `Version ${info.version} du ${info.date}`
+        : 'Aucune version publiée pour le moment.';
+      for (const [platform, file] of Object.entries(info.files || {})) {
+        const btn = document.querySelector(`[data-file="${platform}"]`);
+        if (!btn || !file) continue;
+        btn.href = file;
+        btn.textContent = 'Télécharger';
+        btn.classList.remove('off');
+        btn.setAttribute('download', '');
+      }
+    })
+    .catch(() => { document.getElementById('version').textContent = 'Aucune version publiée pour le moment.'; });
+</script>
+</body>
+</html>

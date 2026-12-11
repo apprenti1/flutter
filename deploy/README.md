@@ -1,0 +1,41 @@
+# Déploiement sur hainu.fr
+
+Tout est servi par le nginx du site principal `hainu.fr`, sous `/spotshare/`, sans sous-domaine :
+
+| URL | Contenu | Sur le serveur |
+|---|---|---|
+| https://hainu.fr/spotshare/ | page d'accueil du projet | `/var/www/spotshare/index.html` (source : `site/`) |
+| https://hainu.fr/spotshare/api/ | API FastAPI (reverse proxy vers `127.0.0.1:8010`) | `/opt/spotshare-api` (source : `server/`) |
+| https://hainu.fr/spotshare/maquette/ | maquettes HTML | `/var/www/spotshare/maquette/` (source : `maquettes/`) |
+| https://hainu.fr/spotshare/app/ | téléchargements Android et Windows | `/var/www/spotshare/app/` (source : `site/app/`) |
+| https://hainu.fr/spotshare/webapp/ | version web Flutter | `/var/www/spotshare/webapp/` |
+
+## Configuration nginx
+
+`nginx-spotshare.conf` est copié dans `/etc/nginx/snippets/spotshare.conf`, puis inclus dans le bloc `server` de `/etc/nginx/sites-available/default` avec `include snippets/spotshare.conf;`.
+
+Un nom de domaine n'a pas besoin d'un port à lui. nginx écoute une seule fois les ports 80 et 443, puis choisit le bloc `server` selon le nom demandé par le navigateur (en-tête `Host`, et SNI en HTTPS). Ici, on reste dans le bloc de `hainu.fr` et on aiguille selon le chemin (`location`).
+
+## Mettre à jour (depuis la racine du dépôt, en Git Bash)
+
+Les maquettes et les pages statiques :
+
+```bash
+tar -czf - -C maquettes index.html mobile.html desktop.html admin.html assets \
+  | ssh root@hainu.fr 'tar -xzf - -C /var/www/spotshare/maquette && chown -R www-data: /var/www/spotshare'
+tar -czf - -C site . | ssh root@hainu.fr 'tar -xzf - -C /var/www/spotshare && chown -R www-data: /var/www/spotshare'
+```
+
+L'API : voir `server/README.md`.
+
+Publier une version de l'app :
+
+1. Copier le fichier dans `/var/www/spotshare/app/` (par exemple `spotshare-1.0.0.apk`).
+2. Remplir `versions.json` dans le même dossier : `{ "version": "1.0.0", "date": "2026-12-20", "files": { "android": "spotshare-1.0.0.apk", "windows": "spotshare-1.0.0-windows.zip" } }`.
+
+La web app Flutter :
+
+```bash
+flutter build web --base-href /spotshare/webapp/
+tar -czf - -C build/web . | ssh root@hainu.fr 'rm -rf /var/www/spotshare/webapp/* && tar -xzf - -C /var/www/spotshare/webapp && chown -R www-data: /var/www/spotshare'
+```

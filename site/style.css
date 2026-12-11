@@ -1,0 +1,18 @@
+/* Style commun des pages statiques SpotShare (accueil, téléchargements, web app) */
+:root { --bg: #fafafa; --card: #fff; --fg: #111; --muted: #6b7280; --line: #e5e7eb; --primary: #0095f6; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b0b0c; --card: #161618; --fg: #f3f4f6; --muted: #9ca3af; --line: #2a2a2e; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+main { max-width: 880px; margin: 0 auto; padding: 48px 20px; }
+h1 { font-size: 40px; margin: 0 0 4px; letter-spacing: -.5px; }
+h1 span { background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af, #515bd4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--muted); margin: 0 0 32px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: inherit; text-decoration: none; }
+a.card:hover { border-color: var(--primary); }
+.card h2 { font-size: 18px; margin: 0 0 6px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+.btn { display: inline-block; margin-top: 14px; padding: 9px 16px; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 600; text-decoration: none; font-size: 14px; }
+.btn.off { background: var(--line); color: var(--muted); pointer-events: none; }
+code { font-size: 13px; background: var(--line); padding: 2px 6px; border-radius: 6px; }
+.back { display: inline-block; margin-bottom: 24px; color: var(--muted); text-decoration: none; font-size: 14px; }
