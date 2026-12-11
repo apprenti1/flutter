@@ -1,0 +1,14 @@
+# Ancien squelette Flutter généré par IA, archivé volontairement (non versionné)
+_archive/
+
+# Secrets et fichiers locaux (voir aussi server/.gitignore)
+.env
+service-account.json
+*.jks
+*.keystore
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
