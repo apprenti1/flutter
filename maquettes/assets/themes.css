@@ -1,0 +1,94 @@
+/*
+ * Thèmes SpotShare : chaque couleur est un triplet RGB "R G B" pour que
+ * Tailwind puisse appliquer l'opacité (ex. bg-primary/20).
+ *
+ * Deux réglages indépendants sur <html> :
+ *   data-mode  = light | dark      (clair / sombre)
+ *   data-theme = sunset | vinyl | ghost | ocean | grape  (palette de couleurs)
+ */
+
+/* ---------- Neutres : mode clair (défaut) ----------
+   [data-mode="light"] permet aussi de forcer le clair sur un bloc
+   à l'intérieur d'une page sombre (aperçus de thèmes). */
+:root, [data-mode="light"] {
+  --bg: 255 255 255;
+  --surface: 250 250 250;
+  --surface-2: 239 239 239;
+  --fg: 0 0 0;
+  --muted: 115 115 115;
+  --line: 219 219 219;
+  --like: 255 48 64;
+  --star: 255 184 0;
+  color-scheme: light;
+}
+
+/* ---------- Neutres : mode sombre ---------- */
+[data-mode="dark"] {
+  --bg: 0 0 0;
+  --surface: 18 18 18;
+  --surface-2: 38 38 38;
+  --fg: 245 245 245;
+  --muted: 168 168 168;
+  --line: 38 38 38;
+  color-scheme: dark;
+}
+
+/* ---------- Palettes ---------- */
+
+/* Sunset (défaut) : bleu d'action + dégradé orange/rose des stories */
+:root, [data-theme="sunset"] {
+  --primary: 0 149 246;
+  --on-primary: 255 255 255;
+  --ring: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+/* Vinyl : vert vif sur noir profond (ambiance lecteur de musique) */
+[data-theme="vinyl"] {
+  --primary: 30 215 96;
+  --on-primary: 0 0 0;
+  --ring: linear-gradient(45deg, #1ed760, #169c46, #1ed760);
+}
+[data-theme="vinyl"][data-mode="dark"] {
+  --bg: 18 18 18;
+  --surface: 24 24 24;
+  --surface-2: 40 40 40;
+  --line: 40 40 40;
+}
+
+/* Ghost : jaune électrique, très contrasté (ambiance messagerie photo) */
+[data-theme="ghost"] {
+  --primary: 255 252 0;
+  --on-primary: 0 0 0;
+  --ring: linear-gradient(45deg, #fffc00, #ffd000, #ff9f00);
+}
+[data-theme="ghost"][data-mode="light"] {
+  --primary: 234 200 0; /* jaune un peu plus soutenu pour rester lisible sur blanc */
+}
+
+/* Ocean : bleu ciel, sobre (ambiance microblog) */
+[data-theme="ocean"] {
+  --primary: 29 155 240;
+  --on-primary: 255 255 255;
+  --ring: linear-gradient(45deg, #1d9bf0, #00c2ff, #6ad8ff);
+}
+[data-theme="ocean"][data-mode="dark"] {
+  --bg: 21 32 43;
+  --surface: 25 39 52;
+  --surface-2: 34 48 63;
+  --line: 56 68 77;
+}
+
+/* Grape : violet / rose */
+[data-theme="grape"] {
+  --primary: 139 92 246;
+  --on-primary: 255 255 255;
+  --ring: linear-gradient(45deg, #8b5cf6, #d946ef, #f472b6);
+}
+
+/* ---------- Utilitaires partagés ---------- */
+.story-ring { background: var(--ring); padding: 2px; border-radius: 9999px; }
+.story-ring > * { border: 2px solid rgb(var(--bg)); border-radius: 9999px; }
+.text-ring { background: var(--ring); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+html { transition: background-color .25s ease, color .25s ease; }
