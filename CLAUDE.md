@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Repo layout:
 - `server/`: Python **FastAPI** API, self-hosted on the user's Debian server behind HTTPS at `https://hainu.fr/spotshare/api/` (path-based reverse proxy, no subdomain)
 - `firestore.rules`: Firestore security rules
-- `app/` (not created yet): the Flutter app, which **the user writes by hand to learn Flutter**. Do not write or generate Flutter code unless explicitly asked, and then one small part at a time, explained so they can redo and defend it. One project for Android, iOS, tablet and desktop, back-office included (role-gated `/admin` routes). Flutter 3.50: Material is imported from `package:material_ui/material_ui.dart`.
+- `app/`: the Flutter app (blank `flutter create` project, package `spotshare`, org `fr.hainu`), which **the user writes by hand to learn Flutter**. Do not write or generate Flutter code unless explicitly asked, and then one small part at a time, explained so they can redo and defend it. One project for Android, iOS, tablet and desktop, back-office included (role-gated `/admin` routes). Flutter 3.50: Material is imported from `package:material_ui/material_ui.dart`.
 - `_archive/app-genere/`: an earlier AI-generated Flutter scaffold, archived on purpose. Not to be reused or restored.
 - `maquettes/`: HTML mockups (`mobile.html`, `desktop.html`, `admin.html`, spec in `BRIEF.md`), served with `python -m http.server 8765 --bind 127.0.0.1` from that folder.
 - `docs/README.md`: business rules (rule IDs, test vectors, decisions).
@@ -51,7 +51,7 @@ API (from `server/`):
 - `uvicorn main:app --reload`: runs on http://localhost:8000, with interactive docs at `/docs`
 - Deployment on Debian (systemd + nginx): see `server/README.md`
 
-Flutter (once the user has created the project):
+Flutter (from `app/`):
 - `flutter pub get`, `flutter run`, `flutter analyze`
 - `flutter test`, `flutter test test/path/to_test.dart`, or add `--plain-name "name"` to run a single test
 - `flutter gen-l10n`; `dart run build_runner build --delete-conflicting-outputs` if codegen is used
