@@ -17,6 +17,7 @@ Repo layout:
 Toolchain on this PC: Flutter at `~/dev/flutter`, JDK 17 at `~/dev/jdk-17` and Android SDK at `~/dev/android-sdk`. The PC sits behind the corporate proxy `proxy-web.cnamts.fr:3128`, and Gradle is configured for it in `~/.gradle/gradle.properties`.
 
 Deployed on `hainu.fr` under `/spotshare/` (nginx snippet `deploy/nginx-spotshare.conf` → `/etc/nginx/snippets/spotshare.conf`, included in the `default` site): `/spotshare/api/` (API, code in `/opt/spotshare-api`), `/spotshare/maquette/`, `/spotshare/app/` (downloads), `/spotshare/webapp/` (Flutter web build, `--base-href /spotshare/webapp/`). Static files live in `/var/www/spotshare/` (sources: `site/` and `maquettes/`).
+- The repo is cloned on the server in `/opt/spotshare`. After a push, `ssh root@hainu.fr 'sh /opt/spotshare/deploy/update.sh'` pulls and copies `site/`, `maquettes/` and `server/` into place, then restarts the API (it never touches `.env`, `service-account.json`, `.venv`, `uploads/`, `versions.json` or the web app)
 - systemd unit `spotshare-api`, uvicorn on `127.0.0.1:8010` (port 8000 is taken by another app)
 - uvicorn runs with `--root-path /spotshare/api`; certificate is the main `hainu.fr` one
 - SSH: `ssh -i ~/.ssh/spotshare_ed25519 root@hainu.fr`. The server runs fail2ban, so never retry failed logins in a loop.
