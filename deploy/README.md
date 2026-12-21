@@ -16,17 +16,15 @@ Tout est servi par le nginx du site principal `hainu.fr`, sous `/spotshare/`, sa
 
 Un nom de domaine n'a pas besoin d'un port à lui. nginx écoute une seule fois les ports 80 et 443, puis choisit le bloc `server` selon le nom demandé par le navigateur (en-tête `Host`, et SNI en HTTPS). Ici, on reste dans le bloc de `hainu.fr` et on aiguille selon le chemin (`location`).
 
-## Mettre à jour (depuis la racine du dépôt, en Git Bash)
+## Mettre à jour
 
-Les maquettes et les pages statiques :
+Le dépôt GitHub est cloné sur le serveur dans `/opt/spotshare`. Après un `git push`, une seule commande sur le serveur met tout à jour : elle fait `git pull`, puis copie les pages statiques, les maquettes et le code de l'API, et redémarre l'API.
 
 ```bash
-tar -czf - -C maquettes index.html mobile.html desktop.html admin.html assets \
-  | ssh root@hainu.fr 'tar -xzf - -C /var/www/spotshare/maquette && chown -R www-data: /var/www/spotshare'
-tar -czf - -C site . | ssh root@hainu.fr 'tar -xzf - -C /var/www/spotshare && chown -R www-data: /var/www/spotshare'
+ssh root@hainu.fr 'sh /opt/spotshare/deploy/update.sh'
 ```
 
-L'API : voir `server/README.md`.
+Le script ne touche pas à `.env`, `service-account.json`, `.venv`, aux photos envoyées (`uploads/`), à `versions.json` ni à la web app.
 
 Publier une version de l'app :
 
