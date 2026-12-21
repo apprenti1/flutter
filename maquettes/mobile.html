@@ -865,11 +865,11 @@ const badgeHtml = (n, cls) => (n ? `<span class="badge absolute ${cls}">${n > 9 
 
 function renderTabbar() {
   const nav = $('#tabbar');
-  nav.innerHTML = `<div class="flex h-[52px]">${TABS.map((tab) => {
+  nav.innerHTML = `<div class="flex px-1 pt-2 pb-2">${TABS.map((tab) => {
     const on = tab.id === state.tab;
     let inner;
-    inner = `<span class="relative">${icon(on ? tab.icon : `${tab.icon}-outline`, 'text-[26px]')}${tab.id === 'messages' ? badgeHtml(unreadConvs(), '-top-1.5 -right-3') : ''}</span>`;
-    return `<button data-action="tab" data-tab="${tab.id}" aria-label="${t(tab.label)}" ${on ? 'aria-current="page"' : ''} class="press flex-1 flex flex-col items-center justify-center gap-0.5">${inner}<span class="text-[10px] ${on ? 'font-semibold' : 'text-muted'}">${t(tab.label)}</span></button>`;
+    inner = `<span class="relative flex">${icon(on ? tab.icon : `${tab.icon}-outline`, 'text-[25px] block')}${tab.id === 'messages' ? badgeHtml(unreadConvs(), '-top-1.5 -right-3') : ''}</span>`;
+    return `<button data-action="tab" data-tab="${tab.id}" aria-label="${t(tab.label)}" ${on ? 'aria-current="page"' : ''} class="press flex-1 flex flex-col items-center justify-center gap-[3px] min-h-[44px]">${inner}<span class="text-[10px] leading-none ${on ? 'font-semibold' : 'text-muted'}">${t(tab.label)}</span></button>`;
   }).join('')}</div>`;
 }
 
