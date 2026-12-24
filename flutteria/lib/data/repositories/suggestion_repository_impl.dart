@@ -3,17 +3,25 @@ import '../../domain/entities/entities.dart';
 import '../../domain/repositories/suggestion_repository.dart';
 import '../datasources/collections.dart';
 
-/// TODO(zone B pour `submit`, zone G pour `watchAll`) : implémenter
-/// (`POST /spots/{id}/suggestions`, lecture `editSuggestions` avec `ModerationDto.suggestion`).
+/// Propositions de modification d'un spot.
+/// `submit` : zone B (page Spot) ; `watchAll` : zone G (back-office).
 class SuggestionRepositoryImpl implements SuggestionRepository {
   SuggestionRepositoryImpl(this.col, this.api);
 
   final Collections col;
   final ApiClient api;
 
+  /// `POST /spots/{id}/suggestions` → 201 `{id}`.
+  /// 400 (l'utilisateur peut modifier lui-même) et 409 (une proposition est
+  /// déjà en attente, ou spot fusionné) remontent en `Failure` typées.
   @override
-  Future<String> submit(String spotId, Map<String, dynamic> changes, String reason) =>
-      throw UnimplementedError('Zone B : SuggestionRepository.submit');
+  Future<String> submit(String spotId, Map<String, dynamic> changes, String reason) async {
+    final json = await api.post(
+      '/spots/$spotId/suggestions',
+      body: {'changes': changes, 'reason': reason.trim()},
+    );
+    return (json is Map ? json['id'] as String? : null) ?? '';
+  }
 
   @override
   Stream<List<EditSuggestion>> watchAll({SuggestionStatus? status}) =>
