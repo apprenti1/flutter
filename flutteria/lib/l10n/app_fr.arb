@@ -1176,5 +1176,127 @@
     }
   },
   "settingsLogoutBody": "Vous devrez vous reconnecter pour publier et voir vos messages.",
-  "settingsVersion": "Version 1.0"
+  "settingsVersion": "Version 1.0",
+  "messagesUnreadCount": "{n} non lu(s)",
+  "@messagesUnreadCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "messagesNew": "Nouveau message",
+  "messagesSearchHint": "Rechercher une conversation",
+  "messagesNoResult": "Aucune conversation trouvée.",
+  "messagesEmptyList": "Aucune conversation pour le moment. Écrivez à quelqu'un !",
+  "messagesYouPrefix": "Vous : ",
+  "messagesSenderPrefix": "{name} : ",
+  "@messagesSenderPrefix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "messagesSharedSpot": "a partagé un spot",
+  "messagesSharedPost": "a partagé un post",
+  "messagesStartConversation": "Démarrez la conversation",
+  "messagesNewGroup": "Nouveau groupe",
+  "messagesListTitle": "Messages",
+  "messagesEmptyPaneTitle": "Vos messages",
+  "messagesEmptyPaneText": "Envoyez des messages privés, des spots et des posts à vos amis ou à un groupe.",
+  "messagesSendMessage": "Envoyer un message",
+  "convMembers": "{n} participants",
+  "@convMembers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "convOnSpotShare": "Sur SpotShare",
+  "convInfo": "Informations",
+  "convViewProfile": "Voir le profil",
+  "convLeave": "Quitter le groupe",
+  "convLeaveConfirmTitle": "Quitter « {name} » ?",
+  "@convLeaveConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "convLeaveConfirmBody": "Vous ne recevrez plus les messages de ce groupe.",
+  "convLeft": "Vous avez quitté le groupe",
+  "convYouShort": "vous",
+  "convNotFound": "Cette conversation n'existe pas ou vous n'en faites plus partie.",
+  "convSearchPeople": "Rechercher des personnes",
+  "convTo": "À :",
+  "convGroupName": "Nom du groupe",
+  "convGroupNameHint": "ex. Brunch du dimanche 🥐",
+  "convGroupHint": "Plusieurs personnes : donnez un nom au groupe.",
+  "convPickPeople": "Choisissez au moins une personne",
+  "convGroupNeedsName": "Donnez un nom au groupe",
+  "convCreateGroup": "Créer le groupe",
+  "convChatWith": "Discuter avec {name}",
+  "@convChatWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "convTooMany": "20 participants au maximum",
+  "convNameTooLong": "50 caractères maximum",
+  "convGroupCreated": "Groupe « {name} » créé",
+  "@convGroupCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "convNoPeople": "Aucune personne trouvée.",
+  "convRemovePerson": "Retirer {name}",
+  "@convRemovePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPlaceholder": "Votre message…",
+  "chatSendEmoji": "Envoyer {emoji}",
+  "@chatSendEmoji": {
+    "placeholders": {
+      "emoji": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSent": "Envoyé",
+  "chatSeen": "Vu",
+  "chatSeenBy": "Vu par {n}",
+  "@chatSeenBy": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "chatSpotLabel": "Spot",
+  "chatOpenSpot": "Ouvrir le spot",
+  "chatOpenPost": "Voir le post",
+  "chatUnavailable": "Ce contenu n'est plus disponible",
+  "chatSendFailed": "Message non envoyé : {reason}",
+  "@chatSendFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLoadOlder": "Messages plus anciens",
+  "chatEmoji": "Emoji",
+  "chatSendHeart": "Envoyer un cœur"
 }
