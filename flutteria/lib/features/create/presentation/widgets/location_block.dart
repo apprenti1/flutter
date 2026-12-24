@@ -149,7 +149,11 @@ class _PickedLocationCard extends ConsumerWidget {
               foregroundColor: colors.onPrimary,
               child: Icon(location.fromGps ? Icons.navigation : Icons.location_on),
             ),
-            title: Text(location.label, maxLines: 2, overflow: TextOverflow.ellipsis),
+            title: Text(
+              location.label.isEmpty ? l10n.createUseGps : location.label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Text(
               location.approximate
                   ? l10n.createGpsApprox

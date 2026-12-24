@@ -291,7 +291,7 @@ class CreatePostNotifier extends Notifier<CreateState> {
     final location = await ref.read(currentLocationProvider.future);
     if (!ref.mounted) return;
     final p = location.position;
-    var label = '${p.lat.toStringAsFixed(4)}, ${p.lng.toStringAsFixed(4)}';
+    var label = ''; // sans adresse lisible, l'écran affiche « Ma position (GPS) »
     try {
       final place = await ref.read(geocodeRepositoryProvider).reverse(p, lang: lang);
       if (place != null && place.label.isNotEmpty) label = place.label;
