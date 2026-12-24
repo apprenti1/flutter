@@ -808,6 +808,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Position invalide'**
   String get errorInvalidLocation;
+
+  /// No description provided for @authGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get authGoogle;
+
+  /// No description provided for @authOr.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get authOr;
+
+  /// No description provided for @authErrorCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion annulée'**
+  String get authErrorCancelled;
 }
 
 class _AppLocalizationsDelegate

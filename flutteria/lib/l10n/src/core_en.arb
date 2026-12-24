@@ -118,5 +118,8 @@
   "errorInvalidHandle": "3 to 30 characters: lowercase letters, digits, . and _",
   "errorTooManyTags": "{max} tags maximum",
   "errorTagTooLong": "{max} characters maximum per tag",
-  "errorInvalidLocation": "Invalid location"
+  "errorInvalidLocation": "Invalid location",
+  "authGoogle": "Continue with Google",
+  "authOr": "or",
+  "authErrorCancelled": "Sign-in cancelled"
 }

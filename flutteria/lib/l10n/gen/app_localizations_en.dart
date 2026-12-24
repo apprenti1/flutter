@@ -418,4 +418,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorInvalidLocation => 'Invalid location';
+
+  @override
+  String get authGoogle => 'Continue with Google';
+
+  @override
+  String get authOr => 'or';
+
+  @override
+  String get authErrorCancelled => 'Sign-in cancelled';
 }

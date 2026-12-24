@@ -25,6 +25,8 @@ class AuthController extends Notifier<AsyncValue<void>> {
     ),
   );
 
+  Future<void> signInWithGoogle() => _run(() => ref.read(authRepositoryProvider).signInWithGoogle());
+
   Future<void> _run(Future<void> Function() action) async {
     state = const AsyncLoading();
     // AsyncValue.guard transforme une exception en AsyncError.

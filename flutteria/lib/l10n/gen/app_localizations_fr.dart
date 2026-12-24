@@ -419,4 +419,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorInvalidLocation => 'Position invalide';
+
+  @override
+  String get authGoogle => 'Continuer avec Google';
+
+  @override
+  String get authOr => 'ou';
+
+  @override
+  String get authErrorCancelled => 'Connexion annulée';
 }

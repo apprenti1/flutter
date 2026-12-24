@@ -26,6 +26,7 @@ String failureMessage(AppLocalizations l10n, Object error) {
       AuthErrorCode.weakPassword => l10n.authErrorWeakPassword,
       AuthErrorCode.invalidEmail => l10n.authErrorInvalidEmail,
       AuthErrorCode.tooManyRequests => l10n.authErrorTooManyRequests,
+      AuthErrorCode.cancelled => l10n.authErrorCancelled,
     },
     UnknownFailure() => l10n.errorUnknown,
   };

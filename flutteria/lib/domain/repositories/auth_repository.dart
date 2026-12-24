@@ -1,4 +1,4 @@
-/// Authentification e-mail + mot de passe (Firebase Auth).
+/// Authentification Firebase : e-mail + mot de passe, ou Google (OAuth).
 abstract interface class AuthRepository {
   /// uid de l'utilisateur connecté, `null` si déconnecté.
   Stream<String?> watchUid();
@@ -13,6 +13,9 @@ abstract interface class AuthRepository {
     required String password,
     required String displayName,
   });
+
+  /// Connexion OAuth avec un compte Google ; crée le profil s'il n'existe pas.
+  Future<void> signInWithGoogle();
 
   Future<void> signOut();
 }

@@ -71,7 +71,7 @@ final class ServerFailure extends Failure {
 }
 
 /// Erreurs de Firebase Auth traduites (AUTH-14).
-enum AuthErrorCode { invalidCredentials, emailAlreadyInUse, weakPassword, invalidEmail, tooManyRequests }
+enum AuthErrorCode { invalidCredentials, emailAlreadyInUse, weakPassword, invalidEmail, tooManyRequests, cancelled }
 
 /// Échec de connexion ou d'inscription.
 final class AuthFailure extends Failure {
