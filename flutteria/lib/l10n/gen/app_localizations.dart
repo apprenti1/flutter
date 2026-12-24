@@ -808,6 +808,318 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Position invalide'**
   String get errorInvalidLocation;
+
+  /// No description provided for @messagesUnreadCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} non lu(s)'**
+  String messagesUnreadCount(int n);
+
+  /// No description provided for @messagesNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau message'**
+  String get messagesNew;
+
+  /// No description provided for @messagesSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une conversation'**
+  String get messagesSearchHint;
+
+  /// No description provided for @messagesNoResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune conversation trouvée.'**
+  String get messagesNoResult;
+
+  /// No description provided for @messagesEmptyList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune conversation pour le moment. Écrivez à quelqu\'un !'**
+  String get messagesEmptyList;
+
+  /// No description provided for @messagesYouPrefix.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous : '**
+  String get messagesYouPrefix;
+
+  /// No description provided for @messagesSenderPrefix.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} : '**
+  String messagesSenderPrefix(String name);
+
+  /// No description provided for @messagesSharedSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'a partagé un spot'**
+  String get messagesSharedSpot;
+
+  /// No description provided for @messagesSharedPost.
+  ///
+  /// In fr, this message translates to:
+  /// **'a partagé un post'**
+  String get messagesSharedPost;
+
+  /// No description provided for @messagesStartConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrez la conversation'**
+  String get messagesStartConversation;
+
+  /// No description provided for @messagesNewGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau groupe'**
+  String get messagesNewGroup;
+
+  /// No description provided for @messagesListTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages'**
+  String get messagesListTitle;
+
+  /// No description provided for @messagesEmptyPaneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos messages'**
+  String get messagesEmptyPaneTitle;
+
+  /// No description provided for @messagesEmptyPaneText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyez des messages privés, des spots et des posts à vos amis ou à un groupe.'**
+  String get messagesEmptyPaneText;
+
+  /// No description provided for @messagesSendMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer un message'**
+  String get messagesSendMessage;
+
+  /// No description provided for @convMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} participants'**
+  String convMembers(int n);
+
+  /// No description provided for @convOnSpotShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur SpotShare'**
+  String get convOnSpotShare;
+
+  /// No description provided for @convInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations'**
+  String get convInfo;
+
+  /// No description provided for @convViewProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le profil'**
+  String get convViewProfile;
+
+  /// No description provided for @convLeave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter le groupe'**
+  String get convLeave;
+
+  /// No description provided for @convLeaveConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter « {name} » ?'**
+  String convLeaveConfirmTitle(String name);
+
+  /// No description provided for @convLeaveConfirmBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne recevrez plus les messages de ce groupe.'**
+  String get convLeaveConfirmBody;
+
+  /// No description provided for @convLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez quitté le groupe'**
+  String get convLeft;
+
+  /// No description provided for @convYouShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'vous'**
+  String get convYouShort;
+
+  /// No description provided for @convNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette conversation n\'existe pas ou vous n\'en faites plus partie.'**
+  String get convNotFound;
+
+  /// No description provided for @convSearchPeople.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher des personnes'**
+  String get convSearchPeople;
+
+  /// No description provided for @convTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À :'**
+  String get convTo;
+
+  /// No description provided for @convGroupName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du groupe'**
+  String get convGroupName;
+
+  /// No description provided for @convGroupNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'ex. Brunch du dimanche 🥐'**
+  String get convGroupNameHint;
+
+  /// No description provided for @convGroupHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plusieurs personnes : donnez un nom au groupe.'**
+  String get convGroupHint;
+
+  /// No description provided for @convPickPeople.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins une personne'**
+  String get convPickPeople;
+
+  /// No description provided for @convGroupNeedsName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un nom au groupe'**
+  String get convGroupNeedsName;
+
+  /// No description provided for @convCreateGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer le groupe'**
+  String get convCreateGroup;
+
+  /// No description provided for @convChatWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discuter avec {name}'**
+  String convChatWith(String name);
+
+  /// No description provided for @convTooMany.
+  ///
+  /// In fr, this message translates to:
+  /// **'20 participants au maximum'**
+  String get convTooMany;
+
+  /// No description provided for @convNameTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'50 caractères maximum'**
+  String get convNameTooLong;
+
+  /// No description provided for @convGroupCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe « {name} » créé'**
+  String convGroupCreated(String name);
+
+  /// No description provided for @convNoPeople.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune personne trouvée.'**
+  String get convNoPeople;
+
+  /// No description provided for @convRemovePerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer {name}'**
+  String convRemovePerson(String name);
+
+  /// No description provided for @chatPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre message…'**
+  String get chatPlaceholder;
+
+  /// No description provided for @chatSendEmoji.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer {emoji}'**
+  String chatSendEmoji(String emoji);
+
+  /// No description provided for @chatSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé'**
+  String get chatSent;
+
+  /// No description provided for @chatSeen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vu'**
+  String get chatSeen;
+
+  /// No description provided for @chatSeenBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vu par {n}'**
+  String chatSeenBy(int n);
+
+  /// No description provided for @chatSpotLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot'**
+  String get chatSpotLabel;
+
+  /// No description provided for @chatOpenSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le spot'**
+  String get chatOpenSpot;
+
+  /// No description provided for @chatOpenPost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le post'**
+  String get chatOpenPost;
+
+  /// No description provided for @chatUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce contenu n\'est plus disponible'**
+  String get chatUnavailable;
+
+  /// No description provided for @chatSendFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message non envoyé : {reason}'**
+  String chatSendFailed(String reason);
+
+  /// No description provided for @chatLoadOlder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages plus anciens'**
+  String get chatLoadOlder;
+
+  /// No description provided for @chatEmoji.
+  ///
+  /// In fr, this message translates to:
+  /// **'Emoji'**
+  String get chatEmoji;
+
+  /// No description provided for @chatSendHeart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer un cœur'**
+  String get chatSendHeart;
 }
 
 class _AppLocalizationsDelegate

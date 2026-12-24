@@ -418,4 +418,183 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorInvalidLocation => 'Invalid location';
+
+  @override
+  String messagesUnreadCount(int n) {
+    return '$n unread';
+  }
+
+  @override
+  String get messagesNew => 'New message';
+
+  @override
+  String get messagesSearchHint => 'Search conversations';
+
+  @override
+  String get messagesNoResult => 'No conversation found.';
+
+  @override
+  String get messagesEmptyList => 'No conversations yet. Write to someone!';
+
+  @override
+  String get messagesYouPrefix => 'You: ';
+
+  @override
+  String messagesSenderPrefix(String name) {
+    return '$name: ';
+  }
+
+  @override
+  String get messagesSharedSpot => 'shared a spot';
+
+  @override
+  String get messagesSharedPost => 'shared a post';
+
+  @override
+  String get messagesStartConversation => 'Start the conversation';
+
+  @override
+  String get messagesNewGroup => 'New group';
+
+  @override
+  String get messagesListTitle => 'Messages';
+
+  @override
+  String get messagesEmptyPaneTitle => 'Your messages';
+
+  @override
+  String get messagesEmptyPaneText =>
+      'Send private messages, spots and posts to a friend or a group.';
+
+  @override
+  String get messagesSendMessage => 'Send message';
+
+  @override
+  String convMembers(int n) {
+    return '$n members';
+  }
+
+  @override
+  String get convOnSpotShare => 'On SpotShare';
+
+  @override
+  String get convInfo => 'Details';
+
+  @override
+  String get convViewProfile => 'View profile';
+
+  @override
+  String get convLeave => 'Leave group';
+
+  @override
+  String convLeaveConfirmTitle(String name) {
+    return 'Leave “$name”?';
+  }
+
+  @override
+  String get convLeaveConfirmBody =>
+      'You will no longer receive messages from this group.';
+
+  @override
+  String get convLeft => 'You left the group';
+
+  @override
+  String get convYouShort => 'you';
+
+  @override
+  String get convNotFound =>
+      'This conversation does not exist or you are no longer a member.';
+
+  @override
+  String get convSearchPeople => 'Search people';
+
+  @override
+  String get convTo => 'To:';
+
+  @override
+  String get convGroupName => 'Group name';
+
+  @override
+  String get convGroupNameHint => 'e.g. Sunday brunch 🥐';
+
+  @override
+  String get convGroupHint => 'Several people: give the group a name.';
+
+  @override
+  String get convPickPeople => 'Pick at least one person';
+
+  @override
+  String get convGroupNeedsName => 'Name the group';
+
+  @override
+  String get convCreateGroup => 'Create group';
+
+  @override
+  String convChatWith(String name) {
+    return 'Chat with $name';
+  }
+
+  @override
+  String get convTooMany => '20 members at most';
+
+  @override
+  String get convNameTooLong => '50 characters at most';
+
+  @override
+  String convGroupCreated(String name) {
+    return 'Group “$name” created';
+  }
+
+  @override
+  String get convNoPeople => 'No one found.';
+
+  @override
+  String convRemovePerson(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get chatPlaceholder => 'Message…';
+
+  @override
+  String chatSendEmoji(String emoji) {
+    return 'Send $emoji';
+  }
+
+  @override
+  String get chatSent => 'Sent';
+
+  @override
+  String get chatSeen => 'Seen';
+
+  @override
+  String chatSeenBy(int n) {
+    return 'Seen by $n';
+  }
+
+  @override
+  String get chatSpotLabel => 'Spot';
+
+  @override
+  String get chatOpenSpot => 'Open spot';
+
+  @override
+  String get chatOpenPost => 'View post';
+
+  @override
+  String get chatUnavailable => 'This content is no longer available';
+
+  @override
+  String chatSendFailed(String reason) {
+    return 'Message not sent: $reason';
+  }
+
+  @override
+  String get chatLoadOlder => 'Older messages';
+
+  @override
+  String get chatEmoji => 'Emoji';
+
+  @override
+  String get chatSendHeart => 'Send a heart';
 }

@@ -419,4 +419,184 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorInvalidLocation => 'Position invalide';
+
+  @override
+  String messagesUnreadCount(int n) {
+    return '$n non lu(s)';
+  }
+
+  @override
+  String get messagesNew => 'Nouveau message';
+
+  @override
+  String get messagesSearchHint => 'Rechercher une conversation';
+
+  @override
+  String get messagesNoResult => 'Aucune conversation trouvée.';
+
+  @override
+  String get messagesEmptyList =>
+      'Aucune conversation pour le moment. Écrivez à quelqu\'un !';
+
+  @override
+  String get messagesYouPrefix => 'Vous : ';
+
+  @override
+  String messagesSenderPrefix(String name) {
+    return '$name : ';
+  }
+
+  @override
+  String get messagesSharedSpot => 'a partagé un spot';
+
+  @override
+  String get messagesSharedPost => 'a partagé un post';
+
+  @override
+  String get messagesStartConversation => 'Démarrez la conversation';
+
+  @override
+  String get messagesNewGroup => 'Nouveau groupe';
+
+  @override
+  String get messagesListTitle => 'Messages';
+
+  @override
+  String get messagesEmptyPaneTitle => 'Vos messages';
+
+  @override
+  String get messagesEmptyPaneText =>
+      'Envoyez des messages privés, des spots et des posts à vos amis ou à un groupe.';
+
+  @override
+  String get messagesSendMessage => 'Envoyer un message';
+
+  @override
+  String convMembers(int n) {
+    return '$n participants';
+  }
+
+  @override
+  String get convOnSpotShare => 'Sur SpotShare';
+
+  @override
+  String get convInfo => 'Informations';
+
+  @override
+  String get convViewProfile => 'Voir le profil';
+
+  @override
+  String get convLeave => 'Quitter le groupe';
+
+  @override
+  String convLeaveConfirmTitle(String name) {
+    return 'Quitter « $name » ?';
+  }
+
+  @override
+  String get convLeaveConfirmBody =>
+      'Vous ne recevrez plus les messages de ce groupe.';
+
+  @override
+  String get convLeft => 'Vous avez quitté le groupe';
+
+  @override
+  String get convYouShort => 'vous';
+
+  @override
+  String get convNotFound =>
+      'Cette conversation n\'existe pas ou vous n\'en faites plus partie.';
+
+  @override
+  String get convSearchPeople => 'Rechercher des personnes';
+
+  @override
+  String get convTo => 'À :';
+
+  @override
+  String get convGroupName => 'Nom du groupe';
+
+  @override
+  String get convGroupNameHint => 'ex. Brunch du dimanche 🥐';
+
+  @override
+  String get convGroupHint => 'Plusieurs personnes : donnez un nom au groupe.';
+
+  @override
+  String get convPickPeople => 'Choisissez au moins une personne';
+
+  @override
+  String get convGroupNeedsName => 'Donnez un nom au groupe';
+
+  @override
+  String get convCreateGroup => 'Créer le groupe';
+
+  @override
+  String convChatWith(String name) {
+    return 'Discuter avec $name';
+  }
+
+  @override
+  String get convTooMany => '20 participants au maximum';
+
+  @override
+  String get convNameTooLong => '50 caractères maximum';
+
+  @override
+  String convGroupCreated(String name) {
+    return 'Groupe « $name » créé';
+  }
+
+  @override
+  String get convNoPeople => 'Aucune personne trouvée.';
+
+  @override
+  String convRemovePerson(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
+  String get chatPlaceholder => 'Votre message…';
+
+  @override
+  String chatSendEmoji(String emoji) {
+    return 'Envoyer $emoji';
+  }
+
+  @override
+  String get chatSent => 'Envoyé';
+
+  @override
+  String get chatSeen => 'Vu';
+
+  @override
+  String chatSeenBy(int n) {
+    return 'Vu par $n';
+  }
+
+  @override
+  String get chatSpotLabel => 'Spot';
+
+  @override
+  String get chatOpenSpot => 'Ouvrir le spot';
+
+  @override
+  String get chatOpenPost => 'Voir le post';
+
+  @override
+  String get chatUnavailable => 'Ce contenu n\'est plus disponible';
+
+  @override
+  String chatSendFailed(String reason) {
+    return 'Message non envoyé : $reason';
+  }
+
+  @override
+  String get chatLoadOlder => 'Messages plus anciens';
+
+  @override
+  String get chatEmoji => 'Emoji';
+
+  @override
+  String get chatSendHeart => 'Envoyer un cœur';
 }
