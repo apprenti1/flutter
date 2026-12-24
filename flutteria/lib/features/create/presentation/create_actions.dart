@@ -12,6 +12,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../domain/usecases/usecases.dart';
+import '../../feed/presentation/providers/feed_providers.dart' show feedCategoryProvider;
 import 'providers/create_providers.dart';
 
 /// Actions de l'assistant appelées par plusieurs widgets (en-tête, boutons) :
@@ -95,6 +96,8 @@ Future<void> publish(BuildContext context, WidgetRef ref) async {
   final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
   final router = GoRouter.of(context);
+  // Retour au fil sur « Tout » pour que le nouveau post soit visible en tête.
+  ref.invalidate(feedCategoryProvider);
   switch (outcome) {
     case PublishedOnline(:final spotId, :final spotTitle):
       context.go(Routes.home);
