@@ -419,4 +419,1552 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorInvalidLocation => 'Position invalide';
+
+  @override
+  String get adminPill => 'Back-office';
+
+  @override
+  String get adminGroupOverview => 'Pilotage';
+
+  @override
+  String get adminGroupModeration => 'Modération';
+
+  @override
+  String get adminGroupContent => 'Contenus';
+
+  @override
+  String get adminGroupSystem => 'Système';
+
+  @override
+  String get adminNavDashboard => 'Tableau de bord';
+
+  @override
+  String get adminNavSuggestions => 'Propositions';
+
+  @override
+  String get adminNavReports => 'Signalements';
+
+  @override
+  String get adminNavSpots => 'Spots';
+
+  @override
+  String get adminNavPosts => 'Posts';
+
+  @override
+  String get adminNavUsers => 'Utilisateurs';
+
+  @override
+  String get adminNavAudit => 'Journal d\'audit';
+
+  @override
+  String get adminNavSettings => 'Paramètres de modération';
+
+  @override
+  String get adminMenu => 'Menu du back-office';
+
+  @override
+  String get adminSearchPlaceholder =>
+      'Rechercher un spot, un post, un utilisateur…';
+
+  @override
+  String adminSearchEmpty(String q) {
+    return 'Aucun résultat pour « $q »';
+  }
+
+  @override
+  String get adminSearchHint => 'Tapez au moins 2 caractères';
+
+  @override
+  String get adminSearchSpots => 'Spots';
+
+  @override
+  String get adminSearchPosts => 'Posts';
+
+  @override
+  String get adminSearchUsers => 'Utilisateurs';
+
+  @override
+  String get adminStatusActive => 'Actif';
+
+  @override
+  String get adminStatusSuspended => 'Suspendu';
+
+  @override
+  String get adminPrefsTheme => 'Thème de couleurs';
+
+  @override
+  String get adminPrefsMode => 'Mode d\'affichage';
+
+  @override
+  String get adminPrefsLang => 'Langue';
+
+  @override
+  String get adminModeSystem => 'Système';
+
+  @override
+  String get adminModeLight => 'Clair';
+
+  @override
+  String get adminModeDark => 'Sombre';
+
+  @override
+  String get adminAccountMenu => 'Compte et rôle';
+
+  @override
+  String get adminAccountTitle => 'Connecté en tant que';
+
+  @override
+  String get adminAccountHintMod =>
+      'Modérateur : vous ne pouvez ni changer les rôles ni modifier les réglages.';
+
+  @override
+  String get adminAccountHintAdmin =>
+      'Admin : vous avez accès à toutes les actions.';
+
+  @override
+  String get adminSentTitle => 'Notifications envoyées';
+
+  @override
+  String get adminSentEmpty =>
+      'Aucune notification envoyée pendant cette session.';
+
+  @override
+  String get adminSentHint =>
+      'Créées par l\'API : elles arrivent dans l\'app des destinataires.';
+
+  @override
+  String adminSentTo(String handle) {
+    return 'À @$handle';
+  }
+
+  @override
+  String adminNotifEditApproved(String spot) {
+    return 'Votre proposition sur « $spot » a été acceptée';
+  }
+
+  @override
+  String adminNotifEditRejected(String spot) {
+    return 'Votre proposition sur « $spot » a été refusée';
+  }
+
+  @override
+  String get adminNotifReportResolved => 'Votre signalement a été traité';
+
+  @override
+  String get adminOptional => 'facultatif';
+
+  @override
+  String get adminReasonRequired => 'Motif obligatoire (3 caractères minimum)';
+
+  @override
+  String get adminUnknownUser => 'Compte inconnu';
+
+  @override
+  String get adminYou => 'vous';
+
+  @override
+  String get adminDeleted => 'supprimé';
+
+  @override
+  String get adminSystem => 'Système';
+
+  @override
+  String get adminRefresh => 'Actualiser';
+
+  @override
+  String get adminDashTitle => 'Tableau de bord';
+
+  @override
+  String get adminDashSubtitle =>
+      'Vue d\'ensemble de l\'activité et de la modération';
+
+  @override
+  String get adminKpiUsers => 'Utilisateurs';
+
+  @override
+  String get adminKpiSpots => 'Spots';
+
+  @override
+  String get adminKpiPosts => 'Posts';
+
+  @override
+  String get adminKpiVideos => 'Posts vidéo';
+
+  @override
+  String get adminKpiReports => 'Signalements ouverts';
+
+  @override
+  String get adminKpiSuggestions => 'Propositions en attente';
+
+  @override
+  String get adminKpiVs7 => 'vs 7 j précédents';
+
+  @override
+  String get adminKpiVs30 => 'vs 30 j précédents';
+
+  @override
+  String get adminKpiFlat => 'stable';
+
+  @override
+  String get adminChartTitle => 'Activité des 14 derniers jours';
+
+  @override
+  String get adminChartPosts => 'Posts publiés';
+
+  @override
+  String get adminChartUsers => 'Nouveaux utilisateurs';
+
+  @override
+  String adminChartTotal(int n) {
+    return '$n sur la période';
+  }
+
+  @override
+  String get adminChartToggle => 'Afficher ou masquer la série';
+
+  @override
+  String get adminTopTitle => 'Top 5 des spots';
+
+  @override
+  String get adminTopByPosts => 'Posts';
+
+  @override
+  String get adminTopByRating => 'Note';
+
+  @override
+  String get adminDonutTitle => 'Spots par catégorie';
+
+  @override
+  String get adminDonutTotal => 'spots';
+
+  @override
+  String get adminRecentTitle => 'Dernières actions de modération';
+
+  @override
+  String get adminWorkTitle => 'À traiter';
+
+  @override
+  String get adminWorkNone => 'Rien à traiter : tout est à jour.';
+
+  @override
+  String adminWorkSuggestions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n propositions en attente',
+      one: '1 proposition en attente',
+      zero: '0 proposition en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminWorkReports(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cibles signalées',
+      one: '1 cible signalée',
+      zero: '0 cible signalée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminWorkSuspended(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n comptes suspendus',
+      one: '1 compte suspendu',
+      zero: '0 compte suspendu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminWorkLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'dont $n au-delà de 48 h',
+      one: 'dont 1 au-delà de 48 h',
+      zero: 'aucune au-delà de 48 h',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminPostsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posts',
+      one: '1 post',
+      zero: '0 post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminSugTitle => 'Propositions de modification';
+
+  @override
+  String get adminSugSubtitle =>
+      'Modifications de spots proposées par des utilisateurs qui n\'en sont pas les auteurs';
+
+  @override
+  String get adminSugTabPending => 'En attente';
+
+  @override
+  String get adminSugTabApproved => 'Approuvées';
+
+  @override
+  String get adminSugTabRejected => 'Refusées';
+
+  @override
+  String get adminSugSearch => 'Filtrer par spot, auteur ou motif…';
+
+  @override
+  String get adminSugReason => 'Motif de l\'auteur';
+
+  @override
+  String get adminSugNoReason => 'Aucun motif fourni';
+
+  @override
+  String get adminSugBefore => 'Avant';
+
+  @override
+  String get adminSugAfter => 'Après';
+
+  @override
+  String adminSugMoved(int m) {
+    return 'Déplacement de $m m';
+  }
+
+  @override
+  String adminSugStale(String v) {
+    return 'La valeur actuelle a changé depuis la proposition : $v';
+  }
+
+  @override
+  String get adminSugSpotGone =>
+      'Ce spot n\'existe plus (fusionné ou supprimé) : la proposition ne peut plus être appliquée.';
+
+  @override
+  String get adminSugApprove => 'Approuver';
+
+  @override
+  String get adminSugReject => 'Refuser';
+
+  @override
+  String get adminSugViewSpot => 'Voir le spot';
+
+  @override
+  String adminSugApprovedBy(String name, String time) {
+    return 'Approuvée par $name · $time';
+  }
+
+  @override
+  String adminSugRejectedBy(String name, String time) {
+    return 'Refusée par $name · $time';
+  }
+
+  @override
+  String adminSugRejectReason(String reason) {
+    return 'Motif du refus : $reason';
+  }
+
+  @override
+  String adminSugToastApproved(String spot, String handle) {
+    return 'Proposition approuvée, « $spot » mis à jour. @$handle est notifié.';
+  }
+
+  @override
+  String adminSugToastRejected(String handle) {
+    return 'Proposition refusée. @$handle est notifié.';
+  }
+
+  @override
+  String get adminSugRejectTitle => 'Refuser la proposition';
+
+  @override
+  String adminSugRejectBody(String handle, String spot) {
+    return 'Expliquez à @$handle pourquoi sa proposition sur « $spot » est refusée. Le motif lui sera envoyé.';
+  }
+
+  @override
+  String get adminSugRejectLabel => 'Motif du refus';
+
+  @override
+  String get adminSugEmptyPending => 'Aucune proposition en attente';
+
+  @override
+  String get adminSugEmptyApproved => 'Aucune proposition approuvée';
+
+  @override
+  String get adminSugEmptyRejected => 'Aucune proposition refusée';
+
+  @override
+  String get adminSugEmptyHint =>
+      'Les propositions envoyées depuis l\'app apparaîtront ici.';
+
+  @override
+  String get adminSugModeOn =>
+      'Les propositions passent par la validation d\'un modérateur, à traiter sous 48 h.';
+
+  @override
+  String adminSugFields(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n champs',
+      one: '1 champ',
+      zero: '0 champ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminSugOverdue => 'Plus de 48 h';
+
+  @override
+  String get adminSugOverdueHint =>
+      'Délai de modération de 48 h dépassé : à traiter en priorité.';
+
+  @override
+  String get adminPresetInaccurate => 'Information inexacte';
+
+  @override
+  String get adminPresetUnclear => 'Proposition peu claire';
+
+  @override
+  String get adminPresetSpam => 'Spam ou promotion';
+
+  @override
+  String get adminPresetAlready => 'Déjà corrigé';
+
+  @override
+  String get adminPresetHarass => 'Harcèlement';
+
+  @override
+  String get adminPresetFake => 'Usurpation d\'identité';
+
+  @override
+  String get adminPresetInappropriate => 'Contenu inapproprié';
+
+  @override
+  String get adminFieldTitle => 'Nom';
+
+  @override
+  String get adminFieldCategory => 'Catégorie';
+
+  @override
+  String get adminFieldAddress => 'Adresse';
+
+  @override
+  String get adminFieldDescription => 'Description';
+
+  @override
+  String get adminFieldTags => 'Tags';
+
+  @override
+  String get adminFieldLocation => 'Position';
+
+  @override
+  String get adminRepTitle => 'Signalements';
+
+  @override
+  String get adminRepSubtitle =>
+      'Regroupés par cible, les plus récents en premier';
+
+  @override
+  String get adminRepTabOpen => 'Ouverts';
+
+  @override
+  String get adminRepTabClosed => 'Traités';
+
+  @override
+  String get adminRepTabAll => 'Tous';
+
+  @override
+  String get adminTypeAll => 'Tous';
+
+  @override
+  String get adminTypePost => 'Post';
+
+  @override
+  String get adminTypeComment => 'Commentaire';
+
+  @override
+  String get adminTypeSpot => 'Spot';
+
+  @override
+  String get adminTypeUser => 'Utilisateur';
+
+  @override
+  String adminRepCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n signalements',
+      one: '1 signalement',
+      zero: '0 signalement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminRepOpenCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ouverts',
+      one: '1 ouvert',
+      zero: '0 ouvert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminRStatusOpen => 'Ouvert';
+
+  @override
+  String get adminRStatusResolved => 'Résolu';
+
+  @override
+  String get adminRStatusDismissed => 'Classé sans suite';
+
+  @override
+  String get adminRepNoDetails => 'Sans précision';
+
+  @override
+  String get adminRepPreview => 'Aperçu de la cible';
+
+  @override
+  String get adminRepReports => 'Signalements reçus';
+
+  @override
+  String get adminRepActions => 'Actions';
+
+  @override
+  String adminRepThreshold(int n, int max) {
+    return '$n / $max signalements ouverts avant masquage automatique';
+  }
+
+  @override
+  String get adminRepThresholdOff => 'Masquage automatique désactivé';
+
+  @override
+  String get adminRepDeletedTarget => 'Cible supprimée ou introuvable.';
+
+  @override
+  String adminRepClosedBy(String name, String time) {
+    return 'Traité par $name · $time';
+  }
+
+  @override
+  String get adminRepEmptyOpen => 'Aucun signalement ouvert';
+
+  @override
+  String get adminRepEmptyClosed => 'Aucun signalement traité';
+
+  @override
+  String get adminRepEmptyAll => 'Aucun signalement';
+
+  @override
+  String get adminRepEmptyHint =>
+      'Les signalements envoyés depuis l\'app apparaîtront ici.';
+
+  @override
+  String get adminRepNearby => 'Spots proches';
+
+  @override
+  String get adminRepNoNearby => 'Aucun autre spot à moins de 1 km';
+
+  @override
+  String get adminRepDismissTitle => 'Classer sans suite ?';
+
+  @override
+  String adminRepDismissBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'Les $n signalements ouverts sur cette cible seront fermés sans action.',
+      one: 'Le signalement ouvert sur cette cible sera fermé sans action.',
+      zero: 'Aucun signalement ouvert sur cette cible.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminRepOnPost(String handle, String spot) {
+    return 'Sur le post de @$handle · $spot';
+  }
+
+  @override
+  String get adminResolutionHidden => 'post masqué';
+
+  @override
+  String get adminResolutionShown => 'post réaffiché';
+
+  @override
+  String get adminResolutionDeleted => 'cible supprimée';
+
+  @override
+  String get adminResolutionSuspended => 'compte suspendu';
+
+  @override
+  String get adminResolutionMerged => 'spots fusionnés';
+
+  @override
+  String get adminResolutionDismissed => 'sans suite';
+
+  @override
+  String get adminResolutionAutoHidden => 'masqué automatiquement';
+
+  @override
+  String get adminResolutionEdited => 'spot modifié';
+
+  @override
+  String get adminActHidePost => 'Masquer le post';
+
+  @override
+  String get adminActShowPost => 'Afficher le post';
+
+  @override
+  String get adminActDeleteComment => 'Supprimer le commentaire';
+
+  @override
+  String get adminActSuspend => 'Suspendre l\'utilisateur';
+
+  @override
+  String get adminActReactivate => 'Réactiver l\'utilisateur';
+
+  @override
+  String get adminActSuspendAuthor => 'Suspendre l\'auteur';
+
+  @override
+  String get adminActMerge => 'Fusionner les doublons';
+
+  @override
+  String get adminActEditSpot => 'Modifier le spot';
+
+  @override
+  String get adminActDismiss => 'Classer sans suite';
+
+  @override
+  String get adminActViewPost => 'Voir le post';
+
+  @override
+  String get adminActOpenUser => 'Voir le profil';
+
+  @override
+  String get adminActPreview => 'Aperçu';
+
+  @override
+  String get adminActOpenSpot => 'Voir le spot';
+
+  @override
+  String get adminActDetails => 'Détails';
+
+  @override
+  String get adminToastPostHidden => 'Post masqué · signaleurs notifiés';
+
+  @override
+  String get adminToastPostShown => 'Post de nouveau visible';
+
+  @override
+  String get adminToastCommentDeleted => 'Commentaire supprimé';
+
+  @override
+  String adminToastUserSuspended(String handle) {
+    return '@$handle est suspendu';
+  }
+
+  @override
+  String adminToastUserReactivated(String handle) {
+    return '@$handle est réactivé';
+  }
+
+  @override
+  String adminToastDismissed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n signalements classés sans suite',
+      one: '1 signalement classé sans suite',
+      zero: 'Aucun signalement classé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminCommentDeleteTitle => 'Supprimer le commentaire ?';
+
+  @override
+  String adminCommentDeleteBody(String handle) {
+    return 'Le commentaire de @$handle sera définitivement supprimé.';
+  }
+
+  @override
+  String get adminColCover => 'Couverture';
+
+  @override
+  String get adminColName => 'Nom';
+
+  @override
+  String get adminColCategory => 'Catégorie';
+
+  @override
+  String get adminColPosts => 'Posts';
+
+  @override
+  String get adminColRating => 'Note';
+
+  @override
+  String get adminColCreator => 'Créateur';
+
+  @override
+  String get adminColCreated => 'Créé le';
+
+  @override
+  String get adminColActions => 'Actions';
+
+  @override
+  String get adminColMedia => 'Média';
+
+  @override
+  String get adminColCaption => 'Légende';
+
+  @override
+  String get adminColSpot => 'Spot';
+
+  @override
+  String get adminColAuthor => 'Auteur';
+
+  @override
+  String get adminColLikes => 'J\'aime';
+
+  @override
+  String get adminColComments => 'Comm.';
+
+  @override
+  String get adminColDate => 'Date';
+
+  @override
+  String get adminColVisibility => 'Visibilité';
+
+  @override
+  String get adminColUser => 'Utilisateur';
+
+  @override
+  String get adminColRole => 'Rôle';
+
+  @override
+  String get adminColStatus => 'Statut';
+
+  @override
+  String get adminColReports => 'Signal.';
+
+  @override
+  String get adminColJoined => 'Inscrit le';
+
+  @override
+  String get adminEmptyFiltered => 'Aucun résultat';
+
+  @override
+  String get adminEmptyFilteredHint =>
+      'Essayez un autre mot-clé ou réinitialisez les filtres.';
+
+  @override
+  String get adminResetFilters => 'Réinitialiser les filtres';
+
+  @override
+  String adminPager(int start, int end, int total) {
+    return '$start–$end sur $total';
+  }
+
+  @override
+  String get adminPrev => 'Page précédente';
+
+  @override
+  String get adminNext => 'Page suivante';
+
+  @override
+  String adminSortBy(String col) {
+    return 'Trier par $col';
+  }
+
+  @override
+  String get adminSpotsTitle => 'Spots';
+
+  @override
+  String adminSpotsSubtitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n spots référencés',
+      one: '1 spot référencé',
+      zero: 'Aucun spot référencé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminSpotsSearch => 'Rechercher par nom, adresse, tag…';
+
+  @override
+  String get adminCatAll => 'Toutes catégories';
+
+  @override
+  String get adminEditTitle => 'Modifier le spot';
+
+  @override
+  String get adminEditNameHelp => '3 à 80 caractères';
+
+  @override
+  String get adminWarnNameDup => 'Un autre spot porte déjà ce nom';
+
+  @override
+  String get adminErrTag => 'Tag invalide : 30 caractères maximum, sans espace';
+
+  @override
+  String get adminErrTagDup => 'Ce tag est déjà présent';
+
+  @override
+  String get adminEditTagsHelp =>
+      'Entrée ou virgule pour ajouter ; 10 tags maximum';
+
+  @override
+  String get adminEditTagPlaceholder => 'Ajouter un tag…';
+
+  @override
+  String get adminEditMapHelp =>
+      'Touchez la carte pour déplacer le spot. Le cercle montre le rayon anti-doublon (50 m).';
+
+  @override
+  String adminEditMoved(int m) {
+    return 'Déplacé de $m m';
+  }
+
+  @override
+  String get adminEditNotMoved => 'Position d\'origine';
+
+  @override
+  String get adminEditResetPos => 'Position initiale';
+
+  @override
+  String adminWarnNear(String name, int m) {
+    return '« $name » est à $m m : doublon possible';
+  }
+
+  @override
+  String adminEditSaved(String name) {
+    return '« $name » mis à jour';
+  }
+
+  @override
+  String get adminEditDiscardTitle => 'Abandonner les modifications ?';
+
+  @override
+  String get adminEditDiscardBody =>
+      'Les changements non enregistrés seront perdus.';
+
+  @override
+  String get adminEditDiscard => 'Abandonner';
+
+  @override
+  String get adminEditDanger => 'Zone sensible';
+
+  @override
+  String adminEditCreatedBy(String name, String date) {
+    return 'Créé par $name le $date';
+  }
+
+  @override
+  String adminEditDirty(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n champs modifiés',
+      one: '1 champ modifié',
+      zero: 'Aucun champ modifié',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminEditClean => 'Aucune modification';
+
+  @override
+  String get adminEditInvalid => 'Corrigez les erreurs pour enregistrer';
+
+  @override
+  String adminEditRemoveTag(String tag) {
+    return 'Retirer le tag $tag';
+  }
+
+  @override
+  String get adminEditMergeHelp =>
+      'Déplace tous les posts vers un autre spot, puis marque celui-ci comme fusionné.';
+
+  @override
+  String get adminEditDeleteHelp => 'Supprime le spot et tous ses posts.';
+
+  @override
+  String get adminEditViewPosts => 'Voir ses posts';
+
+  @override
+  String get adminEditGone => 'Ce spot n\'existe plus.';
+
+  @override
+  String adminDelTitle(String name) {
+    return 'Supprimer « $name » ?';
+  }
+
+  @override
+  String adminDelBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posts',
+      one: '1 post',
+      zero: 'aucun post',
+    );
+    return 'Cette action est définitive. Les éléments rattachés seront aussi supprimés : $_temp0, leurs commentaires et J\'aime, les notes et les signets.';
+  }
+
+  @override
+  String get adminDelAck =>
+      'Je comprends que les posts de ce spot seront supprimés en cascade';
+
+  @override
+  String adminDelDone(String name) {
+    return '« $name » supprimé';
+  }
+
+  @override
+  String get adminMergeTitle => 'Fusionner des doublons';
+
+  @override
+  String get adminMergeSource => 'Doublon (sera fusionné)';
+
+  @override
+  String get adminMergeTarget => 'Spot conservé';
+
+  @override
+  String get adminMergePick => 'Choisissez le spot à conserver';
+
+  @override
+  String get adminMergeSearch => 'Rechercher un spot par nom…';
+
+  @override
+  String adminMergeNear(int m) {
+    return 'Doublons probables (moins de $m m)';
+  }
+
+  @override
+  String adminMergeNoneNear(int m) {
+    return 'Aucun spot à moins de $m m. Spots les plus proches :';
+  }
+
+  @override
+  String get adminMergeResults => 'Résultats de recherche';
+
+  @override
+  String get adminMergeNoResults => 'Aucun spot ne correspond';
+
+  @override
+  String get adminMergeSwap => 'Inverser';
+
+  @override
+  String get adminMergeChange => 'Changer';
+
+  @override
+  String get adminMergeSummary => 'Ce qui va se passer';
+
+  @override
+  String adminMergeSPosts(int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n posts déplacés vers « $name »',
+      one: '1 post déplacé vers « $name »',
+      zero: 'Aucun post à déplacer vers « $name »',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminMergeSRatings(int n, String rating) {
+    return '$n avis réunis, note recalculée (environ $rating ★)';
+  }
+
+  @override
+  String adminMergeSTags(String tags) {
+    return 'Tags du spot conservé : $tags';
+  }
+
+  @override
+  String adminMergeSDelete(String name) {
+    return '« $name » sera marqué comme fusionné et redirigera vers le spot conservé';
+  }
+
+  @override
+  String adminMergeSReports(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n signalements ouverts sur le doublon seront résolus',
+      one: '1 signalement ouvert sur le doublon sera résolu',
+      zero: 'Aucun signalement ouvert sur le doublon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminMergeConfirm => 'Fusionner';
+
+  @override
+  String adminMergeDone(String from, String to, int n) {
+    return '« $from » fusionné dans « $to » ($n posts déplacés)';
+  }
+
+  @override
+  String adminMergeDistance(int m) {
+    return 'à $m m';
+  }
+
+  @override
+  String adminMergeFar(int m) {
+    return 'Les deux spots sont à $m m l\'un de l\'autre (plus de 200 m) : vérifiez qu\'il s\'agit bien du même lieu.';
+  }
+
+  @override
+  String get adminPostsTitle => 'Posts';
+
+  @override
+  String adminPostsSubtitle(int n, int h) {
+    return '$n posts · $h masqué(s)';
+  }
+
+  @override
+  String get adminPostsSearch => 'Rechercher une légende, un spot, un auteur…';
+
+  @override
+  String get adminVisAll => 'Tous';
+
+  @override
+  String get adminVisVisible => 'Visibles';
+
+  @override
+  String get adminVisHidden => 'Masqués';
+
+  @override
+  String get adminMediaAll => 'Tous médias';
+
+  @override
+  String get adminMediaPhoto => 'Photos';
+
+  @override
+  String get adminMediaVideo => 'Vidéos';
+
+  @override
+  String get adminBadgeVisible => 'Visible';
+
+  @override
+  String get adminBadgeHidden => 'Masqué';
+
+  @override
+  String adminPreviewTitle(String handle) {
+    return 'Post de @$handle';
+  }
+
+  @override
+  String adminPreviewComments(int n) {
+    return 'Commentaires ($n)';
+  }
+
+  @override
+  String get adminPreviewNoComments => 'Aucun commentaire';
+
+  @override
+  String adminSec(int n) {
+    return '$n s';
+  }
+
+  @override
+  String adminPreviewRulesOk(int n, int max, int s) {
+    return '$n / $max médias · vidéos ≤ $s s : conforme';
+  }
+
+  @override
+  String adminPreviewRulesKo(int n, int max, int s) {
+    return 'Hors des règles actuelles ($n / $max médias, vidéos ≤ $s s)';
+  }
+
+  @override
+  String get adminMediaPrev => 'Média précédent';
+
+  @override
+  String get adminMediaNext => 'Média suivant';
+
+  @override
+  String get adminUsersTitle => 'Utilisateurs';
+
+  @override
+  String adminUsersSubtitle(int n, int s) {
+    return '$n comptes · $s suspendu(s)';
+  }
+
+  @override
+  String get adminUsersSearch => 'Rechercher par nom ou @pseudo…';
+
+  @override
+  String get adminRoleAll => 'Tous les rôles';
+
+  @override
+  String get adminStatusAll => 'Tous les statuts';
+
+  @override
+  String get adminRoleLocked => 'Seul un admin peut changer les rôles';
+
+  @override
+  String get adminRoleSelf => 'Vous ne pouvez pas modifier votre propre rôle';
+
+  @override
+  String adminRoleTitle(String handle) {
+    return 'Changer le rôle de @$handle ?';
+  }
+
+  @override
+  String adminRoleBody(String fromRole, String toRole, String name) {
+    return '$fromRole → $toRole pour $name. Le changement est immédiat.';
+  }
+
+  @override
+  String adminRoleDone(String handle, String role) {
+    return '@$handle est maintenant $role';
+  }
+
+  @override
+  String adminSuspTitle(String handle) {
+    return 'Suspendre @$handle ?';
+  }
+
+  @override
+  String get adminSuspBody =>
+      'L\'utilisateur ne pourra plus publier, commenter ni proposer de modifications. Ses contenus restent en ligne.';
+
+  @override
+  String get adminSuspReason => 'Motif de la suspension';
+
+  @override
+  String adminReactTitle(String handle) {
+    return 'Réactiver @$handle ?';
+  }
+
+  @override
+  String get adminReactBody =>
+      'L\'utilisateur retrouvera l\'accès complet à son compte.';
+
+  @override
+  String get adminSuspSelf => 'Vous ne pouvez pas vous suspendre vous-même';
+
+  @override
+  String get adminSuspMod =>
+      'Un modérateur ne peut pas suspendre un autre modérateur ou un admin';
+
+  @override
+  String get adminUserDetails => 'Détails de l\'utilisateur';
+
+  @override
+  String adminUserJoined(String date) {
+    return 'Inscrit le $date';
+  }
+
+  @override
+  String get adminUserPosts => 'Posts';
+
+  @override
+  String get adminUserSpots => 'Spots créés';
+
+  @override
+  String get adminUserLikes => 'J\'aime reçus';
+
+  @override
+  String get adminUserReportsAgainst => 'Signalements';
+
+  @override
+  String get adminUserHistory => 'Historique de modération';
+
+  @override
+  String get adminUserNoHistory => 'Aucune action de modération le concernant';
+
+  @override
+  String get adminUserNoPosts => 'Aucun post';
+
+  @override
+  String get adminUserRole => 'Rôle';
+
+  @override
+  String get adminUserSuggestions => 'Propositions envoyées';
+
+  @override
+  String adminUserSugStats(int p, int a, int rj) {
+    return '$p en attente · $a approuvée(s) · $rj refusée(s)';
+  }
+
+  @override
+  String get adminUserReportsList => 'Signalements le concernant';
+
+  @override
+  String get adminUserNoReports => 'Aucun signalement';
+
+  @override
+  String adminUserActionsDone(int n) {
+    return 'Actions de modération effectuées : $n';
+  }
+
+  @override
+  String adminUserSuspendedReason(String reason) {
+    return 'Motif de la suspension : $reason';
+  }
+
+  @override
+  String get adminAuditTitle => 'Journal d\'audit';
+
+  @override
+  String get adminAuditSubtitle =>
+      'Qui a fait quoi et quand. Chaque action est ajoutée en temps réel.';
+
+  @override
+  String get adminAuditActorAll => 'Tous les auteurs';
+
+  @override
+  String get adminAuditKindAll => 'Toutes les actions';
+
+  @override
+  String get adminAuditKindSuggestions => 'Propositions';
+
+  @override
+  String get adminAuditKindReports => 'Signalements';
+
+  @override
+  String get adminAuditKindContent => 'Posts et commentaires';
+
+  @override
+  String get adminAuditKindSpots => 'Spots';
+
+  @override
+  String get adminAuditKindUsers => 'Utilisateurs';
+
+  @override
+  String get adminAuditKindSettings => 'Paramètres';
+
+  @override
+  String get adminAuditPeriodAll => 'Toute la période';
+
+  @override
+  String get adminAuditPeriodToday => 'Aujourd\'hui';
+
+  @override
+  String get adminAuditPeriodWeek => '7 derniers jours';
+
+  @override
+  String get adminAuditSearch => 'Rechercher dans le journal…';
+
+  @override
+  String get adminAuditExport => 'Copier en CSV';
+
+  @override
+  String adminAuditExported(int n) {
+    return '$n entrée(s) copiée(s) au format CSV dans le presse-papiers';
+  }
+
+  @override
+  String get adminAuditNew => 'Cette session';
+
+  @override
+  String adminAuditCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n entrées',
+      one: '1 entrée',
+      zero: '0 entrée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminAuditEmpty => 'Aucune entrée ne correspond aux filtres';
+
+  @override
+  String adminLogApproveEdit(String actor, String target) {
+    return '$actor a approuvé une modification de $target';
+  }
+
+  @override
+  String adminLogRejectEdit(String actor, String target) {
+    return '$actor a refusé une modification de $target';
+  }
+
+  @override
+  String adminLogHidePost(String actor, String target) {
+    return '$actor a masqué $target';
+  }
+
+  @override
+  String adminLogUnhidePost(String actor, String target) {
+    return '$actor a rendu visible $target';
+  }
+
+  @override
+  String adminLogAutoHidePost(String actor, String target) {
+    return '$actor : $target masqué automatiquement (seuil atteint)';
+  }
+
+  @override
+  String adminLogDeletePost(String actor, String target) {
+    return '$actor a supprimé $target';
+  }
+
+  @override
+  String adminLogDeleteComment(String actor, String target) {
+    return '$actor a supprimé $target';
+  }
+
+  @override
+  String adminLogSuspendUser(String actor, String target) {
+    return '$actor a suspendu $target';
+  }
+
+  @override
+  String adminLogReactivateUser(String actor, String target) {
+    return '$actor a réactivé $target';
+  }
+
+  @override
+  String adminLogChangeRole(String actor, String target) {
+    return '$actor a changé le rôle de $target';
+  }
+
+  @override
+  String adminLogDismissReport(String actor, String target) {
+    return '$actor a classé sans suite les signalements sur $target';
+  }
+
+  @override
+  String adminLogResolveReport(String actor, String target) {
+    return '$actor a résolu les signalements sur $target';
+  }
+
+  @override
+  String adminLogMergeSpots(String actor, String target, String into) {
+    return '$actor a fusionné $target dans « $into »';
+  }
+
+  @override
+  String adminLogEditSpot(String actor, String target) {
+    return '$actor a modifié $target';
+  }
+
+  @override
+  String adminLogDeleteSpot(String actor, String target) {
+    return '$actor a supprimé le spot $target';
+  }
+
+  @override
+  String adminLogUpdateSettings(String actor) {
+    return '$actor a mis à jour les paramètres de modération';
+  }
+
+  @override
+  String adminLogUnknown(String actor, String action, String target) {
+    return '$actor : $action sur $target';
+  }
+
+  @override
+  String adminTgtPost(String handle) {
+    return 'le post de @$handle';
+  }
+
+  @override
+  String get adminTgtPostUnknown => 'un post supprimé';
+
+  @override
+  String get adminTgtComment => 'un commentaire';
+
+  @override
+  String adminTgtSpot(String name) {
+    return '« $name »';
+  }
+
+  @override
+  String adminTgtUser(String handle) {
+    return '@$handle';
+  }
+
+  @override
+  String adminMetaReason(String reason) {
+    return 'Motif : $reason';
+  }
+
+  @override
+  String adminMetaFields(String fields) {
+    return 'Champs : $fields';
+  }
+
+  @override
+  String adminMetaRole(String fromRole, String toRole) {
+    return '$fromRole → $toRole';
+  }
+
+  @override
+  String adminMetaPosts(int n) {
+    return '$n post(s) déplacé(s)';
+  }
+
+  @override
+  String adminMetaThreshold(int n) {
+    return 'Seuil de masquage : $n';
+  }
+
+  @override
+  String adminMetaCount(int n) {
+    return '$n signalement(s)';
+  }
+
+  @override
+  String get adminSetTitle => 'Paramètres de modération';
+
+  @override
+  String get adminSetSubtitle =>
+      'Règles appliquées par l\'app et le back-office';
+
+  @override
+  String get adminSetReports => 'Signalements';
+
+  @override
+  String get adminSetThreshold => 'Seuil de masquage automatique';
+
+  @override
+  String get adminSetThresholdHelp =>
+      'Signaleurs distincts avant qu\'un post soit masqué automatiquement (0 = désactivé, 20 maximum)';
+
+  @override
+  String get adminSetUnitReports => 'signaleurs';
+
+  @override
+  String get adminSetCancel => 'Annuler les changements';
+
+  @override
+  String get adminSetDefaults => 'Valeurs par défaut';
+
+  @override
+  String get adminSetSaved => 'Paramètres de modération enregistrés';
+
+  @override
+  String get adminSetDirty => 'Modifications non enregistrées';
+
+  @override
+  String get adminSetClean => 'Tout est enregistré';
+
+  @override
+  String adminSetErrRange(int min, int max) {
+    return 'Valeur attendue : nombre entier entre $min et $max';
+  }
+
+  @override
+  String get adminSetImpact => 'Impact des réglages';
+
+  @override
+  String adminSetImpactHide(int n) {
+    return '$n post(s) visible(s) atteignent déjà ce seuil de signaleurs';
+  }
+
+  @override
+  String get adminSetImpactNoneHide =>
+      'Aucun post visible n\'atteint ce seuil de signalements';
+
+  @override
+  String get adminSetImpactOff =>
+      'Masquage automatique désactivé : seuls les modérateurs masquent les posts';
+
+  @override
+  String adminSetImpactPending(int n) {
+    return '$n proposition(s) en attente à traiter';
+  }
+
+  @override
+  String get adminSetDefaultsApplied =>
+      'Valeurs par défaut chargées : enregistrez pour les appliquer';
+
+  @override
+  String get adminSetReverted => 'Changements annulés';
+
+  @override
+  String adminSetCurrent(String v) {
+    return 'Valeur enregistrée : $v';
+  }
+
+  @override
+  String get adminSetAdminOnly =>
+      'Seul un admin peut modifier les réglages de modération';
+
+  @override
+  String get adminSetRules => 'Règles de l\'app';
+
+  @override
+  String get adminSetRulesHint =>
+      'Fixées dans l\'app et l\'API (lecture seule)';
+
+  @override
+  String get adminSetMaxItems => 'Médias max par post';
+
+  @override
+  String get adminSetMaxVideo => 'Durée max d\'une vidéo';
+
+  @override
+  String get adminSetMaxImageMb => 'Poids max d\'une photo';
+
+  @override
+  String get adminSetMaxVideoMb => 'Poids max d\'une vidéo';
+
+  @override
+  String get adminSetDupRadius => 'Rayon anti-doublon';
+
+  @override
+  String get adminSetDelay => 'Délai de modération';
+
+  @override
+  String get adminSetFarMerge => 'Avertissement de fusion lointaine';
+
+  @override
+  String adminSetValueItems(int n) {
+    return '$n médias';
+  }
+
+  @override
+  String adminSetValueSeconds(int n) {
+    return '$n s';
+  }
+
+  @override
+  String adminSetValueMb(int n) {
+    return '$n Mo';
+  }
+
+  @override
+  String adminSetValueMeters(int n) {
+    return '$n m';
+  }
+
+  @override
+  String adminSetValueHours(int n) {
+    return '$n h';
+  }
 }

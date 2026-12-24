@@ -1,1 +1,1268 @@
-{"@@locale":"fr"}
+{
+  "@@locale": "fr",
+  "adminPill": "Back-office",
+  "adminGroupOverview": "Pilotage",
+  "adminGroupModeration": "Modération",
+  "adminGroupContent": "Contenus",
+  "adminGroupSystem": "Système",
+  "adminNavDashboard": "Tableau de bord",
+  "adminNavSuggestions": "Propositions",
+  "adminNavReports": "Signalements",
+  "adminNavSpots": "Spots",
+  "adminNavPosts": "Posts",
+  "adminNavUsers": "Utilisateurs",
+  "adminNavAudit": "Journal d'audit",
+  "adminNavSettings": "Paramètres de modération",
+  "adminMenu": "Menu du back-office",
+  "adminSearchPlaceholder": "Rechercher un spot, un post, un utilisateur…",
+  "adminSearchEmpty": "Aucun résultat pour « {q} »",
+  "@adminSearchEmpty": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSearchHint": "Tapez au moins 2 caractères",
+  "adminSearchSpots": "Spots",
+  "adminSearchPosts": "Posts",
+  "adminSearchUsers": "Utilisateurs",
+  "adminStatusActive": "Actif",
+  "adminStatusSuspended": "Suspendu",
+  "adminPrefsTheme": "Thème de couleurs",
+  "adminPrefsMode": "Mode d'affichage",
+  "adminPrefsLang": "Langue",
+  "adminModeSystem": "Système",
+  "adminModeLight": "Clair",
+  "adminModeDark": "Sombre",
+  "adminAccountMenu": "Compte et rôle",
+  "adminAccountTitle": "Connecté en tant que",
+  "adminAccountHintMod": "Modérateur : vous ne pouvez ni changer les rôles ni modifier les réglages.",
+  "adminAccountHintAdmin": "Admin : vous avez accès à toutes les actions.",
+  "adminSentTitle": "Notifications envoyées",
+  "adminSentEmpty": "Aucune notification envoyée pendant cette session.",
+  "adminSentHint": "Créées par l'API : elles arrivent dans l'app des destinataires.",
+  "adminSentTo": "À @{handle}",
+  "@adminSentTo": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminNotifEditApproved": "Votre proposition sur « {spot} » a été acceptée",
+  "@adminNotifEditApproved": {
+    "placeholders": {
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "adminNotifEditRejected": "Votre proposition sur « {spot} » a été refusée",
+  "@adminNotifEditRejected": {
+    "placeholders": {
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "adminNotifReportResolved": "Votre signalement a été traité",
+  "adminOptional": "facultatif",
+  "adminReasonRequired": "Motif obligatoire (3 caractères minimum)",
+  "adminUnknownUser": "Compte inconnu",
+  "adminYou": "vous",
+  "adminDeleted": "supprimé",
+  "adminSystem": "Système",
+  "adminRefresh": "Actualiser",
+  "adminDashTitle": "Tableau de bord",
+  "adminDashSubtitle": "Vue d'ensemble de l'activité et de la modération",
+  "adminKpiUsers": "Utilisateurs",
+  "adminKpiSpots": "Spots",
+  "adminKpiPosts": "Posts",
+  "adminKpiVideos": "Posts vidéo",
+  "adminKpiReports": "Signalements ouverts",
+  "adminKpiSuggestions": "Propositions en attente",
+  "adminKpiVs7": "vs 7 j précédents",
+  "adminKpiVs30": "vs 30 j précédents",
+  "adminKpiFlat": "stable",
+  "adminChartTitle": "Activité des 14 derniers jours",
+  "adminChartPosts": "Posts publiés",
+  "adminChartUsers": "Nouveaux utilisateurs",
+  "adminChartTotal": "{n} sur la période",
+  "@adminChartTotal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminChartToggle": "Afficher ou masquer la série",
+  "adminTopTitle": "Top 5 des spots",
+  "adminTopByPosts": "Posts",
+  "adminTopByRating": "Note",
+  "adminDonutTitle": "Spots par catégorie",
+  "adminDonutTotal": "spots",
+  "adminRecentTitle": "Dernières actions de modération",
+  "adminWorkTitle": "À traiter",
+  "adminWorkNone": "Rien à traiter : tout est à jour.",
+  "adminWorkSuggestions": "{n, plural, =0{0 proposition en attente} =1{1 proposition en attente} other{{n} propositions en attente}}",
+  "@adminWorkSuggestions": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminWorkReports": "{n, plural, =0{0 cible signalée} =1{1 cible signalée} other{{n} cibles signalées}}",
+  "@adminWorkReports": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminWorkSuspended": "{n, plural, =0{0 compte suspendu} =1{1 compte suspendu} other{{n} comptes suspendus}}",
+  "@adminWorkSuspended": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminWorkLate": "{n, plural, =0{aucune au-delà de 48 h} =1{dont 1 au-delà de 48 h} other{dont {n} au-delà de 48 h}}",
+  "@adminWorkLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPostsCount": "{n, plural, =0{0 post} =1{1 post} other{{n} posts}}",
+  "@adminPostsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSugTitle": "Propositions de modification",
+  "adminSugSubtitle": "Modifications de spots proposées par des utilisateurs qui n'en sont pas les auteurs",
+  "adminSugTabPending": "En attente",
+  "adminSugTabApproved": "Approuvées",
+  "adminSugTabRejected": "Refusées",
+  "adminSugSearch": "Filtrer par spot, auteur ou motif…",
+  "adminSugReason": "Motif de l'auteur",
+  "adminSugNoReason": "Aucun motif fourni",
+  "adminSugBefore": "Avant",
+  "adminSugAfter": "Après",
+  "adminSugMoved": "Déplacement de {m} m",
+  "@adminSugMoved": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSugStale": "La valeur actuelle a changé depuis la proposition : {v}",
+  "@adminSugStale": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSugSpotGone": "Ce spot n'existe plus (fusionné ou supprimé) : la proposition ne peut plus être appliquée.",
+  "adminSugApprove": "Approuver",
+  "adminSugReject": "Refuser",
+  "adminSugViewSpot": "Voir le spot",
+  "adminSugApprovedBy": "Approuvée par {name} · {time}",
+  "@adminSugApprovedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSugRejectedBy": "Refusée par {name} · {time}",
+  "@adminSugRejectedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSugRejectReason": "Motif du refus : {reason}",
+  "@adminSugRejectReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSugToastApproved": "Proposition approuvée, « {spot} » mis à jour. @{handle} est notifié.",
+  "@adminSugToastApproved": {
+    "placeholders": {
+      "spot": {
+        "type": "String"
+      },
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSugToastRejected": "Proposition refusée. @{handle} est notifié.",
+  "@adminSugToastRejected": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSugRejectTitle": "Refuser la proposition",
+  "adminSugRejectBody": "Expliquez à @{handle} pourquoi sa proposition sur « {spot} » est refusée. Le motif lui sera envoyé.",
+  "@adminSugRejectBody": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      },
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSugRejectLabel": "Motif du refus",
+  "adminSugEmptyPending": "Aucune proposition en attente",
+  "adminSugEmptyApproved": "Aucune proposition approuvée",
+  "adminSugEmptyRejected": "Aucune proposition refusée",
+  "adminSugEmptyHint": "Les propositions envoyées depuis l'app apparaîtront ici.",
+  "adminSugModeOn": "Les propositions passent par la validation d'un modérateur, à traiter sous 48 h.",
+  "adminSugFields": "{n, plural, =0{0 champ} =1{1 champ} other{{n} champs}}",
+  "@adminSugFields": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSugOverdue": "Plus de 48 h",
+  "adminSugOverdueHint": "Délai de modération de 48 h dépassé : à traiter en priorité.",
+  "adminPresetInaccurate": "Information inexacte",
+  "adminPresetUnclear": "Proposition peu claire",
+  "adminPresetSpam": "Spam ou promotion",
+  "adminPresetAlready": "Déjà corrigé",
+  "adminPresetHarass": "Harcèlement",
+  "adminPresetFake": "Usurpation d'identité",
+  "adminPresetInappropriate": "Contenu inapproprié",
+  "adminFieldTitle": "Nom",
+  "adminFieldCategory": "Catégorie",
+  "adminFieldAddress": "Adresse",
+  "adminFieldDescription": "Description",
+  "adminFieldTags": "Tags",
+  "adminFieldLocation": "Position",
+  "adminRepTitle": "Signalements",
+  "adminRepSubtitle": "Regroupés par cible, les plus récents en premier",
+  "adminRepTabOpen": "Ouverts",
+  "adminRepTabClosed": "Traités",
+  "adminRepTabAll": "Tous",
+  "adminTypeAll": "Tous",
+  "adminTypePost": "Post",
+  "adminTypeComment": "Commentaire",
+  "adminTypeSpot": "Spot",
+  "adminTypeUser": "Utilisateur",
+  "adminRepCount": "{n, plural, =0{0 signalement} =1{1 signalement} other{{n} signalements}}",
+  "@adminRepCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminRepOpenCount": "{n, plural, =0{0 ouvert} =1{1 ouvert} other{{n} ouverts}}",
+  "@adminRepOpenCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminRStatusOpen": "Ouvert",
+  "adminRStatusResolved": "Résolu",
+  "adminRStatusDismissed": "Classé sans suite",
+  "adminRepNoDetails": "Sans précision",
+  "adminRepPreview": "Aperçu de la cible",
+  "adminRepReports": "Signalements reçus",
+  "adminRepActions": "Actions",
+  "adminRepThreshold": "{n} / {max} signalements ouverts avant masquage automatique",
+  "@adminRepThreshold": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adminRepThresholdOff": "Masquage automatique désactivé",
+  "adminRepDeletedTarget": "Cible supprimée ou introuvable.",
+  "adminRepClosedBy": "Traité par {name} · {time}",
+  "@adminRepClosedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRepEmptyOpen": "Aucun signalement ouvert",
+  "adminRepEmptyClosed": "Aucun signalement traité",
+  "adminRepEmptyAll": "Aucun signalement",
+  "adminRepEmptyHint": "Les signalements envoyés depuis l'app apparaîtront ici.",
+  "adminRepNearby": "Spots proches",
+  "adminRepNoNearby": "Aucun autre spot à moins de 1 km",
+  "adminRepDismissTitle": "Classer sans suite ?",
+  "adminRepDismissBody": "{n, plural, =0{Aucun signalement ouvert sur cette cible.} =1{Le signalement ouvert sur cette cible sera fermé sans action.} other{Les {n} signalements ouverts sur cette cible seront fermés sans action.}}",
+  "@adminRepDismissBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminRepOnPost": "Sur le post de @{handle} · {spot}",
+  "@adminRepOnPost": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      },
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "adminResolutionHidden": "post masqué",
+  "adminResolutionShown": "post réaffiché",
+  "adminResolutionDeleted": "cible supprimée",
+  "adminResolutionSuspended": "compte suspendu",
+  "adminResolutionMerged": "spots fusionnés",
+  "adminResolutionDismissed": "sans suite",
+  "adminResolutionAutoHidden": "masqué automatiquement",
+  "adminResolutionEdited": "spot modifié",
+  "adminActHidePost": "Masquer le post",
+  "adminActShowPost": "Afficher le post",
+  "adminActDeleteComment": "Supprimer le commentaire",
+  "adminActSuspend": "Suspendre l'utilisateur",
+  "adminActReactivate": "Réactiver l'utilisateur",
+  "adminActSuspendAuthor": "Suspendre l'auteur",
+  "adminActMerge": "Fusionner les doublons",
+  "adminActEditSpot": "Modifier le spot",
+  "adminActDismiss": "Classer sans suite",
+  "adminActViewPost": "Voir le post",
+  "adminActOpenUser": "Voir le profil",
+  "adminActPreview": "Aperçu",
+  "adminActOpenSpot": "Voir le spot",
+  "adminActDetails": "Détails",
+  "adminToastPostHidden": "Post masqué · signaleurs notifiés",
+  "adminToastPostShown": "Post de nouveau visible",
+  "adminToastCommentDeleted": "Commentaire supprimé",
+  "adminToastUserSuspended": "@{handle} est suspendu",
+  "@adminToastUserSuspended": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminToastUserReactivated": "@{handle} est réactivé",
+  "@adminToastUserReactivated": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminToastDismissed": "{n, plural, =0{Aucun signalement classé} =1{1 signalement classé sans suite} other{{n} signalements classés sans suite}}",
+  "@adminToastDismissed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminCommentDeleteTitle": "Supprimer le commentaire ?",
+  "adminCommentDeleteBody": "Le commentaire de @{handle} sera définitivement supprimé.",
+  "@adminCommentDeleteBody": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminColCover": "Couverture",
+  "adminColName": "Nom",
+  "adminColCategory": "Catégorie",
+  "adminColPosts": "Posts",
+  "adminColRating": "Note",
+  "adminColCreator": "Créateur",
+  "adminColCreated": "Créé le",
+  "adminColActions": "Actions",
+  "adminColMedia": "Média",
+  "adminColCaption": "Légende",
+  "adminColSpot": "Spot",
+  "adminColAuthor": "Auteur",
+  "adminColLikes": "J'aime",
+  "adminColComments": "Comm.",
+  "adminColDate": "Date",
+  "adminColVisibility": "Visibilité",
+  "adminColUser": "Utilisateur",
+  "adminColRole": "Rôle",
+  "adminColStatus": "Statut",
+  "adminColReports": "Signal.",
+  "adminColJoined": "Inscrit le",
+  "adminEmptyFiltered": "Aucun résultat",
+  "adminEmptyFilteredHint": "Essayez un autre mot-clé ou réinitialisez les filtres.",
+  "adminResetFilters": "Réinitialiser les filtres",
+  "adminPager": "{start}–{end} sur {total}",
+  "@adminPager": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPrev": "Page précédente",
+  "adminNext": "Page suivante",
+  "adminSortBy": "Trier par {col}",
+  "@adminSortBy": {
+    "placeholders": {
+      "col": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSpotsTitle": "Spots",
+  "adminSpotsSubtitle": "{n, plural, =0{Aucun spot référencé} =1{1 spot référencé} other{{n} spots référencés}}",
+  "@adminSpotsSubtitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSpotsSearch": "Rechercher par nom, adresse, tag…",
+  "adminCatAll": "Toutes catégories",
+  "adminEditTitle": "Modifier le spot",
+  "adminEditNameHelp": "3 à 80 caractères",
+  "adminWarnNameDup": "Un autre spot porte déjà ce nom",
+  "adminErrTag": "Tag invalide : 30 caractères maximum, sans espace",
+  "adminErrTagDup": "Ce tag est déjà présent",
+  "adminEditTagsHelp": "Entrée ou virgule pour ajouter ; 10 tags maximum",
+  "adminEditTagPlaceholder": "Ajouter un tag…",
+  "adminEditMapHelp": "Touchez la carte pour déplacer le spot. Le cercle montre le rayon anti-doublon (50 m).",
+  "adminEditMoved": "Déplacé de {m} m",
+  "@adminEditMoved": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "adminEditNotMoved": "Position d'origine",
+  "adminEditResetPos": "Position initiale",
+  "adminWarnNear": "« {name} » est à {m} m : doublon possible",
+  "@adminWarnNear": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "adminEditSaved": "« {name} » mis à jour",
+  "@adminEditSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEditDiscardTitle": "Abandonner les modifications ?",
+  "adminEditDiscardBody": "Les changements non enregistrés seront perdus.",
+  "adminEditDiscard": "Abandonner",
+  "adminEditDanger": "Zone sensible",
+  "adminEditCreatedBy": "Créé par {name} le {date}",
+  "@adminEditCreatedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEditDirty": "{n, plural, =0{Aucun champ modifié} =1{1 champ modifié} other{{n} champs modifiés}}",
+  "@adminEditDirty": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminEditClean": "Aucune modification",
+  "adminEditInvalid": "Corrigez les erreurs pour enregistrer",
+  "adminEditRemoveTag": "Retirer le tag {tag}",
+  "@adminEditRemoveTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEditMergeHelp": "Déplace tous les posts vers un autre spot, puis marque celui-ci comme fusionné.",
+  "adminEditDeleteHelp": "Supprime le spot et tous ses posts.",
+  "adminEditViewPosts": "Voir ses posts",
+  "adminEditGone": "Ce spot n'existe plus.",
+  "adminDelTitle": "Supprimer « {name} » ?",
+  "@adminDelTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDelBody": "Cette action est définitive. Les éléments rattachés seront aussi supprimés : {n, plural, =0{aucun post} =1{1 post} other{{n} posts}}, leurs commentaires et J'aime, les notes et les signets.",
+  "@adminDelBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminDelAck": "Je comprends que les posts de ce spot seront supprimés en cascade",
+  "adminDelDone": "« {name} » supprimé",
+  "@adminDelDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMergeTitle": "Fusionner des doublons",
+  "adminMergeSource": "Doublon (sera fusionné)",
+  "adminMergeTarget": "Spot conservé",
+  "adminMergePick": "Choisissez le spot à conserver",
+  "adminMergeSearch": "Rechercher un spot par nom…",
+  "adminMergeNear": "Doublons probables (moins de {m} m)",
+  "@adminMergeNear": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMergeNoneNear": "Aucun spot à moins de {m} m. Spots les plus proches :",
+  "@adminMergeNoneNear": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMergeResults": "Résultats de recherche",
+  "adminMergeNoResults": "Aucun spot ne correspond",
+  "adminMergeSwap": "Inverser",
+  "adminMergeChange": "Changer",
+  "adminMergeSummary": "Ce qui va se passer",
+  "adminMergeSPosts": "{n, plural, =0{Aucun post à déplacer vers « {name} »} =1{1 post déplacé vers « {name} »} other{{n} posts déplacés vers « {name} »}}",
+  "@adminMergeSPosts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMergeSRatings": "{n} avis réunis, note recalculée (environ {rating} ★)",
+  "@adminMergeSRatings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMergeSTags": "Tags du spot conservé : {tags}",
+  "@adminMergeSTags": {
+    "placeholders": {
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMergeSDelete": "« {name} » sera marqué comme fusionné et redirigera vers le spot conservé",
+  "@adminMergeSDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMergeSReports": "{n, plural, =0{Aucun signalement ouvert sur le doublon} =1{1 signalement ouvert sur le doublon sera résolu} other{{n} signalements ouverts sur le doublon seront résolus}}",
+  "@adminMergeSReports": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMergeConfirm": "Fusionner",
+  "adminMergeDone": "« {from} » fusionné dans « {to} » ({n} posts déplacés)",
+  "@adminMergeDone": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMergeDistance": "à {m} m",
+  "@adminMergeDistance": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMergeFar": "Les deux spots sont à {m} m l'un de l'autre (plus de 200 m) : vérifiez qu'il s'agit bien du même lieu.",
+  "@adminMergeFar": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPostsTitle": "Posts",
+  "adminPostsSubtitle": "{n} posts · {h} masqué(s)",
+  "@adminPostsSubtitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPostsSearch": "Rechercher une légende, un spot, un auteur…",
+  "adminVisAll": "Tous",
+  "adminVisVisible": "Visibles",
+  "adminVisHidden": "Masqués",
+  "adminMediaAll": "Tous médias",
+  "adminMediaPhoto": "Photos",
+  "adminMediaVideo": "Vidéos",
+  "adminBadgeVisible": "Visible",
+  "adminBadgeHidden": "Masqué",
+  "adminPreviewTitle": "Post de @{handle}",
+  "@adminPreviewTitle": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPreviewComments": "Commentaires ({n})",
+  "@adminPreviewComments": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPreviewNoComments": "Aucun commentaire",
+  "adminSec": "{n} s",
+  "@adminSec": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPreviewRulesOk": "{n} / {max} médias · vidéos ≤ {s} s : conforme",
+  "@adminPreviewRulesOk": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "adminPreviewRulesKo": "Hors des règles actuelles ({n} / {max} médias, vidéos ≤ {s} s)",
+  "@adminPreviewRulesKo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMediaPrev": "Média précédent",
+  "adminMediaNext": "Média suivant",
+  "adminUsersTitle": "Utilisateurs",
+  "adminUsersSubtitle": "{n} comptes · {s} suspendu(s)",
+  "@adminUsersSubtitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersSearch": "Rechercher par nom ou @pseudo…",
+  "adminRoleAll": "Tous les rôles",
+  "adminStatusAll": "Tous les statuts",
+  "adminRoleLocked": "Seul un admin peut changer les rôles",
+  "adminRoleSelf": "Vous ne pouvez pas modifier votre propre rôle",
+  "adminRoleTitle": "Changer le rôle de @{handle} ?",
+  "@adminRoleTitle": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRoleBody": "{fromRole} → {toRole} pour {name}. Le changement est immédiat.",
+  "@adminRoleBody": {
+    "placeholders": {
+      "fromRole": {
+        "type": "String"
+      },
+      "toRole": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRoleDone": "@{handle} est maintenant {role}",
+  "@adminRoleDone": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspTitle": "Suspendre @{handle} ?",
+  "@adminSuspTitle": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspBody": "L'utilisateur ne pourra plus publier, commenter ni proposer de modifications. Ses contenus restent en ligne.",
+  "adminSuspReason": "Motif de la suspension",
+  "adminReactTitle": "Réactiver @{handle} ?",
+  "@adminReactTitle": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminReactBody": "L'utilisateur retrouvera l'accès complet à son compte.",
+  "adminSuspSelf": "Vous ne pouvez pas vous suspendre vous-même",
+  "adminSuspMod": "Un modérateur ne peut pas suspendre un autre modérateur ou un admin",
+  "adminUserDetails": "Détails de l'utilisateur",
+  "adminUserJoined": "Inscrit le {date}",
+  "@adminUserJoined": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUserPosts": "Posts",
+  "adminUserSpots": "Spots créés",
+  "adminUserLikes": "J'aime reçus",
+  "adminUserReportsAgainst": "Signalements",
+  "adminUserHistory": "Historique de modération",
+  "adminUserNoHistory": "Aucune action de modération le concernant",
+  "adminUserNoPosts": "Aucun post",
+  "adminUserRole": "Rôle",
+  "adminUserSuggestions": "Propositions envoyées",
+  "adminUserSugStats": "{p} en attente · {a} approuvée(s) · {rj} refusée(s)",
+  "@adminUserSugStats": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      },
+      "a": {
+        "type": "int"
+      },
+      "rj": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUserReportsList": "Signalements le concernant",
+  "adminUserNoReports": "Aucun signalement",
+  "adminUserActionsDone": "Actions de modération effectuées : {n}",
+  "@adminUserActionsDone": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUserSuspendedReason": "Motif de la suspension : {reason}",
+  "@adminUserSuspendedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminAuditTitle": "Journal d'audit",
+  "adminAuditSubtitle": "Qui a fait quoi et quand. Chaque action est ajoutée en temps réel.",
+  "adminAuditActorAll": "Tous les auteurs",
+  "adminAuditKindAll": "Toutes les actions",
+  "adminAuditKindSuggestions": "Propositions",
+  "adminAuditKindReports": "Signalements",
+  "adminAuditKindContent": "Posts et commentaires",
+  "adminAuditKindSpots": "Spots",
+  "adminAuditKindUsers": "Utilisateurs",
+  "adminAuditKindSettings": "Paramètres",
+  "adminAuditPeriodAll": "Toute la période",
+  "adminAuditPeriodToday": "Aujourd'hui",
+  "adminAuditPeriodWeek": "7 derniers jours",
+  "adminAuditSearch": "Rechercher dans le journal…",
+  "adminAuditExport": "Copier en CSV",
+  "adminAuditExported": "{n} entrée(s) copiée(s) au format CSV dans le presse-papiers",
+  "@adminAuditExported": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminAuditNew": "Cette session",
+  "adminAuditCount": "{n, plural, =0{0 entrée} =1{1 entrée} other{{n} entrées}}",
+  "@adminAuditCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminAuditEmpty": "Aucune entrée ne correspond aux filtres",
+  "adminLogApproveEdit": "{actor} a approuvé une modification de {target}",
+  "@adminLogApproveEdit": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogRejectEdit": "{actor} a refusé une modification de {target}",
+  "@adminLogRejectEdit": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogHidePost": "{actor} a masqué {target}",
+  "@adminLogHidePost": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogUnhidePost": "{actor} a rendu visible {target}",
+  "@adminLogUnhidePost": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogAutoHidePost": "{actor} : {target} masqué automatiquement (seuil atteint)",
+  "@adminLogAutoHidePost": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogDeletePost": "{actor} a supprimé {target}",
+  "@adminLogDeletePost": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogDeleteComment": "{actor} a supprimé {target}",
+  "@adminLogDeleteComment": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogSuspendUser": "{actor} a suspendu {target}",
+  "@adminLogSuspendUser": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogReactivateUser": "{actor} a réactivé {target}",
+  "@adminLogReactivateUser": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogChangeRole": "{actor} a changé le rôle de {target}",
+  "@adminLogChangeRole": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogDismissReport": "{actor} a classé sans suite les signalements sur {target}",
+  "@adminLogDismissReport": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogResolveReport": "{actor} a résolu les signalements sur {target}",
+  "@adminLogResolveReport": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogMergeSpots": "{actor} a fusionné {target} dans « {into} »",
+  "@adminLogMergeSpots": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "into": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogEditSpot": "{actor} a modifié {target}",
+  "@adminLogEditSpot": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogDeleteSpot": "{actor} a supprimé le spot {target}",
+  "@adminLogDeleteSpot": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogUpdateSettings": "{actor} a mis à jour les paramètres de modération",
+  "@adminLogUpdateSettings": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLogUnknown": "{actor} : {action} sur {target}",
+  "@adminLogUnknown": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminTgtPost": "le post de @{handle}",
+  "@adminTgtPost": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminTgtPostUnknown": "un post supprimé",
+  "adminTgtComment": "un commentaire",
+  "adminTgtSpot": "« {name} »",
+  "@adminTgtSpot": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminTgtUser": "@{handle}",
+  "@adminTgtUser": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMetaReason": "Motif : {reason}",
+  "@adminMetaReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMetaFields": "Champs : {fields}",
+  "@adminMetaFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMetaRole": "{fromRole} → {toRole}",
+  "@adminMetaRole": {
+    "placeholders": {
+      "fromRole": {
+        "type": "String"
+      },
+      "toRole": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMetaPosts": "{n} post(s) déplacé(s)",
+  "@adminMetaPosts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMetaThreshold": "Seuil de masquage : {n}",
+  "@adminMetaThreshold": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminMetaCount": "{n} signalement(s)",
+  "@adminMetaCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSetTitle": "Paramètres de modération",
+  "adminSetSubtitle": "Règles appliquées par l'app et le back-office",
+  "adminSetReports": "Signalements",
+  "adminSetThreshold": "Seuil de masquage automatique",
+  "adminSetThresholdHelp": "Signaleurs distincts avant qu'un post soit masqué automatiquement (0 = désactivé, 20 maximum)",
+  "adminSetUnitReports": "signaleurs",
+  "adminSetCancel": "Annuler les changements",
+  "adminSetDefaults": "Valeurs par défaut",
+  "adminSetSaved": "Paramètres de modération enregistrés",
+  "adminSetDirty": "Modifications non enregistrées",
+  "adminSetClean": "Tout est enregistré",
+  "adminSetErrRange": "Valeur attendue : nombre entier entre {min} et {max}",
+  "@adminSetErrRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSetImpact": "Impact des réglages",
+  "adminSetImpactHide": "{n} post(s) visible(s) atteignent déjà ce seuil de signaleurs",
+  "@adminSetImpactHide": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSetImpactNoneHide": "Aucun post visible n'atteint ce seuil de signalements",
+  "adminSetImpactOff": "Masquage automatique désactivé : seuls les modérateurs masquent les posts",
+  "adminSetImpactPending": "{n} proposition(s) en attente à traiter",
+  "@adminSetImpactPending": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSetDefaultsApplied": "Valeurs par défaut chargées : enregistrez pour les appliquer",
+  "adminSetReverted": "Changements annulés",
+  "adminSetCurrent": "Valeur enregistrée : {v}",
+  "@adminSetCurrent": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSetAdminOnly": "Seul un admin peut modifier les réglages de modération",
+  "adminSetRules": "Règles de l'app",
+  "adminSetRulesHint": "Fixées dans l'app et l'API (lecture seule)",
+  "adminSetMaxItems": "Médias max par post",
+  "adminSetMaxVideo": "Durée max d'une vidéo",
+  "adminSetMaxImageMb": "Poids max d'une photo",
+  "adminSetMaxVideoMb": "Poids max d'une vidéo",
+  "adminSetDupRadius": "Rayon anti-doublon",
+  "adminSetDelay": "Délai de modération",
+  "adminSetFarMerge": "Avertissement de fusion lointaine",
+  "adminSetValueItems": "{n} médias",
+  "@adminSetValueItems": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSetValueSeconds": "{n} s",
+  "@adminSetValueSeconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSetValueMb": "{n} Mo",
+  "@adminSetValueMb": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSetValueMeters": "{n} m",
+  "@adminSetValueMeters": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminSetValueHours": "{n} h",
+  "@adminSetValueHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
+}
