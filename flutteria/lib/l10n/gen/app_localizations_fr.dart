@@ -419,4 +419,320 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorInvalidLocation => 'Position invalide';
+
+  @override
+  String get feedYourPost => 'Publier';
+
+  @override
+  String get feedCategories => 'Catégories';
+
+  @override
+  String feedFilterLabel(String category) {
+    return 'Filtrer : $category';
+  }
+
+  @override
+  String get feedCaughtUp => 'Vous êtes à jour';
+
+  @override
+  String get feedCaughtUpHint => 'Vous avez vu tous les posts récents.';
+
+  @override
+  String get feedEmpty => 'Aucun post ici';
+
+  @override
+  String get feedEmptyHint => 'Essayez une autre catégorie.';
+
+  @override
+  String get feedClearFilter => 'Voir tous les posts';
+
+  @override
+  String get feedMore => 'plus';
+
+  @override
+  String get feedMoreOptions => 'Plus d\'options';
+
+  @override
+  String get feedViewOneComment => 'Voir le commentaire';
+
+  @override
+  String feedViewAllComments(String count) {
+    return 'Voir les $count commentaires';
+  }
+
+  @override
+  String get feedTapToRate => 'Touchez une étoile pour noter ce spot';
+
+  @override
+  String feedYouRated(int value) {
+    return 'Vous avez donné $value/5 · touchez pour modifier';
+  }
+
+  @override
+  String feedRated(int value) {
+    return 'Merci ! Vous avez donné $value/5';
+  }
+
+  @override
+  String feedRateStars(int value) {
+    return '$value étoile(s)';
+  }
+
+  @override
+  String get feedYourRating => 'Votre note';
+
+  @override
+  String get feedUnlike => 'Je n\'aime plus';
+
+  @override
+  String get feedSaveSpot => 'Mettre un signet sur le spot';
+
+  @override
+  String get feedUnsaveSpot => 'Retirer le signet du spot';
+
+  @override
+  String feedSaved(String spot) {
+    return 'Signet ajouté : $spot';
+  }
+
+  @override
+  String feedUnsaved(String spot) {
+    return 'Signet retiré : $spot';
+  }
+
+  @override
+  String get feedLinkCopied => 'Lien copié';
+
+  @override
+  String get feedSuggestedSpots => 'Spots populaires près de vous';
+
+  @override
+  String get feedSuggestedPeople => 'Suggestions pour vous';
+
+  @override
+  String get feedViewProfile => 'Profil';
+
+  @override
+  String get feedLanguageLine => 'Langue · Français';
+
+  @override
+  String get feedCopyright => '© 2026 SPOTSHARE · PROJET ÉTUDIANT';
+
+  @override
+  String feedFollowed(String user) {
+    return 'Vous suivez maintenant $user';
+  }
+
+  @override
+  String feedUnfollowed(String user) {
+    return 'Vous ne suivez plus $user';
+  }
+
+  @override
+  String get feedReportTitlePost => 'Signaler ce post';
+
+  @override
+  String get feedReportTitleComment => 'Signaler ce commentaire';
+
+  @override
+  String get feedReportTitleSpot => 'Signaler ce spot';
+
+  @override
+  String get feedReportTitleUser => 'Signaler cet utilisateur';
+
+  @override
+  String get feedReportHint =>
+      'Votre signalement est anonyme. Un modérateur l\'examinera.';
+
+  @override
+  String get feedReportReasonSpam => 'Spam ou publicité';
+
+  @override
+  String get feedReportReasonInappropriate => 'Contenu inapproprié';
+
+  @override
+  String get feedReportReasonWrongInfo => 'Informations erronées';
+
+  @override
+  String get feedReportReasonDuplicate => 'Doublon d\'un autre spot';
+
+  @override
+  String get feedReportReasonOther => 'Autre';
+
+  @override
+  String get feedReportDetails => 'Détails (facultatif)';
+
+  @override
+  String get feedReportDetailsHint => 'Ajoutez des précisions…';
+
+  @override
+  String get feedReportSend => 'Envoyer le signalement';
+
+  @override
+  String get feedReportSent =>
+      'Merci, votre signalement a été envoyé aux modérateurs';
+
+  @override
+  String get feedReportAutoHidden =>
+      'Merci : ce post est masqué en attendant les modérateurs';
+
+  @override
+  String get postTitle => 'Publication';
+
+  @override
+  String get postUnavailable => 'Publication indisponible';
+
+  @override
+  String get postUnavailableHint =>
+      'Elle a été supprimée ou masquée par la modération.';
+
+  @override
+  String postCommentsTitle(String count) {
+    return 'Commentaires ($count)';
+  }
+
+  @override
+  String get postSeeSpot => 'Voir le spot';
+
+  @override
+  String postPostsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String postMediaOf(int index, int count) {
+    return 'Média $index sur $count';
+  }
+
+  @override
+  String get postPrevious => 'Post précédent';
+
+  @override
+  String get postNext => 'Post suivant';
+
+  @override
+  String get postLightboxHint =>
+      'Pincez ou touchez deux fois pour zoomer · balayez pour changer de média';
+
+  @override
+  String get postMenuSeeSpot => 'Voir le spot';
+
+  @override
+  String get postMenuOpenPost => 'Ouvrir le post';
+
+  @override
+  String postMenuProfile(String user) {
+    return 'Voir le profil de $user';
+  }
+
+  @override
+  String get postMenuShare => 'Partager…';
+
+  @override
+  String get postMenuShowOnMap => 'Voir sur la carte';
+
+  @override
+  String get postMenuReport => 'Signaler le post';
+
+  @override
+  String get postMenuDelete => 'Supprimer le post';
+
+  @override
+  String get postMenuEditCaption => 'Modifier la légende';
+
+  @override
+  String get postCaptionHint => 'Écrivez une légende…';
+
+  @override
+  String get postCaptionUpdated => 'Légende mise à jour';
+
+  @override
+  String get postDeleteTitle => 'Supprimer ce post ?';
+
+  @override
+  String get postDeleteBody => 'Il disparaîtra du spot et de votre profil.';
+
+  @override
+  String get postDeleted => 'Post supprimé';
+
+  @override
+  String get commentTitle => 'Commentaires';
+
+  @override
+  String get commentAdd => 'Ajouter un commentaire…';
+
+  @override
+  String get commentNone =>
+      'Aucun commentaire pour l\'instant. Lancez la conversation !';
+
+  @override
+  String get commentReply => 'Répondre';
+
+  @override
+  String get commentDelete => 'Supprimer';
+
+  @override
+  String get commentDeleteTitle => 'Supprimer ce commentaire ?';
+
+  @override
+  String get commentDeleted => 'Commentaire supprimé';
+
+  @override
+  String get commentLike => 'Aimer le commentaire';
+
+  @override
+  String get shareTitle => 'Partager';
+
+  @override
+  String get shareSendTo => 'Envoyer dans une conversation';
+
+  @override
+  String get shareCopyLink => 'Copier le lien';
+
+  @override
+  String get shareWhatsapp => 'WhatsApp';
+
+  @override
+  String get shareEmail => 'E-mail';
+
+  @override
+  String get shareMore => 'Plus…';
+
+  @override
+  String get shareSent => 'Envoyé ✓';
+
+  @override
+  String shareSentTo(String name) {
+    return 'Envoyé à $name';
+  }
+
+  @override
+  String get shareView => 'Voir';
+
+  @override
+  String get shareNoTargets => 'Aucune conversation pour l\'instant';
+
+  @override
+  String get shareGroup => 'Groupe';
+
+  @override
+  String get immersiveSound => 'Son des vidéos';
+
+  @override
+  String get immersiveCreate => 'Créer un post';
+
+  @override
+  String get immersiveBookmark => 'Signet';
+
+  @override
+  String get immersiveSpot => 'Spot';
+
+  @override
+  String get immersiveEmpty => 'Aucun post à afficher pour le moment';
 }
