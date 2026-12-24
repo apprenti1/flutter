@@ -1,0 +1,10 @@
+# Configuration de `flutter gen-l10n` (Flutter 3.50).
+# Ne pas éditer app_fr.arb / app_en.arb à la main : ils sont produits par
+# `python tool/l10n.py`, qui fusionne les fragments de lib/l10n/src/.
+arb-dir: lib/l10n
+template-arb-file: app_fr.arb
+output-dir: lib/l10n/gen
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+preferred-supported-locales: [fr]
+nullable-getter: false
