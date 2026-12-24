@@ -59,18 +59,31 @@ final addressSuggestionsProvider = FutureProvider.autoDispose.family<List<Place>
 /// Leurs médias déjà envoyés ont une URL ; les autres ont une URL vide
 /// (`NetworkMedia` affiche alors son icône de repli).
 final pendingCreatedPostsProvider = Provider<List<Post>>((ref) {
+  final me = ref.watch(currentUserProvider).value;
   final uid = ref.watch(currentUidProvider) ?? '';
   final ops = ref.watch(pendingOpsProvider).value ?? const [];
   return [
     for (final op in ops)
-      if (op.type == createPostOpType) _pendingPost(CreatePostPayload.fromJson(op.payload), uid, op.createdAt),
+      if (op.type == createPostOpType) _pendingPost(CreatePostPayload.fromJson(op.payload), uid, me, op.createdAt),
   ];
 });
 
-Post _pendingPost(CreatePostPayload p, String uid, DateTime createdAt) => Post(
+/// Noms des spots créés hors ligne (pas encore dans Firestore), pour que la
+/// carte d'un post en attente affiche quand même le nom de son spot.
+final pendingSpotTitlesProvider = Provider<Map<String, String>>((ref) {
+  final ops = ref.watch(pendingOpsProvider).value ?? const [];
+  return {
+    for (final op in ops)
+      if (op.type == createPostOpType) op.payload['spotId'] as String: op.payload['spotTitle'] as String? ?? '',
+  };
+});
+
+Post _pendingPost(CreatePostPayload p, String uid, AppUser? me, DateTime createdAt) => Post(
   id: p.postId,
   spotId: p.spotId,
   authorId: uid,
+  authorName: me?.label ?? '',
+  authorAvatarUrl: me?.avatarUrl,
   media: [for (final m in p.media) m.uploaded ?? Media(type: m.isVideo ? MediaType.video : MediaType.image, url: '')],
   caption: p.caption,
   hashtags: extractHashtags(p.caption),

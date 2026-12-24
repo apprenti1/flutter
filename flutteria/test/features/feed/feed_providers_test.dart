@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutteria/features/create/data/create_post_payload.dart';
 import 'package:flutteria/core/offline/offline_providers.dart';
 import 'package:flutteria/core/offline/pending_op.dart';
 import 'package:flutteria/data/providers.dart';
@@ -48,7 +49,7 @@ void main() {
       id: 'p-off',
       type: 'create_post',
       createdAt: DateTime(2026, 12, 24),
-      payload: const {'id': 'p-off', 'spotId': 's2', 'caption': '', 'media': []},
+      payload: const CreatePostPayload(postId: 'p-off', spotId: 's2', spotTitle: 'Spot', media: []).toJson(),
     );
     final c = make(pending: [op]);
     c.listen(pendingOpsProvider, (_, _) {});

@@ -2,11 +2,10 @@ import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/location/location_providers.dart';
-import '../../../../core/offline/offline_providers.dart';
-import '../../../../core/offline/pending_op.dart';
 import '../../../../data/providers.dart';
 import '../../../../domain/entities/entities.dart';
 import '../../../../domain/usecases/geo.dart';
+import '../../../create/presentation/providers/create_providers.dart';
 
 // ============================================================================
 // Lectures partagées par le fil, l'Immersif et la page Post.
@@ -21,44 +20,12 @@ final feedPostsByIdProvider = Provider<Map<String, Post>>((ref) {
   return {for (final p in posts) p.id: p};
 });
 
-/// Posts créés hors ligne, encore dans la file d'envoi (OFF-10).
-///
-/// La zone Création met en file une opération `create_post` dont le payload
-/// contient au moins `id`, `spotId`, `caption` et `media` (voir docs/requests/A.md).
+/// Posts créés hors ligne, encore dans la file d'envoi (OFF-10), indexés par
+/// id. Source unique : `pendingCreatedPostsProvider` de la zone Création, qui
+/// connaît la forme du payload `create_post` (`CreatePostPayload`).
 final pendingPostsProvider = Provider<Map<String, Post>>((ref) {
-  final ops = ref.watch(pendingOpsProvider).value ?? const <PendingOp>[];
-  final me = ref.watch(currentUserProvider).value;
-  final result = <String, Post>{};
-  for (final op in ops.where((o) => o.type == 'create_post')) {
-    final post = postFromPendingOp(op, me);
-    if (post != null) result[post.id] = post;
-  }
-  return result;
+  return {for (final p in ref.watch(pendingCreatedPostsProvider)) p.id: p};
 });
-
-/// Construit un post « en attente » à partir d'une opération de la file.
-/// Tolérant : un payload incomplet donne `null` (rien n'est affiché).
-Post? postFromPendingOp(PendingOp op, AppUser? me) {
-  final p = op.payload;
-  final draft = p['post'] is Map ? Map<String, dynamic>.from(p['post'] as Map) : p;
-  final spotId = draft['spotId'] ?? (draft['spot'] is Map ? (draft['spot'] as Map)['id'] : null);
-  if (spotId is! String) return null;
-  final media = [
-    for (final m in (draft['media'] as List? ?? const []))
-      if (m is Map) Media.fromJson(Map<String, dynamic>.from(m)),
-  ];
-  return Post(
-    id: draft['id'] as String? ?? op.id,
-    spotId: spotId,
-    authorId: me?.uid ?? '',
-    authorName: me?.label ?? '',
-    authorAvatarUrl: me?.avatarUrl,
-    media: media,
-    caption: draft['caption'] as String? ?? '',
-    createdAt: op.createdAt,
-    pendingSync: true,
-  );
-}
 
 /// Un post, où qu'il soit : file d'envoi, fil déjà chargé, ou lecture
 /// Firestore dédiée (lien profond, post d'un spot). `null` = supprimé.

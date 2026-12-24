@@ -11,6 +11,7 @@ import '../../../../data/providers.dart';
 import '../providers/post_providers.dart';
 import 'post_menu_sheet.dart';
 import 'post_texts.dart';
+import '../../../create/presentation/providers/create_providers.dart' show pendingSpotTitlesProvider;
 
 /// En-tête d'un post : avatar, pseudo, badge « en attente », nom du spot
 /// cliquable avec la distance (FEED-10, GEO-05), menu « … ».
@@ -88,7 +89,11 @@ class SpotLink extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final title = ref.watch(spotsByIdProvider.select((m) => m[spotId]?.title)) ?? '';
+    // Un spot créé hors ligne n'est pas encore dans Firestore : nom pris dans la file.
+    final title =
+        ref.watch(spotsByIdProvider.select((m) => m[spotId]?.title)) ??
+        ref.watch(pendingSpotTitlesProvider.select((m) => m[spotId])) ??
+        '';
     final km = showDistance ? ref.watch(spotDistanceKmProvider(spotId)) : null;
     final colors = context.colors;
     final extra = [if (km != null) distanceText(context.l10n, km), ?trailing];
