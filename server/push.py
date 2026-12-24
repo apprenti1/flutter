@@ -177,7 +177,7 @@ def _multicast(tokens, title, body, data, channel, collapse_key) -> messaging.Mu
                 channel_id=channel,
                 tag=collapse_key,
                 icon="ic_stat_spotshare",
-                color="#E1306C",
+                color="#DD2A7B",
             ),
         ),
         apns=messaging.APNSConfig(
