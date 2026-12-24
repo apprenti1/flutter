@@ -1,4 +1,4 @@
-"""Entité Comment : un commentaire sur un spot."""
+"""Entité Comment : un commentaire sur un post (sur un spot en v1)."""
 from pydantic import BaseModel, ConfigDict, Field
 
 
