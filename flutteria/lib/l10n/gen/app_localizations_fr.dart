@@ -3581,4 +3581,47 @@ class AppLocalizationsFr extends AppLocalizations {
   String adminSetValueHours(int n) {
     return '$n h';
   }
+
+  @override
+  String get systemChannelSocialName => 'Activité';
+
+  @override
+  String get systemChannelSocialDescription =>
+      'J\'aime, commentaires, abonnements, notes, mentions et modération';
+
+  @override
+  String get systemChannelMessagesName => 'Messages';
+
+  @override
+  String get systemChannelMessagesDescription =>
+      'Nouveaux messages privés et de groupe';
+
+  @override
+  String get systemChannelSyncName => 'Publications';
+
+  @override
+  String get systemChannelSyncDescription =>
+      'Posts envoyés en arrière-plan au retour du réseau';
+
+  @override
+  String get systemPostPublishedTitle => 'Votre post a été publié';
+
+  @override
+  String get systemPostPublishedBody =>
+      'Il a été envoyé dès le retour du réseau. Touchez pour le voir.';
+
+  @override
+  String get systemPushToggle => 'Notifications push';
+
+  @override
+  String get systemPushToggleSubtitle =>
+      'J\'aime, commentaires, abonnements et messages sur cet appareil';
+
+  @override
+  String get systemPushBlocked =>
+      'Notifications bloquées dans les réglages du téléphone';
+
+  @override
+  String get systemPushUnsupported =>
+      'Pas de notifications push sur cette plateforme';
 }

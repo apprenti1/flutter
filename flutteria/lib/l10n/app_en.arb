@@ -979,5 +979,17 @@
   "adminSetValueSeconds": "{n} s",
   "adminSetValueMb": "{n} MB",
   "adminSetValueMeters": "{n} m",
-  "adminSetValueHours": "{n} h"
+  "adminSetValueHours": "{n} h",
+  "systemChannelSocialName": "Activity",
+  "systemChannelSocialDescription": "Likes, comments, follows, ratings, mentions and moderation",
+  "systemChannelMessagesName": "Messages",
+  "systemChannelMessagesDescription": "New direct and group messages",
+  "systemChannelSyncName": "Publishing",
+  "systemChannelSyncDescription": "Posts sent in the background when the network is back",
+  "systemPostPublishedTitle": "Your post is live",
+  "systemPostPublishedBody": "It was sent as soon as the network came back. Tap to see it.",
+  "systemPushToggle": "Push notifications",
+  "systemPushToggleSubtitle": "Likes, comments, follows and messages on this device",
+  "systemPushBlocked": "Notifications are blocked in the phone settings",
+  "systemPushUnsupported": "No push notifications on this platform"
 }

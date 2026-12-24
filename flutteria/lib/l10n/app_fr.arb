@@ -2563,5 +2563,17 @@
         "type": "int"
       }
     }
-  }
+  },
+  "systemChannelSocialName": "Activité",
+  "systemChannelSocialDescription": "J'aime, commentaires, abonnements, notes, mentions et modération",
+  "systemChannelMessagesName": "Messages",
+  "systemChannelMessagesDescription": "Nouveaux messages privés et de groupe",
+  "systemChannelSyncName": "Publications",
+  "systemChannelSyncDescription": "Posts envoyés en arrière-plan au retour du réseau",
+  "systemPostPublishedTitle": "Votre post a été publié",
+  "systemPostPublishedBody": "Il a été envoyé dès le retour du réseau. Touchez pour le voir.",
+  "systemPushToggle": "Notifications push",
+  "systemPushToggleSubtitle": "J'aime, commentaires, abonnements et messages sur cet appareil",
+  "systemPushBlocked": "Notifications bloquées dans les réglages du téléphone",
+  "systemPushUnsupported": "Pas de notifications push sur cette plateforme"
 }

@@ -40,6 +40,7 @@ ZONE_PREFIXES = {
     "people": ("people", "search", "profile", "notif", "settings", "follow"),
     "messages": ("messages", "conv", "chat"),
     "admin": ("admin",),
+    "system": ("system",),
 }
 
 

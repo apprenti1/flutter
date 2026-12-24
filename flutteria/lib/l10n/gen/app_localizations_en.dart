@@ -3545,4 +3545,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminSetValueHours(int n) {
     return '$n h';
   }
+
+  @override
+  String get systemChannelSocialName => 'Activity';
+
+  @override
+  String get systemChannelSocialDescription =>
+      'Likes, comments, follows, ratings, mentions and moderation';
+
+  @override
+  String get systemChannelMessagesName => 'Messages';
+
+  @override
+  String get systemChannelMessagesDescription =>
+      'New direct and group messages';
+
+  @override
+  String get systemChannelSyncName => 'Publishing';
+
+  @override
+  String get systemChannelSyncDescription =>
+      'Posts sent in the background when the network is back';
+
+  @override
+  String get systemPostPublishedTitle => 'Your post is live';
+
+  @override
+  String get systemPostPublishedBody =>
+      'It was sent as soon as the network came back. Tap to see it.';
+
+  @override
+  String get systemPushToggle => 'Push notifications';
+
+  @override
+  String get systemPushToggleSubtitle =>
+      'Likes, comments, follows and messages on this device';
+
+  @override
+  String get systemPushBlocked =>
+      'Notifications are blocked in the phone settings';
+
+  @override
+  String get systemPushUnsupported => 'No push notifications on this platform';
 }

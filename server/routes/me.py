@@ -1,7 +1,9 @@
-"""Profil de l'utilisateur connecté : création à l'inscription et pseudo."""
+"""Profil de l'utilisateur connecté : création à l'inscription, pseudo et appareils (push)."""
 from fastapi import APIRouter, HTTPException, Response
 
 from auth import Member
+import push
+from entities.device import DeviceRegister, check_token
 from entities.user import HandleUpdate, ProfileInit
 from repositories import user_repository
 
@@ -28,3 +30,16 @@ def change_handle(user: Member, body: HandleUpdate) -> dict:
     if not user_repository.change_handle(user.uid, body.handle):
         raise HTTPException(status_code=409, detail="Ce pseudo est déjà pris")
     return {"handle": body.handle}
+
+
+@router.put("/devices/{token}", status_code=204)
+def register_device(user: Member, token: str, body: DeviceRegister) -> None:
+    """Enregistre le jeton FCM d'un appareil (users/{uid}/devices/{token}).
+    Idempotent : l'app le rappelle à chaque connexion et quand FCM change le jeton."""
+    push.register_device(user.uid, check_token(token), body.platform)
+
+
+@router.delete("/devices/{token}", status_code=204)
+def unregister_device(user: Member, token: str) -> None:
+    """À la déconnexion ou quand l'utilisateur coupe les notifications push."""
+    push.unregister_device(user.uid, check_token(token))
