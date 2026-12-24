@@ -1,10 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/offline/offline_providers.dart';
 import 'core/router/app_router.dart';
+import 'core/system_integration.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/preferences.dart';
+import 'features/create/data/create_post_sync.dart';
 import 'l10n/gen/app_localizations.dart';
 
 /// Racine de l'app : thème (palette + mode), langue et routeur.
@@ -17,8 +18,11 @@ class SpotShareApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(preferencesProvider);
     final router = ref.watch(routerProvider);
-    // Démarre la synchronisation hors ligne (OFF-07).
-    ref.watch(syncServiceProvider);
+    // Démarre la synchronisation hors ligne (OFF-07), avec le handler des
+    // posts enregistré dès le lancement (pas seulement à l'écran de création).
+    ref.watch(createPostSyncProvider);
+    // Push, widget d'écran d'accueil et tâches de fond (Android, iOS).
+    ref.watch(systemIntegrationProvider);
     return MaterialApp.router(
       title: 'SpotShare',
       debugShowCheckedModeBanner: false,
