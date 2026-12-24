@@ -40,8 +40,9 @@ class OfflineSimulation extends Notifier<bool> {
 
   Future<void> set(bool simulate) async {
     state = simulate;
-    final firestore = FirebaseFirestore.instance;
     try {
+      // Dans le try : sans Firebase initialisé (tests), `instance` lève aussi.
+      final firestore = FirebaseFirestore.instance;
       simulate ? await firestore.disableNetwork() : await firestore.enableNetwork();
     } catch (_) {
       // Firestore non initialisé (tests) : seule la file est concernée.
@@ -69,7 +70,10 @@ final syncServiceProvider = Provider<SyncService>((ref) {
     if (online && previous != true) unawaited(service.flush());
   });
   // Au démarrage, après l'enregistrement des handlers par les zones.
-  Future<void>.delayed(const Duration(seconds: 2), service.flush);
+  // `ref.mounted` : le conteneur a pu être libéré entre-temps (tests).
+  Future<void>.delayed(const Duration(seconds: 2), () {
+    if (ref.mounted) return service.flush();
+  });
   return service;
 });
 
