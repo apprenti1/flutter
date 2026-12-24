@@ -175,6 +175,12 @@ Chaque agent ne modifie **que les chemins qu'il possède**. Un besoin hors de so
 | **E · Messages** | `features/messages/**`, `data/**/(conversation|message)*`, `l10n/src/messages_*.arb`, `test/features/messages/**` | Liste (recherche, non lus en gras, heure), conversation (bulles, heure, « Vu », cartes de spot/post partagés cliquables, emoji rapides), nouvelle conversation, groupe nommé, membres, quitter le groupe. Desktop : deux volets. (`renderMessages`, `openMembersSheet` ; desktop `renderMessages`, `renderConvPane`, `renderChatPane`, `renderNewMsg`) |
 | **G · Back-office** | `features/admin/**`, `data/**/admin*`, `l10n/src/admin_*.arb`, `test/features/admin/**` | Tout `admin.html` : tableau de bord (indicateurs, graphique 14 jours en CustomPainter, top spots, popovers), propositions (filtre de statut, diff, approuver/refuser avec motif), signalements (groupés, aperçu, masquer, supprimer le commentaire, suspendre, classer sans suite, fusion avec choix de la cible), spots (table triable + recherche, tiroir d'édition avec carte), posts (table + vignettes, masquer/afficher), utilisateurs (rôle réservé à l'admin, suspendre/réactiver), audit (période), réglages de modération, thème. |
 
+### Phase 2 bis (demande de l'utilisateur : « une app complète et parfaitement intégrée »)
+
+**H · Système** : notifications push FCM (gratuites sur Spark, envoyées par l'API à chaque notification et message, ouverture de la bonne page au toucher, premier plan / arrière-plan / app fermée), notifications locales, tâche de fond `workmanager` qui vide la file hors ligne app fermée, widget Android d'écran d'accueil (non lus, dernière notification, bouton Publier). Détails dans `docs/PUSH_WIDGETS.md`.
+
+**I · Intégration** (après G) : traite les demandes croisées de `docs/requests/*.md` (bouton Message du profil, partage dans une conversation, posts en attente dans le fil, `/map?spot=`, `/search?q=#tag`, propositions en attente, réglage des notifications…).
+
 ### Phase 3 (orchestrateur + agent QA)
 
 1. Fusion des worktrees, `python tool/l10n.py`, `flutter analyze` (0 problème), `flutter test` (tout vert).
