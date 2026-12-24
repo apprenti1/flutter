@@ -3580,6 +3580,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Envoyer un cœur'**
   String get chatSendHeart;
+
+  /// No description provided for @systemChannelSocialName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité'**
+  String get systemChannelSocialName;
+
+  /// No description provided for @systemChannelSocialDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'aime, commentaires, abonnements, notes, mentions et modération'**
+  String get systemChannelSocialDescription;
+
+  /// No description provided for @systemChannelMessagesName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages'**
+  String get systemChannelMessagesName;
+
+  /// No description provided for @systemChannelMessagesDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveaux messages privés et de groupe'**
+  String get systemChannelMessagesDescription;
+
+  /// No description provided for @systemChannelSyncName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publications'**
+  String get systemChannelSyncName;
+
+  /// No description provided for @systemChannelSyncDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Posts envoyés en arrière-plan au retour du réseau'**
+  String get systemChannelSyncDescription;
+
+  /// No description provided for @systemPostPublishedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre post a été publié'**
+  String get systemPostPublishedTitle;
+
+  /// No description provided for @systemPostPublishedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il a été envoyé dès le retour du réseau. Touchez pour le voir.'**
+  String get systemPostPublishedBody;
+
+  /// No description provided for @systemPushToggle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications push'**
+  String get systemPushToggle;
+
+  /// No description provided for @systemPushToggleSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'aime, commentaires, abonnements et messages sur cet appareil'**
+  String get systemPushToggleSubtitle;
+
+  /// No description provided for @systemPushBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications bloquées dans les réglages du téléphone'**
+  String get systemPushBlocked;
+
+  /// No description provided for @systemPushUnsupported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de notifications push sur cette plateforme'**
+  String get systemPushUnsupported;
 }
 
 class _AppLocalizationsDelegate
