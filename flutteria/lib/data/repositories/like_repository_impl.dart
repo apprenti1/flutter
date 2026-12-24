@@ -2,9 +2,10 @@ import '../../core/api/api_client.dart';
 import '../../domain/entities/entities.dart';
 import '../../domain/repositories/like_repository.dart';
 import '../datasources/collections.dart';
+import '../dtos/social_dto.dart';
 
-/// TODO(zone A · Fil & posts) : implémenter (document `posts/{id}/likes/{uid}`,
-/// `PUT`/`DELETE /posts/{id}/like`, `SocialDto.likeResult`).
+/// J'aime : le document `posts/{id}/likes/{uid}` existe si le post est aimé.
+/// L'API l'écrit et met à jour `likeCount` dans une transaction (POST-09).
 class LikeRepositoryImpl implements LikeRepository {
   LikeRepositoryImpl(this.col, this.api);
 
@@ -13,13 +14,13 @@ class LikeRepositoryImpl implements LikeRepository {
 
   @override
   Stream<bool> watchIsLiked(String postId, String uid) =>
-      throw UnimplementedError('Zone A : LikeRepository.watchIsLiked');
+      col.likes(postId).doc(uid).snapshots().map((doc) => doc.exists);
 
   @override
-  Future<LikeResult> like(String postId) =>
-      throw UnimplementedError('Zone A : LikeRepository.like');
+  Future<LikeResult> like(String postId) async =>
+      SocialDto.likeResult(await api.put('/posts/$postId/like'));
 
   @override
-  Future<LikeResult> unlike(String postId) =>
-      throw UnimplementedError('Zone A : LikeRepository.unlike');
+  Future<LikeResult> unlike(String postId) async =>
+      SocialDto.likeResult(await api.delete('/posts/$postId/like'));
 }

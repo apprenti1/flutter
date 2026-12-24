@@ -2,9 +2,11 @@ import '../../core/api/api_client.dart';
 import '../../domain/entities/entities.dart';
 import '../../domain/repositories/comment_repository.dart';
 import '../datasources/collections.dart';
+import '../dtos/read_helpers.dart';
+import '../dtos/social_dto.dart';
 
-/// TODO(zone A · Fil & posts) : implémenter (lecture `posts/{id}/comments`
-/// par `createdAt` croissant avec `SocialDto.comment`, écritures par l'API).
+/// Commentaires d'un post : lecture en temps réel dans Firestore,
+/// écriture par l'API (le serveur met à jour `commentCount`, COM-10).
 class CommentRepositoryImpl implements CommentRepository {
   CommentRepositoryImpl(this.col, this.api);
 
@@ -12,14 +14,19 @@ class CommentRepositoryImpl implements CommentRepository {
   final ApiClient api;
 
   @override
-  Stream<List<Comment>> watch(String postId) =>
-      throw UnimplementedError('Zone A : CommentRepository.watch');
+  Stream<List<Comment>> watch(String postId) => col
+      .comments(postId)
+      .orderBy('createdAt') // COM-06 : le plus ancien en premier
+      .snapshots()
+      .map((snap) => [for (final doc in snap.docs) SocialDto.comment(postId, doc)]);
 
   @override
-  Future<String> add(String postId, String text) =>
-      throw UnimplementedError('Zone A : CommentRepository.add (POST /posts/{id}/comments)');
+  Future<String> add(String postId, String text) async {
+    final json = await api.post('/posts/$postId/comments', body: {'text': text.trim()});
+    return readString(readMap(json)['id']);
+  }
 
   @override
   Future<void> delete(String postId, String commentId) =>
-      throw UnimplementedError('Zone A : CommentRepository.delete');
+      api.delete('/posts/$postId/comments/$commentId');
 }

@@ -826,6 +826,558 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Connexion annulée'**
   String get authErrorCancelled;
+
+  /// No description provided for @feedYourPost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get feedYourPost;
+
+  /// No description provided for @feedCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get feedCategories;
+
+  /// No description provided for @feedFilterLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtrer : {category}'**
+  String feedFilterLabel(String category);
+
+  /// No description provided for @feedCaughtUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes à jour'**
+  String get feedCaughtUp;
+
+  /// No description provided for @feedCaughtUpHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez vu tous les posts récents.'**
+  String get feedCaughtUpHint;
+
+  /// No description provided for @feedEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun post ici'**
+  String get feedEmpty;
+
+  /// No description provided for @feedEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez une autre catégorie.'**
+  String get feedEmptyHint;
+
+  /// No description provided for @feedClearFilter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir tous les posts'**
+  String get feedClearFilter;
+
+  /// No description provided for @feedMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'plus'**
+  String get feedMore;
+
+  /// No description provided for @feedMoreOptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus d\'options'**
+  String get feedMoreOptions;
+
+  /// No description provided for @feedViewOneComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le commentaire'**
+  String get feedViewOneComment;
+
+  /// No description provided for @feedViewAllComments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les {count} commentaires'**
+  String feedViewAllComments(String count);
+
+  /// No description provided for @feedTapToRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une étoile pour noter ce spot'**
+  String get feedTapToRate;
+
+  /// No description provided for @feedYouRated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez donné {value}/5 · touchez pour modifier'**
+  String feedYouRated(int value);
+
+  /// No description provided for @feedRated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci ! Vous avez donné {value}/5'**
+  String feedRated(int value);
+
+  /// No description provided for @feedRateStars.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} étoile(s)'**
+  String feedRateStars(int value);
+
+  /// No description provided for @feedYourRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre note'**
+  String get feedYourRating;
+
+  /// No description provided for @feedUnlike.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je n\'aime plus'**
+  String get feedUnlike;
+
+  /// No description provided for @feedSaveSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre un signet sur le spot'**
+  String get feedSaveSpot;
+
+  /// No description provided for @feedUnsaveSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le signet du spot'**
+  String get feedUnsaveSpot;
+
+  /// No description provided for @feedSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signet ajouté : {spot}'**
+  String feedSaved(String spot);
+
+  /// No description provided for @feedUnsaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signet retiré : {spot}'**
+  String feedUnsaved(String spot);
+
+  /// No description provided for @feedLinkCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien copié'**
+  String get feedLinkCopied;
+
+  /// No description provided for @feedSuggestedSpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spots populaires près de vous'**
+  String get feedSuggestedSpots;
+
+  /// No description provided for @feedSuggestedPeople.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suggestions pour vous'**
+  String get feedSuggestedPeople;
+
+  /// No description provided for @feedViewProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get feedViewProfile;
+
+  /// No description provided for @feedLanguageLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue · Français'**
+  String get feedLanguageLine;
+
+  /// No description provided for @feedCopyright.
+  ///
+  /// In fr, this message translates to:
+  /// **'© 2026 SPOTSHARE · PROJET ÉTUDIANT'**
+  String get feedCopyright;
+
+  /// No description provided for @feedFollowed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous suivez maintenant {user}'**
+  String feedFollowed(String user);
+
+  /// No description provided for @feedUnfollowed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne suivez plus {user}'**
+  String feedUnfollowed(String user);
+
+  /// No description provided for @feedReportTitlePost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler ce post'**
+  String get feedReportTitlePost;
+
+  /// No description provided for @feedReportTitleComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler ce commentaire'**
+  String get feedReportTitleComment;
+
+  /// No description provided for @feedReportTitleSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler ce spot'**
+  String get feedReportTitleSpot;
+
+  /// No description provided for @feedReportTitleUser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler cet utilisateur'**
+  String get feedReportTitleUser;
+
+  /// No description provided for @feedReportHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre signalement est anonyme. Un modérateur l\'examinera.'**
+  String get feedReportHint;
+
+  /// No description provided for @feedReportReasonSpam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spam ou publicité'**
+  String get feedReportReasonSpam;
+
+  /// No description provided for @feedReportReasonInappropriate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu inapproprié'**
+  String get feedReportReasonInappropriate;
+
+  /// No description provided for @feedReportReasonWrongInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations erronées'**
+  String get feedReportReasonWrongInfo;
+
+  /// No description provided for @feedReportReasonDuplicate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Doublon d\'un autre spot'**
+  String get feedReportReasonDuplicate;
+
+  /// No description provided for @feedReportReasonOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get feedReportReasonOther;
+
+  /// No description provided for @feedReportDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails (facultatif)'**
+  String get feedReportDetails;
+
+  /// No description provided for @feedReportDetailsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez des précisions…'**
+  String get feedReportDetailsHint;
+
+  /// No description provided for @feedReportSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le signalement'**
+  String get feedReportSend;
+
+  /// No description provided for @feedReportSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci, votre signalement a été envoyé aux modérateurs'**
+  String get feedReportSent;
+
+  /// No description provided for @feedReportAutoHidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci : ce post est masqué en attendant les modérateurs'**
+  String get feedReportAutoHidden;
+
+  /// No description provided for @postTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication'**
+  String get postTitle;
+
+  /// No description provided for @postUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication indisponible'**
+  String get postUnavailable;
+
+  /// No description provided for @postUnavailableHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle a été supprimée ou masquée par la modération.'**
+  String get postUnavailableHint;
+
+  /// No description provided for @postCommentsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaires ({count})'**
+  String postCommentsTitle(String count);
+
+  /// No description provided for @postSeeSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le spot'**
+  String get postSeeSpot;
+
+  /// No description provided for @postPostsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 post} other{{count} posts}}'**
+  String postPostsCount(int count);
+
+  /// No description provided for @postMediaOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Média {index} sur {count}'**
+  String postMediaOf(int index, int count);
+
+  /// No description provided for @postPrevious.
+  ///
+  /// In fr, this message translates to:
+  /// **'Post précédent'**
+  String get postPrevious;
+
+  /// No description provided for @postNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Post suivant'**
+  String get postNext;
+
+  /// No description provided for @postLightboxHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pincez ou touchez deux fois pour zoomer · balayez pour changer de média'**
+  String get postLightboxHint;
+
+  /// No description provided for @postMenuSeeSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le spot'**
+  String get postMenuSeeSpot;
+
+  /// No description provided for @postMenuOpenPost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le post'**
+  String get postMenuOpenPost;
+
+  /// No description provided for @postMenuProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le profil de {user}'**
+  String postMenuProfile(String user);
+
+  /// No description provided for @postMenuShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager…'**
+  String get postMenuShare;
+
+  /// No description provided for @postMenuShowOnMap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir sur la carte'**
+  String get postMenuShowOnMap;
+
+  /// No description provided for @postMenuReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler le post'**
+  String get postMenuReport;
+
+  /// No description provided for @postMenuDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le post'**
+  String get postMenuDelete;
+
+  /// No description provided for @postMenuEditCaption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la légende'**
+  String get postMenuEditCaption;
+
+  /// No description provided for @postCaptionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez une légende…'**
+  String get postCaptionHint;
+
+  /// No description provided for @postCaptionUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Légende mise à jour'**
+  String get postCaptionUpdated;
+
+  /// No description provided for @postDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce post ?'**
+  String get postDeleteTitle;
+
+  /// No description provided for @postDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il disparaîtra du spot et de votre profil.'**
+  String get postDeleteBody;
+
+  /// No description provided for @postDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Post supprimé'**
+  String get postDeleted;
+
+  /// No description provided for @commentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaires'**
+  String get commentTitle;
+
+  /// No description provided for @commentAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un commentaire…'**
+  String get commentAdd;
+
+  /// No description provided for @commentNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun commentaire pour l\'instant. Lancez la conversation !'**
+  String get commentNone;
+
+  /// No description provided for @commentReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre'**
+  String get commentReply;
+
+  /// No description provided for @commentDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get commentDelete;
+
+  /// No description provided for @commentDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce commentaire ?'**
+  String get commentDeleteTitle;
+
+  /// No description provided for @commentDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaire supprimé'**
+  String get commentDeleted;
+
+  /// No description provided for @commentLike.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aimer le commentaire'**
+  String get commentLike;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get shareTitle;
+
+  /// No description provided for @shareSendTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer dans une conversation'**
+  String get shareSendTo;
+
+  /// No description provided for @shareCopyLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le lien'**
+  String get shareCopyLink;
+
+  /// No description provided for @shareWhatsapp.
+  ///
+  /// In fr, this message translates to:
+  /// **'WhatsApp'**
+  String get shareWhatsapp;
+
+  /// No description provided for @shareEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail'**
+  String get shareEmail;
+
+  /// No description provided for @shareMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus…'**
+  String get shareMore;
+
+  /// No description provided for @shareSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé ✓'**
+  String get shareSent;
+
+  /// No description provided for @shareSentTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé à {name}'**
+  String shareSentTo(String name);
+
+  /// No description provided for @shareView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir'**
+  String get shareView;
+
+  /// No description provided for @shareNoTargets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune conversation pour l\'instant'**
+  String get shareNoTargets;
+
+  /// No description provided for @shareGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe'**
+  String get shareGroup;
+
+  /// No description provided for @immersiveSound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son des vidéos'**
+  String get immersiveSound;
+
+  /// No description provided for @immersiveCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un post'**
+  String get immersiveCreate;
+
+  /// No description provided for @immersiveBookmark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signet'**
+  String get immersiveBookmark;
+
+  /// No description provided for @immersiveSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot'**
+  String get immersiveSpot;
+
+  /// No description provided for @immersiveEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun post à afficher pour le moment'**
+  String get immersiveEmpty;
 }
 
 class _AppLocalizationsDelegate

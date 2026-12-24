@@ -427,4 +427,318 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorCancelled => 'Sign-in cancelled';
+
+  @override
+  String get feedYourPost => 'Post';
+
+  @override
+  String get feedCategories => 'Categories';
+
+  @override
+  String feedFilterLabel(String category) {
+    return 'Filter: $category';
+  }
+
+  @override
+  String get feedCaughtUp => 'You\'re all caught up';
+
+  @override
+  String get feedCaughtUpHint => 'You\'ve seen all recent posts.';
+
+  @override
+  String get feedEmpty => 'No posts here';
+
+  @override
+  String get feedEmptyHint => 'Try another category.';
+
+  @override
+  String get feedClearFilter => 'Show all posts';
+
+  @override
+  String get feedMore => 'more';
+
+  @override
+  String get feedMoreOptions => 'More options';
+
+  @override
+  String get feedViewOneComment => 'View 1 comment';
+
+  @override
+  String feedViewAllComments(String count) {
+    return 'View all $count comments';
+  }
+
+  @override
+  String get feedTapToRate => 'Tap a star to rate this spot';
+
+  @override
+  String feedYouRated(int value) {
+    return 'You rated $value/5 · tap to change';
+  }
+
+  @override
+  String feedRated(int value) {
+    return 'Thanks! You rated $value/5';
+  }
+
+  @override
+  String feedRateStars(int value) {
+    return '$value star(s)';
+  }
+
+  @override
+  String get feedYourRating => 'Your rating';
+
+  @override
+  String get feedUnlike => 'Unlike';
+
+  @override
+  String get feedSaveSpot => 'Bookmark the spot';
+
+  @override
+  String get feedUnsaveSpot => 'Remove the spot bookmark';
+
+  @override
+  String feedSaved(String spot) {
+    return 'Bookmarked: $spot';
+  }
+
+  @override
+  String feedUnsaved(String spot) {
+    return 'Bookmark removed: $spot';
+  }
+
+  @override
+  String get feedLinkCopied => 'Link copied';
+
+  @override
+  String get feedSuggestedSpots => 'Popular spots near you';
+
+  @override
+  String get feedSuggestedPeople => 'Suggested for you';
+
+  @override
+  String get feedViewProfile => 'Profile';
+
+  @override
+  String get feedLanguageLine => 'Language · English';
+
+  @override
+  String get feedCopyright => '© 2026 SPOTSHARE · STUDENT PROJECT';
+
+  @override
+  String feedFollowed(String user) {
+    return 'You now follow $user';
+  }
+
+  @override
+  String feedUnfollowed(String user) {
+    return 'You unfollowed $user';
+  }
+
+  @override
+  String get feedReportTitlePost => 'Report this post';
+
+  @override
+  String get feedReportTitleComment => 'Report this comment';
+
+  @override
+  String get feedReportTitleSpot => 'Report this spot';
+
+  @override
+  String get feedReportTitleUser => 'Report this user';
+
+  @override
+  String get feedReportHint =>
+      'Your report is anonymous. A moderator will review it.';
+
+  @override
+  String get feedReportReasonSpam => 'Spam or advertising';
+
+  @override
+  String get feedReportReasonInappropriate => 'Inappropriate content';
+
+  @override
+  String get feedReportReasonWrongInfo => 'Wrong information';
+
+  @override
+  String get feedReportReasonDuplicate => 'Duplicate of another spot';
+
+  @override
+  String get feedReportReasonOther => 'Other';
+
+  @override
+  String get feedReportDetails => 'Details (optional)';
+
+  @override
+  String get feedReportDetailsHint => 'Add some details…';
+
+  @override
+  String get feedReportSend => 'Send report';
+
+  @override
+  String get feedReportSent => 'Thanks, your report was sent to the moderators';
+
+  @override
+  String get feedReportAutoHidden =>
+      'Thanks: this post is hidden until moderators review it';
+
+  @override
+  String get postTitle => 'Post';
+
+  @override
+  String get postUnavailable => 'Post unavailable';
+
+  @override
+  String get postUnavailableHint => 'It was deleted or hidden by moderators.';
+
+  @override
+  String postCommentsTitle(String count) {
+    return 'Comments ($count)';
+  }
+
+  @override
+  String get postSeeSpot => 'View spot';
+
+  @override
+  String postPostsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String postMediaOf(int index, int count) {
+    return 'Media $index of $count';
+  }
+
+  @override
+  String get postPrevious => 'Previous post';
+
+  @override
+  String get postNext => 'Next post';
+
+  @override
+  String get postLightboxHint =>
+      'Pinch or double-tap to zoom · swipe to change media';
+
+  @override
+  String get postMenuSeeSpot => 'View spot';
+
+  @override
+  String get postMenuOpenPost => 'Open post';
+
+  @override
+  String postMenuProfile(String user) {
+    return 'View $user\'s profile';
+  }
+
+  @override
+  String get postMenuShare => 'Share…';
+
+  @override
+  String get postMenuShowOnMap => 'Show on map';
+
+  @override
+  String get postMenuReport => 'Report post';
+
+  @override
+  String get postMenuDelete => 'Delete post';
+
+  @override
+  String get postMenuEditCaption => 'Edit caption';
+
+  @override
+  String get postCaptionHint => 'Write a caption…';
+
+  @override
+  String get postCaptionUpdated => 'Caption updated';
+
+  @override
+  String get postDeleteTitle => 'Delete this post?';
+
+  @override
+  String get postDeleteBody =>
+      'It will be removed from the spot and your profile.';
+
+  @override
+  String get postDeleted => 'Post deleted';
+
+  @override
+  String get commentTitle => 'Comments';
+
+  @override
+  String get commentAdd => 'Add a comment…';
+
+  @override
+  String get commentNone => 'No comments yet. Start the conversation!';
+
+  @override
+  String get commentReply => 'Reply';
+
+  @override
+  String get commentDelete => 'Delete';
+
+  @override
+  String get commentDeleteTitle => 'Delete this comment?';
+
+  @override
+  String get commentDeleted => 'Comment deleted';
+
+  @override
+  String get commentLike => 'Like comment';
+
+  @override
+  String get shareTitle => 'Share';
+
+  @override
+  String get shareSendTo => 'Send in a conversation';
+
+  @override
+  String get shareCopyLink => 'Copy link';
+
+  @override
+  String get shareWhatsapp => 'WhatsApp';
+
+  @override
+  String get shareEmail => 'Email';
+
+  @override
+  String get shareMore => 'More…';
+
+  @override
+  String get shareSent => 'Sent ✓';
+
+  @override
+  String shareSentTo(String name) {
+    return 'Sent to $name';
+  }
+
+  @override
+  String get shareView => 'View';
+
+  @override
+  String get shareNoTargets => 'No conversations yet';
+
+  @override
+  String get shareGroup => 'Group';
+
+  @override
+  String get immersiveSound => 'Video sound';
+
+  @override
+  String get immersiveCreate => 'Create a post';
+
+  @override
+  String get immersiveBookmark => 'Bookmark';
+
+  @override
+  String get immersiveSpot => 'Spot';
+
+  @override
+  String get immersiveEmpty => 'No posts to show yet';
 }

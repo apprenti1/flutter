@@ -2,18 +2,22 @@ import '../../core/api/api_client.dart';
 import '../../domain/entities/entities.dart';
 import '../../domain/repositories/report_repository.dart';
 import '../datasources/collections.dart';
+import '../dtos/read_helpers.dart';
 
-/// TODO(zone A pour `report`, zone G pour `watchAll`) : implémenter
-/// (`POST /reports`, lecture `reports` avec `ModerationDto.report`).
+/// Signalements : envoi par l'API (zone A) ; la liste des modérateurs
+/// (`watchAll`) est implémentée par la zone G.
 class ReportRepositoryImpl implements ReportRepository {
   ReportRepositoryImpl(this.col, this.api);
 
   final Collections col;
   final ApiClient api;
 
+  /// `POST /reports` : 201 (nouveau) ou 200 (déjà signalé, MOD-09).
   @override
-  Future<ReportResult> report(ReportDraft draft) =>
-      throw UnimplementedError('Zone A : ReportRepository.report');
+  Future<ReportResult> report(ReportDraft draft) async {
+    final d = readMap(await api.post('/reports', body: draft.toJson()));
+    return ReportResult(id: readString(d['id']), autoHidden: d['autoHidden'] == true);
+  }
 
   @override
   Stream<List<Report>> watchAll({ReportStatus? status}) =>
