@@ -5,6 +5,7 @@ passer `read` à true. Jamais de notification à soi-même (NOTIF-03).
 """
 from firebase_admin import firestore
 
+import push
 from firebase import db
 
 TYPES = ("like", "comment", "follow", "rating", "mention", "edit_approved", "edit_rejected", "report_resolved")
@@ -32,6 +33,8 @@ def notify(recipient: str, type: str, actor_id: str | None, notif_id: str | None
         "read": False,
         "createdAt": firestore.SERVER_TIMESTAMP,
     })
+    # Notification push sur les téléphones du destinataire (push.py, jamais bloquant)
+    push.push_notification(recipient, type, actor_id, **fields)
 
 
 def notify_mentions(handles_uids: list[str], actor_id: str, post_id: str, text: str) -> None:

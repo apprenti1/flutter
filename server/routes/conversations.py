@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException, Response
 from auth import ActiveUser, Member
 from entities.conversation import ConversationCreate, MessageCreate
 from errors import forbidden, not_found
+import push
 from repositories import conversation_repository, post_repository, spot_repository, user_repository
 
 router = APIRouter(prefix="/conversations", tags=["Messagerie"])
@@ -51,7 +52,7 @@ def create_conversation(user: ActiveUser, body: ConversationCreate, response: Re
 @router.post("/{conversation_id}/messages", status_code=201)
 def send_message(user: ActiveUser, conversation_id: str, message: MessageCreate) -> dict:
     """MSG-03 à MSG-05 : texte, spot partagé ou post partagé."""
-    _find_as_participant(conversation_id, user.uid)
+    conversation = _find_as_participant(conversation_id, user.uid)
     if message.text is not None:
         content, preview = {"text": message.text}, message.text[:80]
     elif message.spot_id is not None:
@@ -65,6 +66,8 @@ def send_message(user: ActiveUser, conversation_id: str, message: MessageCreate)
             raise not_found("Post")
         content, preview = {"postId": message.post_id}, "Post partagé"
     message_id = conversation_repository.add_message(conversation_id, user.uid, content, preview)
+    # Push aux autres participants (push.py, jamais bloquant)
+    push.push_message(conversation, user.uid, content)
     return {"id": message_id}
 
 

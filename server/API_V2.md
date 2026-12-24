@@ -137,6 +137,19 @@ Créées uniquement par l'API dans `users/{destinataire}/notifications/{id}` :
 
 Le propriétaire passe lui-même `read` à `true` dans Firestore (seul champ modifiable).
 
+## Notifications push (FCM)
+
+| Méthode et chemin | Qui | Corps | Succès | Erreurs |
+|---|---|---|---|---|
+| `PUT /me/devices/{token}` | connecté | `{platform: "android"\|"ios"\|"web"}` | **204** (idempotent) | 422 jeton invalide (20–4096 car., sans `/`) |
+| `DELETE /me/devices/{token}` | connecté | — | **204** | 422 |
+
+- Document `users/{uid}/devices/{token}` = `{platform, updatedAt}`, écrit par l'API seulement (illisible par le client : règle par défaut SEC-34).
+- Chaque notification créée (les 8 types ci-dessus) et chaque message envoyé (aux autres participants) part en push vers tous les appareils du destinataire (`server/push.py`), dans sa langue (`users/{uid}.language`, FR par défaut). Envoi en arrière-plan : un échec n'est que journalisé. Les jetons refusés par FCM (`UnregisteredError`, `SenderIdMismatchError`) sont supprimés. Avec les émulateurs, rien n'est envoyé (log).
+- Message FCM « notification + data » : `notification {title, body}` ; `data` (chaînes) = `{type, route, title, body, postId?, spotId?, actorId?, conversationId?}` ; Android `priority: high`, canal `social` (notifications) ou `messages` (messagerie), `tag` et `collapse_key` = id de la conversation ; iOS `thread-id` = id de la conversation.
+- `type` : un des 8 types de notification ou `message`. `route` (chemin go_router à ouvrir au toucher) : `/post/<id>` (like, comment, mention, report_resolved d'un post), `/spot/<id>` (rating, edit_approved, edit_rejected, report_resolved d'un spot), `/user/<acteur>` (follow), `/messages/<convId>` (message), `/notifications` sinon.
+- Titre et corps : notification → titre « SpotShare », corps « Léa a aimé votre post « Canal Saint-Martin ». » (nom de l'acteur, titre du spot) ; message 1-à-1 → titre = expéditeur, corps = texte (120 car.) ou « A partagé un spot/post » ; groupe → titre = nom du groupe, corps « Léa : texte ».
+
 ## Back-office (Mod sauf mention Admin)
 
 | Méthode et chemin | Corps | Succès | Erreurs |
