@@ -77,7 +77,7 @@ class TopBarBox extends StatelessWidget {
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-          child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Center(widthFactor: 1, child: child)),
+          child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Center(widthFactor: 1, heightFactor: 1, child: child)),
         ),
       ),
     );

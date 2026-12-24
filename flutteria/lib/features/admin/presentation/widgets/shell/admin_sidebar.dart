@@ -125,7 +125,7 @@ class _Brand extends StatelessWidget {
     return Row(
       children: [
         const SizedBox(width: 8),
-        const SpotShareLogo(size: 30),
+        const SpotShareLogo(size: 26),
         const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),

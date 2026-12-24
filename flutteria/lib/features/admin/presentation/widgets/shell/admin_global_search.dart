@@ -166,6 +166,7 @@ class _KbdHint extends StatelessWidget {
     padding: const EdgeInsets.only(right: 10),
     child: Align(
       widthFactor: 1,
+      heightFactor: 1,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
         decoration: BoxDecoration(
