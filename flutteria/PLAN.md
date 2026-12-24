@@ -188,6 +188,17 @@ Déploiement de l'API v2 sur hainu.fr, publication des règles et index Firestor
 
 ---
 
+## 3 bis. Barème du PDF (`Consignes détaillées.pdf`, Sujet 1) : où chaque point est couvert
+
+| Barème | Exigence | Où |
+|---|---|---|
+| Architecture & état (10) | couches Presentation/Domain/Data/Repositories ; Riverpod fin ; rebuild isolé (J'aime, signet, note) ; AsyncValue Loading/Data/Error | `domain/`, `data/`, `features/*/presentation` ; providers `.family` + `select` |
+| UI (8) | build() ≤ 80 lignes ; `const` partout (lint `prefer_const_constructors` activé) ; responsive mobile/tablette (`LayoutBuilder`/`MediaQuery`) ; Material 3 clair/sombre ; FR/EN persistés ; **Hero** liste/carte → fiche (vignette de post → détail, couverture de spot → page Spot, marqueur/aperçu carte → page Spot) ; **AnimatedSwitcher** pour les états (J'aime, signet, onglets, étapes) ; micro-interactions (cœur du double-tap) ; SafeArea | toutes les zones |
+| Backend (8) | Firebase Auth e-mail + **OAuth Google** ; sessions persistées ; Firestore + règles strictes par rôle ; logique serveur + clé Geoapify cachée (API FastAPI auto-hébergée à la place de Cloud Functions, plan Spark sans carte bancaire : justifié dans le README) | `features/auth`, `server/`, `firestore.rules` |
+| Fonctionnel (8) | carte + géolocalisation + **clustering** fluides ; création complète avec photo caméra + annotation + validation ; hors ligne (cache Firestore, images en cache, file d'envoi) ; favoris, commentaires, partage natif + deep links | zones B, C, A |
+| Tests (6) | unitaires : repositories, use cases, providers ; **widgets : carte, fiche Spot, formulaires** | `test/` de chaque zone |
+| Soutenance (60) | historique Git propre (Conventional Commits) ; démo fluide sur téléphone ; code explicable | commits par zone, README |
+
 ## 4. Définition de « terminé » pour chaque agent
 
 - `flutter analyze` sans aucun problème sur ses fichiers ; ses tests passent (`flutter test test/<ses dossiers>`).
