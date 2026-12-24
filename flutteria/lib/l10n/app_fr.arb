@@ -439,5 +439,185 @@
   "immersiveCreate": "Créer un post",
   "immersiveBookmark": "Signet",
   "immersiveSpot": "Spot",
-  "immersiveEmpty": "Aucun post à afficher pour le moment"
+  "immersiveEmpty": "Aucun post à afficher pour le moment",
+  "mapAroundPin": "Autour du signet",
+  "mapCategory": "Catégorie",
+  "mapCount": "{spots} spot(s) · {posts} post(s)",
+  "@mapCount": {
+    "placeholders": {
+      "spots": {
+        "type": "int"
+      },
+      "posts": {
+        "type": "int"
+      }
+    }
+  },
+  "mapDesktopHint": "Clic droit ou appui long sur la carte pour poser le signet.",
+  "mapDropPin": "Poser un signet",
+  "mapLongPressHint": "Appui long sur la carte pour poser un signet",
+  "mapNearMe": "Autour de moi",
+  "mapNone": "Aucun spot dans ce rayon.",
+  "mapPinAt": "Point {lat}, {lng}",
+  "@mapPinAt": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "mapPinAtMe": "Autour de ma position",
+  "mapPinLabel": "Signet",
+  "mapPlacingHint": "Cliquez sur la carte pour poser le signet.",
+  "mapRadius": "Rayon",
+  "mapRadiusRange": "100 m – 10 km",
+  "mapRadiusValue": "Rayon : {radius}",
+  "@mapRadiusValue": {
+    "placeholders": {
+      "radius": {
+        "type": "String"
+      }
+    }
+  },
+  "mapSeeSpot": "Voir le spot",
+  "mapTabPosts": "Posts ({count})",
+  "@mapTabPosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapTabSpots": "Spots ({count})",
+  "@mapTabSpots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapToggleList": "Afficher ou masquer la liste",
+  "ratingTapToRate": "Touchez une étoile pour noter ce spot",
+  "ratingThanks": "Merci ! Vous avez donné {value}/5",
+  "@ratingThanks": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingYouGave": "Vous avez donné {value}/5 · touchez pour modifier",
+  "@ratingYouGave": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingYours": "Votre note",
+  "spotAbout": "À propos",
+  "spotAddedBy": "Ajouté par",
+  "spotAllPosts": "Tous les posts ({count})",
+  "@spotAllPosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spotCoordinates": "Coordonnées : {lat}, {lng}",
+  "@spotCoordinates": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "spotCreatedBy": "Spot créé par",
+  "spotDirectionsUnavailable": "Impossible d'ouvrir l'itinéraire",
+  "spotEditDirectAuthor": "Vous avez créé ce spot : vos modifications s'appliquent immédiatement.",
+  "spotEditDirectMod": "Vous êtes modérateur : vos modifications s'appliquent directement.",
+  "spotEditDirectModLong": "Vous êtes modérateur : vos modifications s'appliquent immédiatement et sont inscrites au journal d'audit.",
+  "spotEditMovePin": "Touchez la carte pour déplacer le repère.",
+  "spotEditResetLocation": "Remettre la position d'origine",
+  "spotLinkCopied": "Lien copié",
+  "spotMergedNotice": "Ce spot a été fusionné avec un autre : redirection…",
+  "spotNoPosts": "Aucun post pour l'instant",
+  "spotNoPostsHint": "Soyez le premier à publier ici.",
+  "spotNoReviews": "Pas encore d'avis",
+  "spotNotFound": "Ce spot n'existe pas ou a été supprimé.",
+  "spotPostsCount": "{count} post(s)",
+  "@spotPostsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spotPostsOfSpot": "POSTS DE CE SPOT · {count}",
+  "@spotPostsOfSpot": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "spotPropose": "Proposer une modification",
+  "spotProposeHint": "Ce spot ne vous appartient pas : votre proposition sera validée ou refusée par un modérateur.",
+  "spotPublishHere": "Publier ici",
+  "spotRatingsTitle": "Notes et avis",
+  "spotReportDetails": "Détails (facultatif)",
+  "spotReportDetailsHint": "Aidez les modérateurs à comprendre le problème…",
+  "spotReportDuplicate": "Doublon d'un autre spot",
+  "spotReportQuestion": "Pourquoi signalez-vous ce contenu ?",
+  "spotReportSend": "Envoyer le signalement",
+  "spotReportSpam": "Spam ou publicité",
+  "spotReportTitle": "Signaler ce spot",
+  "spotReportedToast": "Merci, votre signalement a été envoyé",
+  "spotSaved": "Enregistré",
+  "spotSavedToast": "Spot ajouté à vos signets",
+  "spotSeeOnMap": "Voir sur la carte",
+  "spotUnsavedToast": "Spot retiré de vos signets",
+  "spotVideosCount": "{count} vidéo(s)",
+  "@spotVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suggestionDiffTitle": "{count} modification(s)",
+  "@suggestionDiffTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suggestionEditTitle": "Modifier le spot",
+  "suggestionFieldAddress": "Adresse",
+  "suggestionFieldCategory": "Catégorie",
+  "suggestionFieldDescription": "Description",
+  "suggestionFieldLocation": "Position",
+  "suggestionFieldTags": "Tags",
+  "suggestionFieldTagsHint": "Tags (séparés par des virgules)",
+  "suggestionFieldTitle": "Nom du spot",
+  "suggestionFixErrors": "Corrigez les champs en rouge.",
+  "suggestionNoChange": "Aucune modification pour l'instant.",
+  "suggestionNoChangeHint": "Modifiez au moins un champ.",
+  "suggestionProposeTitle": "Proposer une modification",
+  "suggestionReadyDirect": "Prêt à enregistrer",
+  "suggestionReadyPropose": "Prêt à envoyer pour validation",
+  "suggestionReason": "Raison de la modification",
+  "suggestionReasonHint": "Ex. : l'entrée est dans la cour",
+  "suggestionSave": "Enregistrer les modifications",
+  "suggestionSavedToast": "Spot mis à jour",
+  "suggestionSend": "Envoyer la proposition",
+  "suggestionSentToast": "Proposition envoyée aux modérateurs"
 }
