@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes du widget d'écran d'accueil (français par défaut, values-en/ pour l'anglais). -->
+<resources>
+    <string name="widget_name">SpotShare</string>
+    <string name="widget_description">Messages et notifications non lus, dernière activité et bouton Publier.</string>
+    <string name="widget_messages">Messages</string>
+    <string name="widget_notifications">Notifications</string>
+    <string name="widget_publish">Publier</string>
+    <string name="widget_empty">Vous êtes à jour. Partagez un nouveau spot !</string>
+</resources>

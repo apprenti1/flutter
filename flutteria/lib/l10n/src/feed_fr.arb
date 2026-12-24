@@ -1,0 +1,196 @@
+{
+  "@@locale": "fr",
+  "feedYourPost": "Publier",
+  "feedCategories": "Catégories",
+  "feedFilterLabel": "Filtrer : {category}",
+  "@feedFilterLabel": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "feedCaughtUp": "Vous êtes à jour",
+  "feedCaughtUpHint": "Vous avez vu tous les posts récents.",
+  "feedEmpty": "Aucun post ici",
+  "feedEmptyHint": "Essayez une autre catégorie.",
+  "feedClearFilter": "Voir tous les posts",
+  "feedMore": "plus",
+  "feedMoreOptions": "Plus d'options",
+  "feedViewOneComment": "Voir le commentaire",
+  "feedViewAllComments": "Voir les {count} commentaires",
+  "@feedViewAllComments": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTapToRate": "Touchez une étoile pour noter ce spot",
+  "feedYouRated": "Vous avez donné {value}/5 · touchez pour modifier",
+  "@feedYouRated": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "feedRated": "Merci ! Vous avez donné {value}/5",
+  "@feedRated": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "feedRateStars": "{value} étoile(s)",
+  "@feedRateStars": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "feedYourRating": "Votre note",
+  "feedUnlike": "Je n'aime plus",
+  "feedSaveSpot": "Mettre un signet sur le spot",
+  "feedUnsaveSpot": "Retirer le signet du spot",
+  "feedSaved": "Signet ajouté : {spot}",
+  "@feedSaved": {
+    "placeholders": {
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnsaved": "Signet retiré : {spot}",
+  "@feedUnsaved": {
+    "placeholders": {
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "feedLinkCopied": "Lien copié",
+  "feedSuggestedSpots": "Spots populaires près de vous",
+  "feedSuggestedPeople": "Suggestions pour vous",
+  "feedViewProfile": "Profil",
+  "feedLanguageLine": "Langue · Français",
+  "feedCopyright": "© 2026 SPOTSHARE · PROJET ÉTUDIANT",
+  "feedFollowed": "Vous suivez maintenant {user}",
+  "@feedFollowed": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfollowed": "Vous ne suivez plus {user}",
+  "@feedUnfollowed": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "feedReportTitlePost": "Signaler ce post",
+  "feedReportTitleComment": "Signaler ce commentaire",
+  "feedReportTitleSpot": "Signaler ce spot",
+  "feedReportTitleUser": "Signaler cet utilisateur",
+  "feedReportHint": "Votre signalement est anonyme. Un modérateur l'examinera.",
+  "feedReportReasonSpam": "Spam ou publicité",
+  "feedReportReasonInappropriate": "Contenu inapproprié",
+  "feedReportReasonWrongInfo": "Informations erronées",
+  "feedReportReasonDuplicate": "Doublon d'un autre spot",
+  "feedReportReasonOther": "Autre",
+  "feedReportDetails": "Détails (facultatif)",
+  "feedReportDetailsHint": "Ajoutez des précisions…",
+  "feedReportSend": "Envoyer le signalement",
+  "feedReportSent": "Merci, votre signalement a été envoyé aux modérateurs",
+  "feedReportAutoHidden": "Merci : ce post est masqué en attendant les modérateurs",
+  "postTitle": "Publication",
+  "postUnavailable": "Publication indisponible",
+  "postUnavailableHint": "Elle a été supprimée ou masquée par la modération.",
+  "postCommentsTitle": "Commentaires ({count})",
+  "@postCommentsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "postSeeSpot": "Voir le spot",
+  "postPostsCount": "{count, plural, =1{1 post} other{{count} posts}}",
+  "@postPostsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "postMediaOf": "Média {index} sur {count}",
+  "@postMediaOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "postPrevious": "Post précédent",
+  "postNext": "Post suivant",
+  "postLightboxHint": "Pincez ou touchez deux fois pour zoomer · balayez pour changer de média",
+  "postMenuSeeSpot": "Voir le spot",
+  "postMenuOpenPost": "Ouvrir le post",
+  "postMenuProfile": "Voir le profil de {user}",
+  "@postMenuProfile": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "postMenuShare": "Partager…",
+  "postMenuShowOnMap": "Voir sur la carte",
+  "postMenuReport": "Signaler le post",
+  "postMenuDelete": "Supprimer le post",
+  "postMenuEditCaption": "Modifier la légende",
+  "postCaptionHint": "Écrivez une légende…",
+  "postCaptionUpdated": "Légende mise à jour",
+  "postDeleteTitle": "Supprimer ce post ?",
+  "postDeleteBody": "Il disparaîtra du spot et de votre profil.",
+  "postDeleted": "Post supprimé",
+  "commentTitle": "Commentaires",
+  "commentAdd": "Ajouter un commentaire…",
+  "commentNone": "Aucun commentaire pour l'instant. Lancez la conversation !",
+  "commentReply": "Répondre",
+  "commentDelete": "Supprimer",
+  "commentDeleteTitle": "Supprimer ce commentaire ?",
+  "commentDeleted": "Commentaire supprimé",
+  "commentLike": "Aimer le commentaire",
+  "shareTitle": "Partager",
+  "shareSendTo": "Envoyer dans une conversation",
+  "shareCopyLink": "Copier le lien",
+  "shareWhatsapp": "WhatsApp",
+  "shareEmail": "E-mail",
+  "shareMore": "Plus…",
+  "shareSent": "Envoyé ✓",
+  "shareSentTo": "Envoyé à {name}",
+  "@shareSentTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareView": "Voir",
+  "shareNoTargets": "Aucune conversation pour l'instant",
+  "shareGroup": "Groupe",
+  "immersiveSound": "Son des vidéos",
+  "immersiveCreate": "Créer un post",
+  "immersiveBookmark": "Signet",
+  "immersiveSpot": "Spot",
+  "immersiveEmpty": "Aucun post à afficher pour le moment"
+}

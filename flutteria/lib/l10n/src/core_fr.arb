@@ -1,0 +1,250 @@
+{
+  "@@locale": "fr",
+  "coreAppName": "SpotShare",
+  "coreDistanceKm": "à {distance} km",
+  "@coreDistanceKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "coreDistanceM": "à {distance} m",
+  "@coreDistanceM": {
+    "placeholders": {
+      "distance": {
+        "type": "int"
+      }
+    }
+  },
+  "coreLikeCount": "{count, plural, =0{0 J'aime} other{{formatted} J'aime}}",
+  "@coreLikeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "coreRatingCount": "{count, plural, =0{Aucun avis} =1{1 avis} other{{formatted} avis}}",
+  "@coreRatingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "coreVideoBadge": "Vidéo",
+  "coreMute": "Couper le son",
+  "coreUnmute": "Activer le son",
+  "corePendingSync": "En attente de synchro",
+  "coreHiddenByModeration": "Masqué par la modération",
+  "coreSuspendedBanner": "Votre compte est suspendu : vous pouvez lire mais plus publier.",
+  "coreContentUnavailable": "Contenu indisponible",
+  "coreReportReasonSpam": "Spam",
+  "coreReportReasonInappropriate": "Contenu inapproprié",
+  "coreReportReasonWrongInfo": "Informations erronées",
+  "coreReportReasonDuplicate": "Doublon",
+  "coreReportReasonOther": "Autre",
+  "coreRoleUser": "Utilisateur",
+  "coreRoleModerator": "Modérateur",
+  "coreRoleAdmin": "Admin",
+  "navHome": "Accueil",
+  "navSearch": "Rechercher",
+  "navImmersive": "Immersif",
+  "navMap": "Carte",
+  "navMessages": "Messages",
+  "navNotifications": "Notifications",
+  "navCreate": "Créer",
+  "navProfile": "Profil",
+  "navSettings": "Paramètres",
+  "navAdmin": "Back-office",
+  "navBackToApp": "Retour à l'app",
+  "commonCancel": "Annuler",
+  "commonConfirm": "Confirmer",
+  "commonSave": "Enregistrer",
+  "commonRetry": "Réessayer",
+  "commonSend": "Envoyer",
+  "commonNext": "Suivant",
+  "commonBack": "Retour",
+  "commonClose": "Fermer",
+  "commonDelete": "Supprimer",
+  "commonEdit": "Modifier",
+  "commonPublish": "Publier",
+  "commonShare": "Partager",
+  "commonLike": "J'aime",
+  "commonComment": "Commenter",
+  "commonBookmark": "Signet",
+  "commonRate": "Noter",
+  "commonSeeAll": "Voir tout",
+  "commonSee": "Voir",
+  "commonLoading": "Chargement…",
+  "commonEmpty": "Rien à afficher pour le moment.",
+  "commonOk": "OK",
+  "commonYes": "Oui",
+  "commonNo": "Non",
+  "commonAll": "Tout",
+  "commonReport": "Signaler",
+  "commonFollow": "S'abonner",
+  "commonFollowing": "Abonné",
+  "commonMessage": "Message",
+  "commonDirections": "Itinéraire",
+  "commonSearchHint": "Rechercher",
+  "commonTodoZone": "Écran provisoire : zone {zone} à venir",
+  "@commonTodoZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "authLoginTitle": "Connexion",
+  "authRegisterTitle": "Créer un compte",
+  "authTagline": "Partagez vos meilleurs spots.",
+  "authEmail": "E-mail",
+  "authPassword": "Mot de passe",
+  "authConfirmPassword": "Confirmer le mot de passe",
+  "authDisplayName": "Nom affiché",
+  "authLoginButton": "Se connecter",
+  "authRegisterButton": "S'inscrire",
+  "authNoAccount": "Pas encore de compte ?",
+  "authHaveAccount": "Déjà un compte ?",
+  "authGoRegister": "Créer un compte",
+  "authGoLogin": "Se connecter",
+  "authLogout": "Se déconnecter",
+  "authLogoutConfirmTitle": "Se déconnecter ?",
+  "authLogoutConfirmBody": "Vous devrez saisir à nouveau votre e-mail et votre mot de passe.",
+  "authErrorRequired": "Ce champ est obligatoire",
+  "authErrorInvalidEmail": "Adresse e-mail invalide",
+  "authErrorPasswordTooShort": "6 caractères minimum",
+  "authErrorPasswordsDoNotMatch": "Les mots de passe ne correspondent pas",
+  "authErrorDisplayNameTooLong": "50 caractères maximum",
+  "authErrorInvalidCredentials": "E-mail ou mot de passe incorrect",
+  "authErrorEmailAlreadyInUse": "Cette adresse e-mail est déjà utilisée",
+  "authErrorWeakPassword": "Mot de passe trop faible",
+  "authErrorTooManyRequests": "Trop de tentatives, réessayez plus tard",
+  "errorNetwork": "Pas de connexion. Vérifiez votre réseau.",
+  "errorUnauthorized": "Session expirée, reconnectez-vous.",
+  "errorForbidden": "Action non autorisée.",
+  "errorSuspended": "Votre compte est suspendu",
+  "errorNotFound": "Introuvable.",
+  "errorValidation": "Données invalides : {message}",
+  "@errorValidation": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errorConflict": "Conflit : {message}",
+  "@errorConflict": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errorServer": "Erreur du serveur ({code}).",
+  "@errorServer": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "errorFileTooLarge": "Fichier trop lourd",
+  "errorUnsupportedFormat": "Format non supporté",
+  "errorVideoTooLong": "Vidéo trop longue (60 s maximum)",
+  "errorTooManyMedia": "10 médias maximum",
+  "errorUnknown": "Une erreur inattendue est survenue.",
+  "timeNow": "à l'instant",
+  "timeMinutes": "il y a {n} min",
+  "@timeMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHours": "il y a {n} h",
+  "@timeHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDays": "il y a {n} j",
+  "@timeDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timeWeeks": "il y a {n} sem.",
+  "@timeWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryCafe": "Café",
+  "categoryViewpoint": "Point de vue",
+  "categoryStreetArt": "Street art",
+  "categoryRestaurant": "Restaurant",
+  "categoryPark": "Parc",
+  "categoryOther": "Autre",
+  "offlineBanner": "Hors ligne — vos publications seront envoyées au retour du réseau",
+  "offlinePending": "{n} en attente",
+  "@offlinePending": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "errorFieldTooShort": "{min} caractères minimum",
+  "@errorFieldTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "errorFieldTooLong": "{max} caractères maximum",
+  "@errorFieldTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "errorInvalidHandle": "3 à 30 caractères : lettres minuscules, chiffres, . et _",
+  "errorTooManyTags": "{max} tags maximum",
+  "@errorTooManyTags": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "errorTagTooLong": "{max} caractères maximum par tag",
+  "@errorTagTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "errorInvalidLocation": "Position invalide",
+  "authGoogle": "Continuer avec Google",
+  "authOr": "ou",
+  "authErrorCancelled": "Connexion annulée"
+}

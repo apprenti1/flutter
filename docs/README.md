@@ -3,6 +3,7 @@
 > Document de référence pour écrire les tests unitaires, widget, API et règles Firestore, et pour détecter les régressions.
 > Sources : `Consignes détaillées.pdf` (Sujet 1), `CLAUDE.md`, `maquettes/BRIEF.md` (**modèle produit v2**), `maquettes/assets/data.js` (données et helpers v2), `server/`, `firestore.rules`, `app/lib/`, `app/test/`.
 > État du code constaté le 2026-12-11. **Modèle produit v2 décidé le 2026-12-11** : un *spot* est un lieu, un *post* est une publication (1 à 10 médias, photos et/ou vidéos ≤ 60 s) rattachée à un spot. Le serveur et les règles Firestore sont encore en **v1** (le spot porte ses photos ; ni posts, ni vidéos, ni messagerie, ni modération) : toute règle v2 est ⬜ tant qu'elle n'est pas implémentée.
+> **Mise à jour 2026-12-24** : l'API v2 (`server/API_V2.md`) et les règles Firestore v2 sont implémentées et testées contre les émulateurs (`tool/dev.sh test`) ; les règles côté API sont passées à ✅ (🟡 quand il reste la partie app).
 
 ## Sommaire
 
@@ -407,15 +408,15 @@ Colonnes : **ID** | **Règle (énoncé testable, résultat attendu)** | **Statut
 | PROF-06 | Suppression interdite, même au propriétaire | ✅ `firestore.rules:40` | R |
 | PROF-07 | Écran d'édition du profil : `displayName` (trimé, 1 à 50), `bio` (0 à 300, compteur visible), avatar, validation en temps réel. Les mêmes limites que les règles sont appliquées côté client | ⬜ proposition | U, W |
 | PROF-08 | Avatar : la photo est envoyée par `POST /photos` (voir PHOTO-*), puis l'URL retournée est écrite dans `avatarUrl` | ⬜ | U |
-| PROF-09 | Les règles valident `language ∈ {fr,en}`, `themeMode ∈ {system,light,dark}` et `avatarUrl is string` | ⬜ proposition (non contrôlé aujourd'hui) | R |
-| PROF-10 | `createdAt` ne peut plus être modifié après la création | ⬜ proposition | R |
+| PROF-09 | Les règles valident `language ∈ {fr,en}`, `themeMode ∈ {system,light,dark}` et `avatarUrl is string` | ✅ `firestore.rules` (`validProfile`) | R |
+| PROF-10 | `createdAt` ne peut plus être modifié après la création | ✅ `firestore.rules` (update sans `createdAt`) | R |
 | PROF-11 | ~~Tableau de bord : « Mes spots » (`authorId == uid`, tri `createdAt` décroissant) et « Favoris » (voir FAV-*)~~ — remplacé par PROF-15 | ⬜ (sujet §2.1) | U, W |
 | PROF-12 | ~~L'écran profil affiche l'avatar (`CachedNetworkImageProvider`) ou une icône par défaut, le nom, l'email, un bouton Paramètres et un bouton Déconnexion~~ — remplacé par PROF-15 (écran actuel, v1) | 🟡 `profile_screen.dart:18-77` (marqué TODO) | W |
-| PROF-13 | **Règles v2 du profil** : le propriétaire peut créer son profil avec les clés de PROF-03, puis ne modifier que `displayName`, `bio`, `avatarUrl`, `language`, `themeMode` (contrôle par `request.resource.data.diff(resource.data).affectedKeys().hasOnly([...])`, et non plus par les clés du document résultant, qui contiendra `role`, `status`…). `role`, `status`, `handle`, `suspendedAt`, `suspendedReason` et les compteurs sont refusés au client | ⬜ | R |
-| PROF-14 | **Pseudo** (`handle`) : `PUT /me/handle` ; trimé, minuscules, `^[a-z0-9._]{3,30}$` (422 sinon), unique (409 si pris), réservé dans `handles/{handle}` dans la même transaction, l'ancien est libéré. Vecteurs : `"Lea.Explore"` → `lea.explore` ; `"ab"` → 422 ; `"elias"` déjà pris → 409 | ⬜ proposition (`handle` dans `data.js:42-48`) | A |
+| PROF-13 | **Règles v2 du profil** : le propriétaire peut créer son profil avec les clés de PROF-03, puis ne modifier que `displayName`, `bio`, `avatarUrl`, `language`, `themeMode` (contrôle par `request.resource.data.diff(resource.data).affectedKeys().hasOnly([...])`, et non plus par les clés du document résultant, qui contiendra `role`, `status`…). `role`, `status`, `handle`, `suspendedAt`, `suspendedReason` et les compteurs sont refusés au client | ✅ `firestore.rules` (`affectedKeys().hasOnly`) | R |
+| PROF-14 | **Pseudo** (`handle`) : `PUT /me/handle` ; trimé, minuscules, `^[a-z0-9._]{3,30}$` (422 sinon), unique (409 si pris), réservé dans `handles/{handle}` dans la même transaction, l'ancien est libéré. Vecteurs : `"Lea.Explore"` → `lea.explore` ; `"ab"` → 422 ; `"elias"` déjà pris → 409 | ✅ `routes/me.py`, `user_repository.change_handle` | A |
 | PROF-15 | **Écran profil v2** (ouvert depuis l'avatar de la barre du haut) : avatar, stats (posts / spots créés / abonnés / abonnements), bio, « Modifier le profil », roue dentée → Paramètres ; onglets **Posts** (grille, POST-20), **Spots créés** (`authorId == uid`, `createdAt` décroissant), **Signets** (FAV-08) | ⬜ (`BRIEF.md` parcours 9) | U, W |
 | PROF-16 | Profil d'un autre utilisateur : mêmes stats et onglets Posts et Spots créés, boutons **S'abonner** (FOLLOW-04) et **Message** (MSG-12). L'onglet Signets n'est visible que sur son propre profil | ⬜ | W |
-| PROF-17 | Compteurs du profil écrits par l'API : `postCount` (posts visibles), `spotCount` (spots créés), `followerCount`, `followingCount`, tous ≥ 0 | ⬜ | A |
+| PROF-17 | Compteurs du profil écrits par l'API : `postCount` (posts visibles), `spotCount` (spots créés), `followerCount`, `followingCount`, tous ≥ 0 | ✅ `user_repository.refresh_counters` | A |
 
 ### 3.3 SPOT : création, suppression, édition
 
@@ -440,15 +441,15 @@ Colonnes : **ID** | **Règle (énoncé testable, résultat attendu)** | **Statut
 | SPOT-17 | Sous-formulaire « Créer un nouveau spot » du parcours de création de post (POST-17) : validation en temps réel avec **les mêmes bornes** que le serveur (SPOT-03 à SPOT-08, sans média), dans un validateur de domaine en Dart pur (`SpotValidators`). Publier reste désactivé tant que le sous-formulaire est invalide | ⬜ | U, W |
 | SPOT-18 | Le parcours de création génère les UUID **une seule fois**, à l'ouverture : celui du post et, si besoin, celui du nouveau spot. Ils sont réutilisés pour tous les envois (voir OFF-04) | ⬜ (paquet `uuid` présent dans `pubspec.yaml`) | U |
 | SPOT-19 | La lecture des spots se fait directement dans Firestore (temps réel et cache), jamais par l'API | ✅ architecture (`routes/spots.py:1-4`) | U |
-| SPOT-20 | **Document v2** : champs validés (SPOT-03 à SPOT-08), `authorId`, `authorName`, `ratingCount = ratingSum = ratingAverage = 0`, `ratingHistogram` à zéro, `postCount = 0`, `coverUrl = coverPostId = null`, `status = "active"`, `createdAt` et `updatedAt` = horodatage serveur. Plus de `photoUrls` ni de `commentCount`. `POST /spots` refuse le champ `photoUrls` (422) | ⬜ | A, U |
-| SPOT-21 | **Modification directe** : `PATCH /spots/{id}` avec un sous-ensemble de `title`, `description`, `category`, `address`, `location`, `tags` (autre champ → 422), mêmes contraintes que SPOT-03 à SPOT-08. Autorisé si `canEditSpot` (ROLE-03), sinon **403** avec `code = "not_owner"` (l'app propose alors « Proposer une modification »). 404 si absent, 409 si fusionné. Met `updatedAt` à jour. Un modérateur qui modifie le spot d'un autre → journal `edit_spot` | ⬜ (`BRIEF.md`, `canEditSpot` `data.js:200`) | A |
-| SPOT-22 | **Suppression v2** : `DELETE /spots/{id}`, 404 si absent. Un modérateur peut toujours supprimer (journal `delete_spot`). Le créateur ne peut supprimer que si aucun post **d'un autre utilisateur** n'est rattaché au spot, sinon **409** `"Ce spot contient des posts d'autres utilisateurs"`. Tout autre utilisateur → 403. Réponse **204** | ⬜ proposition | A |
-| SPOT-23 | **Cascade v2** : suppression des `ratings/*`, de tous les posts du spot (avec leurs likes, commentaires et fichiers, comme POST-07), des favoris qui pointent vers le spot (`collectionGroup('favorites').where('spotId')`), et fermeture de ses propositions en attente (MOD-07) | ⬜ | A, I |
+| SPOT-20 | **Document v2** : champs validés (SPOT-03 à SPOT-08), `authorId`, `authorName`, `ratingCount = ratingSum = ratingAverage = 0`, `ratingHistogram` à zéro, `postCount = 0`, `coverUrl = coverPostId = null`, `status = "active"`, `createdAt` et `updatedAt` = horodatage serveur. Plus de `photoUrls` ni de `commentCount`. `POST /spots` refuse le champ `photoUrls` (422) | ✅ `entities/spot.py` (`extra=forbid`) | A, U |
+| SPOT-21 | **Modification directe** : `PATCH /spots/{id}` avec un sous-ensemble de `title`, `description`, `category`, `address`, `location`, `tags` (autre champ → 422), mêmes contraintes que SPOT-03 à SPOT-08. Autorisé si `canEditSpot` (ROLE-03), sinon **403** avec `code = "not_owner"` (l'app propose alors « Proposer une modification »). 404 si absent, 409 si fusionné. Met `updatedAt` à jour. Un modérateur qui modifie le spot d'un autre → journal `edit_spot` | ✅ `routes/spots.py:update_spot` | A |
+| SPOT-22 | **Suppression v2** : `DELETE /spots/{id}`, 404 si absent. Un modérateur peut toujours supprimer (journal `delete_spot`). Le créateur ne peut supprimer que si aucun post **d'un autre utilisateur** n'est rattaché au spot, sinon **409** `"Ce spot contient des posts d'autres utilisateurs"`. Tout autre utilisateur → 403. Réponse **204** | ✅ `routes/spots.py:delete_spot` | A |
+| SPOT-23 | **Cascade v2** : suppression des `ratings/*`, de tous les posts du spot (avec leurs likes, commentaires et fichiers, comme POST-07), des favoris qui pointent vers le spot (`collectionGroup('favorites').where('spotId')`), et fermeture de ses propositions en attente (MOD-07) | ✅ `spot_repository.delete` | A, I |
 | SPOT-24 | **Anti-doublon à 50 m** : à la création d'un spot, l'app cherche les spots `active` à une distance **≤ 50 m** (borne incluse, `nearbyDuplicates`, `data.js:215-216`). S'il y en a, elle affiche « Ce spot existe peut-être déjà » avec, pour chacun, le nom, la distance et « Utiliser ce spot ». L'utilisateur peut quand même créer son spot : l'avertissement **ne bloque pas**. Le serveur ne bloque pas non plus, pour ne pas casser la synchronisation hors-ligne ; les doublons sont fusionnés ensuite par un modérateur (MOD-15). Vecteurs en §5.4 | ⬜ | U, W |
-| SPOT-25 | **Couverture** = premier média du post **visible le plus aimé** du spot (le `posterUrl` si ce média est une vidéo). À égalité de `likeCount`, le post le plus récent. Aucun post visible → `coverUrl = null` et l'app affiche une image par défaut selon la catégorie. L'API recalcule `coverUrl` et `coverPostId` (requête `where spotId, where hidden == false, orderBy likeCount desc, createdAt desc, limit 1`) après un J'aime ou son retrait, une création, un masquage, un réaffichage ou une suppression de post, et une fusion | ⬜ (`spotCover`, `data.js:193-197`) | A, U |
-| SPOT-26 | `postCount` = nombre de posts **visibles** du spot, tenu à jour dans la même transaction que l'écriture du post (création, suppression, masquage, réaffichage, fusion). Vecteurs `data.js` : s1 = 2, s2 = **1** (p17 masqué), s3 = 2, s4 = 2, s6 = 2, les autres = 1 | ⬜ | A, U |
+| SPOT-25 | **Couverture** = premier média du post **visible le plus aimé** du spot (le `posterUrl` si ce média est une vidéo). À égalité de `likeCount`, le post le plus récent. Aucun post visible → `coverUrl = null` et l'app affiche une image par défaut selon la catégorie. L'API recalcule `coverUrl` et `coverPostId` (requête `where spotId, where hidden == false, orderBy likeCount desc, createdAt desc, limit 1`) après un J'aime ou son retrait, une création, un masquage, un réaffichage ou une suppression de post, et une fusion | 🟡 API ✅ `spot_repository.refresh_posts` (recalcul complet après chaque écriture) ; app ⬜ | A, U |
+| SPOT-26 | `postCount` = nombre de posts **visibles** du spot, tenu à jour dans la même transaction que l'écriture du post (création, suppression, masquage, réaffichage, fusion). Vecteurs `data.js` : s1 = 2, s2 = **1** (p17 masqué), s3 = 2, s4 = 2, s6 = 2, les autres = 1 | 🟡 API ✅ `spot_repository.refresh_posts` ; app ⬜ | A, U |
 | SPOT-27 | Un spot `merged` n'apparaît ni dans le flux, ni sur la carte, ni dans la recherche, ni dans les suggestions. Ouvrir `/spot/<id>` d'un spot fusionné redirige vers `/spot/<mergedInto>` | ⬜ proposition | U, W |
-| SPOT-28 | Utilisateur suspendu → **403** sur `POST /spots` et `PATCH /spots/{id}` (ROLE-05) | ⬜ | A |
+| SPOT-28 | Utilisateur suspendu → **403** sur `POST /spots` et `PATCH /spots/{id}` (ROLE-05) | ✅ `auth.ActiveUser` | A |
 
 ### 3.4 NOTE : notation
 
@@ -465,9 +466,9 @@ Colonnes : **ID** | **Règle (énoncé testable, résultat attendu)** | **Statut
 | NOTE-09 | L'auteur peut noter son propre spot (aucune restriction) | ✅ tel qu'implémenté (voir §8) | A |
 | NOTE-10 | ~~Notation directement depuis la carte du flux et depuis la fiche~~ — remplacé par NOTE-11 (le flux affiche des posts, la note porte sur leur spot) | ⬜ | W |
 | NOTE-11 | Notation du **spot** depuis la page Spot (« Votre note ») et depuis un post du flux (**proposition** : étoiles dans la feuille ouverte par le nom du spot, pour respecter le sujet §2.2, voir ⚠️ E27). La note de l'utilisateur (`ratings/{uid}`) est affichée en premier. Seul le widget de note est reconstruit | ⬜ | W |
-| NOTE-12 | **Répartition** des notes sur la page Spot (barres 5 à 1) à partir de `ratingHistogram`, tenu à jour dans la même transaction que NOTE-04 et NOTE-05 (ancienne valeur − 1, nouvelle + 1). La somme des barres vaut `ratingCount` | ⬜ proposition | A, W |
-| NOTE-13 | Une note crée ou met à jour une notification `rating` pour le créateur du spot (NOTIF-04), sauf s'il note son propre spot | ⬜ | A |
-| NOTE-14 | Utilisateur suspendu → 403 (proposition, ROLE-05) | ⬜ proposition | A |
+| NOTE-12 | **Répartition** des notes sur la page Spot (barres 5 à 1) à partir de `ratingHistogram`, tenu à jour dans la même transaction que NOTE-04 et NOTE-05 (ancienne valeur − 1, nouvelle + 1). La somme des barres vaut `ratingCount` | 🟡 API ✅ `spot_repository.rate` ; app ⬜ | A, W |
+| NOTE-13 | Une note crée ou met à jour une notification `rating` pour le créateur du spot (NOTIF-04), sauf s'il note son propre spot | ✅ `routes/spots.py:rate_spot` | A |
+| NOTE-14 | Utilisateur suspendu → 403 (proposition, ROLE-05) | ✅ `auth.ActiveUser` | A |
 
 **Vecteurs de test NOTE-04 à NOTE-06** (un seul spot, enchaînés dans l'ordre) :
 
@@ -496,12 +497,12 @@ Vecteurs isolés : notes {4,5,5} → 4.7, {4,4,3} → 3.7, {4,4,5} → 4.3, {5,5
 | COM-05 | ~~`DELETE /spots/{id}/comments/{cid}` : 404 `"Commentaire introuvable"`, 403 `"Seul l'auteur peut supprimer ce commentaire"` pour tout autre utilisateur, 204 et `commentCount − 1` pour l'auteur~~ — remplacé par COM-11 | ✅ v1 `comments.py:19-26`, `comment_repository.py:29-35` | A |
 | COM-06 | Affichage des commentaires d'un **post** par `createdAt` **croissant** (le plus ancien en premier, comme la maquette), avec l'heure relative (« il y a 3 h » / « 3 h ago ») | ⬜ proposition (`core.js:103-109`) | U, W |
 | COM-07 | Envoi d'un commentaire depuis l'Accueil, l'Immersif ou la page Post : le champ est vidé après un 201, le bouton est désactivé si le texte trimé est vide ou dépasse 500 caractères, et la page n'est pas reconstruite | ⬜ | W |
-| COM-08 | `POST /posts/{id}/comments` avec `{"text"}` : mêmes contraintes et vecteurs que COM-01 (1 à 500 caractères trimés). Réponse **201** `{"id"}` | ⬜ | A |
-| COM-09 | Post inexistant, ou masqué pour un non-modérateur → **404** `"Post introuvable"` ; rien n'est écrit | ⬜ | A |
-| COM-10 | Document `posts/{id}/comments/{cid}` : comme COM-03, plus `mentions`. `commentCount + 1` **du post** dans le même lot | ⬜ | A, I |
-| COM-11 | `DELETE /posts/{pid}/comments/{cid}` : 404 si absent. Autorisé pour l'auteur du commentaire, l'**auteur du post** (proposition, §8.2) ou un modérateur (journal `delete_comment`) ; 403 sinon. **204** et `commentCount − 1` du post dans le même lot | ⬜ | A |
-| COM-12 | Un commentaire crée une notification `comment` pour l'auteur du post, et une notification `mention` pour chaque `@pseudo` reconnu (comme POST-13) | ⬜ | A |
-| COM-13 | Utilisateur suspendu → **403** (ROLE-05) | ⬜ | A |
+| COM-08 | `POST /posts/{id}/comments` avec `{"text"}` : mêmes contraintes et vecteurs que COM-01 (1 à 500 caractères trimés). Réponse **201** `{"id"}` | ✅ `routes/post_comments.py` | A |
+| COM-09 | Post inexistant, ou masqué pour un non-modérateur → **404** `"Post introuvable"` ; rien n'est écrit | ✅ `routes/posts.py:find_visible_post` | A |
+| COM-10 | Document `posts/{id}/comments/{cid}` : comme COM-03, plus `mentions`. `commentCount + 1` **du post** dans le même lot | ✅ `comment_repository.create_on_post` | A, I |
+| COM-11 | `DELETE /posts/{pid}/comments/{cid}` : 404 si absent. Autorisé pour l'auteur du commentaire, l'**auteur du post** (proposition, §8.2) ou un modérateur (journal `delete_comment`) ; 403 sinon. **204** et `commentCount − 1` du post dans le même lot | ✅ `routes/post_comments.py:delete_comment` | A |
+| COM-12 | Un commentaire crée une notification `comment` pour l'auteur du post, et une notification `mention` pour chaque `@pseudo` reconnu (comme POST-13) | ✅ `routes/post_comments.py` | A |
+| COM-13 | Utilisateur suspendu → **403** (ROLE-05) | ✅ `auth.ActiveUser` | A |
 
 ### 3.6 FAV : favoris
 
@@ -515,7 +516,7 @@ Vecteurs isolés : notes {4,5,5} → 4.7, {4,4,3} → 3.7, {4,4,5} → 4.3, {5,5
 | FAV-06 | La liste « Favoris » du profil est triée par `createdAt` décroissant, et les favoris orphelins sont ignorés (voir SPOT-15) | ⬜ proposition | U |
 | FAV-07 | **Signet de spot** (v2) : l'icône signet de l'Accueil, de l'Immersif et de la page Spot enregistre le **spot** du post, pas le post. Elle est allumée sur tous les posts de ce spot. Ce n'est pas un J'aime (POST-09) | ⬜ (`data.js:8`) | U, W |
 | FAV-08 | Onglet **Signets** du profil = la liste FAV-06. Vecteur `data.js` : s3, s4, s11 | ⬜ | U, W |
-| FAV-09 | Document v2 : `{spotId, createdAt}` (le champ `spotId` sert à la fusion et à la suppression, §2.6). Lors d'une fusion, chaque favori de la source devient un favori de la cible, sans doublon si l'utilisateur avait déjà la cible | ⬜ | U, A |
+| FAV-09 | Document v2 : `{spotId, createdAt}` (le champ `spotId` sert à la fusion et à la suppression, §2.6). Lors d'une fusion, chaque favori de la source devient un favori de la cible, sans doublon si l'utilisateur avait déjà la cible | 🟡 API ✅ `spot_repository.merge`, règles ✅ ; app ⬜ | U, A |
 
 ### 3.7 PHOTO : photos
 
@@ -691,7 +692,7 @@ Base : `AppConfig.apiUrl` (`https://hainu.fr/spotshare/api`, modifiable avec `--
 
 Le tableau ci-dessus est le contrat **v1 en place**.
 
-#### Contrat API v2 proposé (⬜)
+#### Contrat API v2 (✅ `server/API_V2.md`)
 
 Principe inchangé : **l'app lit Firestore directement, l'API écrit**. Toutes les routes exigent `Authorization: Bearer`. Toute écriture d'un utilisateur suspendu → **403** `code = "suspended"` (ROLE-05). « Mod » = `moderator` ou `admin` ; « Admin » = `admin` seulement ; sinon 403 `code = "forbidden_role"`.
 
@@ -745,8 +746,8 @@ Principe inchangé : **l'app lit Firestore directement, l'API écrit**. Toutes l
 | API-09 | `authorName` vient du claim `name`, sinon de `email`, sinon `"Anonyme"`. `authorAvatarUrl` vient de `picture` | ✅ `auth.py:30-34` | A |
 | API-10 | En-tête `Authorization` absent ou d'un autre schéma (`Basic …`) → **401** | ✅ `requirements.txt:1` (`fastapi>=0.122`, ⚠️ E1 corrigé), `auth.py:24`. Pas de test | A |
 | API-11 | Les écritures de `spots`, `comments` et `ratings` passent **uniquement** par l'API (Admin SDK) | ✅ `firestore.rules:19,23,28` | R |
-| API-12 | v2 : les écritures de `posts/**`, `follows`, `conversations/**`, `editSuggestions`, `reports`, `auditLog`, `settings`, `handles`, des notifications (hors `read`) et des champs protégés du profil passent **uniquement** par l'API | ⬜ | R |
-| API-13 | Contrôle de rôle côté API : route Mod appelée par un `user` → 403 ; route Admin appelée par un `moderator` → 403. Le rôle est lu dans le claim `role` du jeton vérifié | ⬜ | A |
+| API-12 | v2 : les écritures de `posts/**`, `follows`, `conversations/**`, `editSuggestions`, `reports`, `auditLog`, `settings`, `handles`, des notifications (hors `read`) et des champs protégés du profil passent **uniquement** par l'API | ✅ `firestore.rules` v2 | R |
+| API-13 | Contrôle de rôle côté API : route Mod appelée par un `user` → 403 ; route Admin appelée par un `moderator` → 403. Le rôle est lu dans le claim `role` du jeton vérifié | ✅ `auth.Moderator`, `auth.Admin` (rôle lu dans `users/{uid}`, décision 23) | A |
 | API-14 | Côté app, un 403 avec `code = "suspended"` donne une `SuspendedFailure` traduite (« Votre compte est suspendu »), distincte de `ForbiddenFailure` ; un 409 donne une `ConflictFailure` avec le `detail` | ⬜ proposition (étend API-03) | U |
 
 ### 3.15 SEC : règles Firestore (matrice v1 en place, puis matrice v2)
@@ -770,7 +771,7 @@ Légende : ✔ autorisé, ✘ refusé. « Autre » = utilisateur connecté qui n
 
 Cas limites à couvrir : `update` du profil avec `{displayName: 'x'*50}` → ✔, et avec `'x'*51` → ✘. `create` du profil sans `displayName` ni `bio` → ✔ (valeurs par défaut `''`). Un profil existant qui contient déjà une clé interdite bloque tout `update`, car les règles vérifient le document **résultant**.
 
-#### Règles Firestore v2 : matrice rôles × collections (⬜)
+#### Règles Firestore v2 : matrice rôles × collections (✅ `firestore.rules`, rôle lu par `get()` dans `users/{uid}`, décision 23)
 
 Légende : **R** = lecture (get, list), **W** = écriture client (create, update, delete), ✔ autorisé, ✘ refusé. « Anonyme » = non connecté. « User » = connecté, rôle `user`, sans lien avec le document. « Proprio » = `request.auth.uid` est le propriétaire du chemin (ou l'auteur, ou un participant). « Mod » = claim `role ∈ {moderator, admin}`. « Admin » = claim `role == admin`. Les écritures marquées ✘ partout sont faites par l'API (Admin SDK, qui n'est pas soumis aux règles). Fonctions proposées :
 
@@ -821,25 +822,25 @@ Cas limites à couvrir :
 
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
-| POST-01 | `POST /posts` avec `{id?, spotId, media[], caption}`, jeton obligatoire. `id` : UUID optionnel fourni par l'app (même règle que SPOT-02). Premier envoi → **201** `{"id","spotId"}`. Renvoi du même `id` → **200**, sans doublon ni réécriture | ⬜ | A |
-| POST-02 | `spotId` doit désigner un spot existant → sinon **404** `"Spot introuvable"`. Si le spot est fusionné (`status = merged`), le post est rattaché au spot `mergedInto` et la réponse renvoie ce `spotId` (voir OFF-18) | ⬜ proposition | A |
-| POST-03 | `media` : 1 à 10 éléments (0 → 422, 11 → 422). Chaque `url` vient de `POST /media` **et** appartient à l'auteur (nom `<uid>_…`), sinon **403** `"Vous ne pouvez utiliser que vos propres médias"` (même principe que `spots.py:19-20`). `type` cohérent avec l'extension (`.jpg/.png/.webp` → `image`, `.mp4/.webm` → `video`), sinon 422. Une vidéo sans `posterUrl` → 422 | ⬜ | A, U |
-| POST-04 | `caption` trimée, **0 à 2200** caractères. Vecteurs : `""`→201, 2200 car.→201, 2201 car.→422, `"  ok  "`→stockée `"ok"` | ⬜ (`BRIEF.md` : légende ≤ 2200 ; légende vide : proposition) | A, U |
-| POST-05 | Document écrit : champs validés, `authorId`, `authorName`, `authorAvatarUrl`, `hashtags`, `mentions`, `likeCount = commentCount = 0`, `hidden = false`, `createdAt` = horodatage serveur | ⬜ | A |
-| POST-06 | Dans **la même transaction** que la création : `spots/{spotId}.postCount + 1`, `users/{uid}.postCount + 1`, puis recalcul de la couverture (SPOT-25) | ⬜ | A, I |
-| POST-07 | `DELETE /posts/{id}` : 404 si absent. Autorisé pour l'auteur ou un modérateur (403 sinon). Supprime le post, ses `likes`, ses `comments` et ses fichiers (MEDIA-11). Décrémente `postCount` du spot (si le post était visible) et de l'auteur, recalcule la couverture. Suppression par un modérateur → ligne `delete_post` au journal (MOD-16). Réponse **204** | ⬜ | A |
-| POST-08 | `PATCH /posts/{id}` : l'auteur modifie **la légende seulement** (mêmes bornes que POST-04, mentions et hashtags recalculés). Les médias et le spot ne sont pas modifiables. 403 pour un autre utilisateur, 404 si absent | ⬜ proposition | A |
-| POST-09 | **J'aime** : `PUT /posts/{id}/like` crée `likes/{uid}` et fait `likeCount + 1` dans une transaction ; **idempotent** (un 2e PUT ne change rien). `DELETE /posts/{id}/like` supprime et fait `likeCount − 1` ; idempotent. Réponse 200 `{"liked","likeCount"}`. Post absent, ou masqué pour un non-modérateur → 404 | ⬜ | A |
-| POST-10 | Vecteurs J'aime sur `p7` (`likeCount = 214`, `data.js:80`) enchaînés : A aime → 215 ; A aime encore → 215 ; B aime → 216 ; A retire → 215 ; A retire encore → 215 ; post inconnu → 404 | ⬜ | A, U |
-| POST-11 | Un J'aime crée une notification `like` pour l'auteur du post, sauf s'il aime son propre post (NOTIF-03). Le J'aime est autorisé sur son propre post | ⬜ proposition | A |
-| POST-12 | **Post masqué** : absent de l'Accueil, de l'Immersif, de la grille du spot, de la recherche, des résultats du repère de carte et du profil vu par les autres. Visible par son auteur (badge « Masqué par la modération ») et par les modérateurs. Exclu de `postCount` et de la couverture. Lien direct → « Publication indisponible » | ⬜ (`postsOfSpot`, `data.js:190-191`) | A, R, W |
-| POST-13 | **Mentions** : chaque `@pseudo` de la légende qui correspond à un `handle` existant est ajouté à `mentions` (sans doublon, sans soi-même, 10 au plus) et reçoit une notification `mention`. Un pseudo inconnu reste du texte | ⬜ proposition | A, U |
-| POST-14 | **Hashtags** : `#mot` (lettres, chiffres, `_`, `-`) extraits de la légende, en minuscules, sans doublon, 30 au plus. Vecteur : `"Golden #Hour à #paris #hour"` → `["hour","paris"]` | ⬜ proposition | U, A |
+| POST-01 | `POST /posts` avec `{id?, spotId, media[], caption}`, jeton obligatoire. `id` : UUID optionnel fourni par l'app (même règle que SPOT-02). Premier envoi → **201** `{"id","spotId"}`. Renvoi du même `id` → **200**, sans doublon ni réécriture | ✅ `routes/posts.py:create_post` | A |
+| POST-02 | `spotId` doit désigner un spot existant → sinon **404** `"Spot introuvable"`. Si le spot est fusionné (`status = merged`), le post est rattaché au spot `mergedInto` et la réponse renvoie ce `spotId` (voir OFF-18) | ✅ `routes/posts.py:create_post` | A |
+| POST-03 | `media` : 1 à 10 éléments (0 → 422, 11 → 422). Chaque `url` vient de `POST /media` **et** appartient à l'auteur (nom `<uid>_…`), sinon **403** `"Vous ne pouvez utiliser que vos propres médias"` (même principe que `spots.py:19-20`). `type` cohérent avec l'extension (`.jpg/.png/.webp` → `image`, `.mp4/.webm` → `video`), sinon 422. Une vidéo sans `posterUrl` → 422 | ✅ `entities/post.py:Media`, `routes/posts.py` | A, U |
+| POST-04 | `caption` trimée, **0 à 2200** caractères. Vecteurs : `""`→201, 2200 car.→201, 2201 car.→422, `"  ok  "`→stockée `"ok"` | ✅ `entities/post.py` | A, U |
+| POST-05 | Document écrit : champs validés, `authorId`, `authorName`, `authorAvatarUrl`, `hashtags`, `mentions`, `likeCount = commentCount = 0`, `hidden = false`, `createdAt` = horodatage serveur | ✅ `routes/posts.py:create_post` | A |
+| POST-06 | Dans **la même transaction** que la création : `spots/{spotId}.postCount + 1`, `users/{uid}.postCount + 1`, puis recalcul de la couverture (SPOT-25) | ✅ `spot_repository.refresh_posts`, `user_repository.refresh_counters` (recalcul après l'écriture, pas dans la même transaction) | A, I |
+| POST-07 | `DELETE /posts/{id}` : 404 si absent. Autorisé pour l'auteur ou un modérateur (403 sinon). Supprime le post, ses `likes`, ses `comments` et ses fichiers (MEDIA-11). Décrémente `postCount` du spot (si le post était visible) et de l'auteur, recalcule la couverture. Suppression par un modérateur → ligne `delete_post` au journal (MOD-16). Réponse **204** | ✅ `routes/posts.py:delete_post` | A |
+| POST-08 | `PATCH /posts/{id}` : l'auteur modifie **la légende seulement** (mêmes bornes que POST-04, mentions et hashtags recalculés). Les médias et le spot ne sont pas modifiables. 403 pour un autre utilisateur, 404 si absent | ✅ `routes/posts.py:update_post` | A |
+| POST-09 | **J'aime** : `PUT /posts/{id}/like` crée `likes/{uid}` et fait `likeCount + 1` dans une transaction ; **idempotent** (un 2e PUT ne change rien). `DELETE /posts/{id}/like` supprime et fait `likeCount − 1` ; idempotent. Réponse 200 `{"liked","likeCount"}`. Post absent, ou masqué pour un non-modérateur → 404 | ✅ `post_repository.set_like` | A |
+| POST-10 | Vecteurs J'aime sur `p7` (`likeCount = 214`, `data.js:80`) enchaînés : A aime → 215 ; A aime encore → 215 ; B aime → 216 ; A retire → 215 ; A retire encore → 215 ; post inconnu → 404 | ✅ `tests/test_posts.py` | A, U |
+| POST-11 | Un J'aime crée une notification `like` pour l'auteur du post, sauf s'il aime son propre post (NOTIF-03). Le J'aime est autorisé sur son propre post | ✅ `routes/posts.py:_set_like` | A |
+| POST-12 | **Post masqué** : absent de l'Accueil, de l'Immersif, de la grille du spot, de la recherche, des résultats du repère de carte et du profil vu par les autres. Visible par son auteur (badge « Masqué par la modération ») et par les modérateurs. Exclu de `postCount` et de la couverture. Lien direct → « Publication indisponible » | 🟡 API et règles ✅ ; app ⬜ | A, R, W |
+| POST-13 | **Mentions** : chaque `@pseudo` de la légende qui correspond à un `handle` existant est ajouté à `mentions` (sans doublon, sans soi-même, 10 au plus) et reçoit une notification `mention`. Un pseudo inconnu reste du texte | ✅ `entities/post.py:extract_handles`, `user_repository.uids_for_handles` | A, U |
+| POST-14 | **Hashtags** : `#mot` (lettres, chiffres, `_`, `-`) extraits de la légende, en minuscules, sans doublon, 30 au plus. Vecteur : `"Golden #Hour à #paris #hour"` → `["hour","paris"]` | ✅ `entities/post.py:extract_hashtags` | U, A |
 | POST-15 | **Parcours de création** (bouton + de la barre du haut) : 1. médias, 2. annotation, 3. choix du spot, 4. légende, puis Publier. Validation en temps réel ; Publier reste désactivé tant qu'il manque un média, un spot (existant ou nouveau spot valide) ou que la légende dépasse 2200 caractères | ⬜ (`BRIEF.md` parcours 4) | W |
 | POST-16 | **Choix du spot** : suggestions = spots proches de la position GPS triés par distance croissante (même calcul que `spotsAround`, `data.js:210-213` ; **proposition** : rayon 1 km, 10 suggestions au plus), plus une recherche par nom (SEARCH-02). Sans GPS : recherche seulement (GEO-08). Les spots fusionnés sont exclus | ⬜ | U, W |
 | POST-17 | **« Créer un nouveau spot »** : sous-formulaire nom (3 à 80), catégorie, position (GPS ou adresse), tags, description (SPOT-03 à SPOT-08, SPOT-17), puis contrôle anti-doublon SPOT-24. « Utiliser ce spot » abandonne le nouveau spot et sélectionne le spot existant | ⬜ | W |
 | POST-18 | « Publier ici » depuis la page Spot ouvre la création avec ce spot présélectionné (l'étape 3 est sautée) | ⬜ | W |
-| POST-19 | Utilisateur suspendu → `POST /posts` et `PATCH /posts/{id}` répondent **403** (ROLE-05) | ⬜ | A |
+| POST-19 | Utilisateur suspendu → `POST /posts` et `PATCH /posts/{id}` répondent **403** (ROLE-05) | ✅ `auth.ActiveUser` | A |
 | POST-20 | Grille « Posts » du profil : posts de l'utilisateur, `createdAt` décroissant, badge ▶ sur ceux qui contiennent une vidéo. Les posts masqués n'apparaissent que pour leur auteur | ⬜ | U, W |
 
 ### 3.17 MEDIA : médias des posts (v2)
@@ -848,17 +849,17 @@ Le domaine PHOTO reste valable pour les images (avatars par `POST /photos`, imag
 
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
-| MEDIA-01 | `POST /media` en multipart (champ `file`), jeton obligatoire. Format détecté par les **octets magiques** : images comme PHOTO-02 ; vidéos (**proposition**) MP4 = `ftyp` aux octets 4 à 7 → `.mp4`, WebM = `1A 45 DF A3` avec DocType `webm` → `.webm`. Tout autre format → **415** `"Format accepté : JPEG, PNG, WebP, MP4 ou WebM"`. Réponse **201** `{"url","type","durationSec?","width?","height?"}` | ⬜ | A, U |
-| MEDIA-02 | Tailles, bornes incluses : image ≤ **5 242 880** octets (5 Mio), vidéo ≤ **52 428 800** octets (50 Mio). Au-delà → **413** (`"Photo trop lourde (5 Mo maximum)"` ou `"Vidéo trop lourde (50 Mo maximum)"`). La taille est contrôlée avant le format (comme PHOTO-04) | ⬜ (`MEDIA_RULES`, `data.js:29`) | A |
-| MEDIA-03 | **Durée vidéo ≤ 60 s, contrôlée côté serveur** (ffprobe) : 60,0 s → 201, 60,04 s → **422** `"Vidéo trop longue (60 s maximum)"`. Vidéo illisible ou sans durée → 415 | ⬜ | A |
+| MEDIA-01 | `POST /media` en multipart (champ `file`), jeton obligatoire. Format détecté par les **octets magiques** : images comme PHOTO-02 ; vidéos (**proposition**) MP4 = `ftyp` aux octets 4 à 7 → `.mp4`, WebM = `1A 45 DF A3` avec DocType `webm` → `.webm`. Tout autre format → **415** `"Format accepté : JPEG, PNG, WebP, MP4 ou WebM"`. Réponse **201** `{"url","type","durationSec?","width?","height?"}` | ✅ `storage.save_media` (MP4 seulement, décision 11) | A, U |
+| MEDIA-02 | Tailles, bornes incluses : image ≤ **5 242 880** octets (5 Mio), vidéo ≤ **52 428 800** octets (50 Mio). Au-delà → **413** (`"Photo trop lourde (5 Mo maximum)"` ou `"Vidéo trop lourde (50 Mo maximum)"`). La taille est contrôlée avant le format (comme PHOTO-04) | ✅ `storage.save_media` | A |
+| MEDIA-03 | **Durée vidéo ≤ 60 s, contrôlée côté serveur** (ffprobe) : 60,0 s → 201, 60,04 s → **422** `"Vidéo trop longue (60 s maximum)"`. Vidéo illisible ou sans durée → 415 | ✅ `storage.save_media` (ffprobe s'il est installé, sinon `durationSec` de l'app) | A |
 | MEDIA-04 | **Même contrôle côté client** avant l'envoi : une vidéo de plus de 60 s est refusée dès la sélection, avec un message traduit, sans appel réseau | ⬜ (`BRIEF.md` parcours 4.1) | U, W |
 | MEDIA-05 | Chaque vidéo a une image `posterUrl` (JPEG ≤ 5 Mio, envoyée par `POST /media` comme une image). **Proposition** : extraite côté client (première image), voir §8.2 | ⬜ | U |
-| MEDIA-06 | Nom de fichier `<uid>_<uuid4><ext>`, comme PHOTO-05 : on vérifie à l'attachement (POST-03) que le média appartient à l'auteur | 🟡 schéma en place pour les photos (`storage.py:35-37,44-45`), vidéos ⬜ | A |
+| MEDIA-06 | Nom de fichier `<uid>_<uuid4><ext>`, comme PHOTO-05 : on vérifie à l'attachement (POST-03) que le média appartient à l'auteur | ✅ `storage.is_owned_by`, `routes/posts.py` | A |
 | MEDIA-07 | Un post a 1 à 10 médias, photos et vidéos mélangés. L'ordre est réglable avant publication et conservé. Le 11e ajout est refusé dans l'interface | ⬜ | U, W |
 | MEDIA-08 | **Annotation** : dessin sur les photos seulement, fusionné dans l'image exportée, puis compression sous 5 Mio. Les vidéos ne s'annotent pas : elles n'affichent qu'un aperçu | ⬜ (remplace PHOTO-08) | W, U |
 | MEDIA-09 | **Lecture** : une vidéo démarre seule, **sans le son**, quand elle est visible (**proposition** : ≥ 60 % de sa surface), et se met en pause dès qu'elle ne l'est plus. Une seule vidéo joue à la fois. Bouton son (état conservé pendant la session), barre de progression et durée affichées, lecture en boucle | ⬜ (`BRIEF.md` parcours 1 et 2) | W |
 | MEDIA-10 | Hors-ligne ou vidéo non chargée : le `poster` s'affiche avec une icône ▶, sans crash | ⬜ proposition | W |
-| MEDIA-11 | Les fichiers d'un post (médias et posters) sont supprimés avec le post, et seulement ceux de l'auteur du post. Un post masqué garde ses fichiers | ⬜ (remplace PHOTO-07) | A |
+| MEDIA-11 | Les fichiers d'un post (médias et posters) sont supprimés avec le post, et seulement ceux de l'auteur du post. Un post masqué garde ses fichiers | ✅ `post_repository.delete` | A |
 | MEDIA-12 | Fichier envoyé mais jamais attaché à un post : supprimé au bout de 24 h par une tâche planifiée | ⬜ proposition | A |
 | MEDIA-13 | nginx accepte des corps de **51 Mo** sur `/media` (6 Mo ailleurs). Au-delà, l'app reçoit un 413 HTML géré par API-06 | ⬜ (aujourd'hui `client_max_body_size 6M`) | I |
 | MEDIA-14 | Les vidéos sont servies avec les requêtes **Range** (réponse 206) pour la lecture progressive et la recherche dans la vidéo. **Proposition** : faire servir `/uploads` directement par nginx | ⬜ | I |
@@ -870,50 +871,50 @@ Le domaine PHOTO reste valable pour les images (avatars par `POST /photos`, imag
 
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
-| MOD-01 | `POST /spots/{id}/suggestions` avec `{changes: {champ: nouvelleValeur}, reason}`. Champs autorisés : `title`, `description`, `category`, `address`, `location`, `tags` ; un autre champ → 422. Chaque valeur suit SPOT-03 à SPOT-08. Au moins un champ doit **différer** de la valeur actuelle, sinon 422. `reason` trimée, 0 à 500 caractères. Réponse **201** `{"id"}`. Spot absent → 404, fusionné → 409 | ⬜ | A |
-| MOD-02 | Si l'utilisateur peut modifier directement (`canEditSpot`, ROLE-03) → **400** `"Modifiez le spot directement"` : l'app affiche « Modifier », jamais « Proposer » | ⬜ proposition | A, W |
-| MOD-03 | Document : `changes` stocké en `{from, to}` (`from` = valeur courante au moment de la soumission), `status = pending`. **Proposition** : une seule proposition en attente par utilisateur et par spot (409 sinon) | ⬜ | A |
-| MOD-04 | **Approuver** (`POST /admin/suggestions/{id}/approve`, modérateur ou admin) : seulement si `pending` (409 sinon). Les valeurs `to` sont appliquées au spot dans une transaction ; si un champ a changé depuis la soumission (valeur ≠ `from`) → **409** `"La fiche a changé depuis la proposition"`. Puis `status = approved`, `reviewedBy`, `reviewedAt`, notification `edit_approved` à l'auteur, journal `approve_edit` | ⬜ (409 sur conflit : proposition) | A |
-| MOD-05 | **Refuser** (`POST /admin/suggestions/{id}/reject` avec `{reason}`, motif obligatoire de 1 à 500 caractères) : `status = rejected`, `rejectReason`, notification `edit_rejected` avec le motif, journal `reject_edit`. Le spot n'est pas modifié | ⬜ | A |
-| MOD-06 | Un utilisateur (rôle `user`) → 403 sur approve et reject | ⬜ | A |
-| MOD-07 | Si le spot est fusionné ou supprimé, ses propositions en attente passent à `rejected` avec `rejectReason = "spot_merged"` ou `"spot_deleted"` | ⬜ proposition | A |
+| MOD-01 | `POST /spots/{id}/suggestions` avec `{changes: {champ: nouvelleValeur}, reason}`. Champs autorisés : `title`, `description`, `category`, `address`, `location`, `tags` ; un autre champ → 422. Chaque valeur suit SPOT-03 à SPOT-08. Au moins un champ doit **différer** de la valeur actuelle, sinon 422. `reason` trimée, 0 à 500 caractères. Réponse **201** `{"id"}`. Spot absent → 404, fusionné → 409 | ✅ `routes/spots.py:suggest_edit` | A |
+| MOD-02 | Si l'utilisateur peut modifier directement (`canEditSpot`, ROLE-03) → **400** `"Modifiez le spot directement"` : l'app affiche « Modifier », jamais « Proposer » | ✅ `routes/spots.py:suggest_edit` | A, W |
+| MOD-03 | Document : `changes` stocké en `{from, to}` (`from` = valeur courante au moment de la soumission), `status = pending`. **Proposition** : une seule proposition en attente par utilisateur et par spot (409 sinon) | ✅ `routes/spots.py`, `suggestion_repository` | A |
+| MOD-04 | **Approuver** (`POST /admin/suggestions/{id}/approve`, modérateur ou admin) : seulement si `pending` (409 sinon). Les valeurs `to` sont appliquées au spot dans une transaction ; si un champ a changé depuis la soumission (valeur ≠ `from`) → **409** `"La fiche a changé depuis la proposition"`. Puis `status = approved`, `reviewedBy`, `reviewedAt`, notification `edit_approved` à l'auteur, journal `approve_edit` | ✅ `suggestion_repository.approve` | A |
+| MOD-05 | **Refuser** (`POST /admin/suggestions/{id}/reject` avec `{reason}`, motif obligatoire de 1 à 500 caractères) : `status = rejected`, `rejectReason`, notification `edit_rejected` avec le motif, journal `reject_edit`. Le spot n'est pas modifié | ✅ `routes/admin_moderation.py` | A |
+| MOD-06 | Un utilisateur (rôle `user`) → 403 sur approve et reject | ✅ `auth.Moderator` | A |
+| MOD-07 | Si le spot est fusionné ou supprimé, ses propositions en attente passent à `rejected` avec `rejectReason = "spot_merged"` ou `"spot_deleted"` | ✅ `suggestion_repository.close_pending_for_spot` | A |
 
 **Signalements**
 
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
-| MOD-08 | `POST /reports` avec `{targetType, targetId, postId?, reason, details}`. `targetType ∈ {post, comment, spot, user}`, `reason ∈ {spam, inappropriate, wrong_info, duplicate, other}` (autre valeur → 422), `details` 0 à 500. Cible absente → 404. **Proposition** : signaler son propre contenu ou soi-même → 422. Réponse **201** `{"id"}` | ⬜ | A |
-| MOD-09 | Un seul signalement ouvert par personne et par cible (ID déterministe) : le même utilisateur qui signale deux fois → **200**, et il n'est compté qu'une fois | ⬜ proposition | A |
-| MOD-10 | **Masquage automatique** : quand le nombre de **signaleurs distincts** avec un signalement `open` sur un **post** atteint `autoHideThreshold` (défaut 3, réglable, 0 = désactivé), le post est masqué (`hidden = true`, `hiddenBy = "auto"`), `postCount` et la couverture du spot sont recalculés, et le journal reçoit `auto_hide_post` avec `actorId = "system"`. La réponse du 3e signalement contient `"autoHidden": true`. Voir les vecteurs en §5.4 | ⬜ proposition (seuil 3 proposé) | A |
+| MOD-08 | `POST /reports` avec `{targetType, targetId, postId?, reason, details}`. `targetType ∈ {post, comment, spot, user}`, `reason ∈ {spam, inappropriate, wrong_info, duplicate, other}` (autre valeur → 422), `details` 0 à 500. Cible absente → 404. **Proposition** : signaler son propre contenu ou soi-même → 422. Réponse **201** `{"id"}` | ✅ `routes/reports.py` | A |
+| MOD-09 | Un seul signalement ouvert par personne et par cible (ID déterministe) : le même utilisateur qui signale deux fois → **200**, et il n'est compté qu'une fois | ✅ `report_repository.save` | A |
+| MOD-10 | **Masquage automatique** : quand le nombre de **signaleurs distincts** avec un signalement `open` sur un **post** atteint `autoHideThreshold` (défaut 3, réglable, 0 = désactivé), le post est masqué (`hidden = true`, `hiddenBy = "auto"`), `postCount` et la couverture du spot sont recalculés, et le journal reçoit `auto_hide_post` avec `actorId = "system"`. La réponse du 3e signalement contient `"autoHidden": true`. Voir les vecteurs en §5.4 | ✅ `routes/reports.py:_auto_hide` | A |
 | MOD-11 | Les signalements sont **regroupés par cible** dans le back-office, avec leur nombre et l'aperçu de la cible (BO-06) | ⬜ | W |
 
 **Actions de modération** (toutes réservées aux modérateurs et admins, 403 sinon)
 
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
-| MOD-12 | Actions : masquer ou réafficher un post (`POST /admin/posts/{id}/hide` et `/unhide`), supprimer un commentaire (`DELETE /posts/{pid}/comments/{cid}` avec les droits de modérateur), suspendre ou réactiver un utilisateur, fusionner deux spots, classer sans suite (`POST /admin/reports/dismiss` avec `{targetType, targetId}`). Une action sur une cible passe **tous** ses signalements ouverts à `resolved` (ou `dismissed` pour « classer sans suite ») et envoie une notification `report_resolved` à chaque signaleur | ⬜ | A |
-| MOD-13 | **Réafficher** un post masqué (automatiquement ou non) : `hidden = false`, compteurs et couverture recalculés, signalements ouverts → `dismissed`, journal `unhide_post`. Seuls les signalements créés **après** ce réaffichage comptent pour un nouveau masquage automatique | ⬜ proposition | A |
-| MOD-14 | **Suspendre** (`POST /admin/users/{uid}/suspend` avec `{reason}`) / **réactiver** (`/reactivate`) : `status`, `suspendedAt`, `suspendedReason`. Un modérateur ne peut suspendre ni un modérateur ni un admin (403) ; personne ne peut se suspendre soi-même (422). Les posts existants restent visibles (proposition, §8.2) | ⬜ | A |
-| MOD-15 | **Fusionner** (`POST /admin/spots/{sourceId}/merge` avec `{targetId}`) : les deux spots existent et sont `active`, `source ≠ target` (422 sinon). Les posts de la source passent sur la cible (`spotId`). Les notes sont réunies par utilisateur ; si un utilisateur a noté les deux, **la note de la cible est gardée**. `postCount`, `ratingCount`, `ratingSum`, `ratingAverage` et `ratingHistogram` de la cible sont **recalculés** à partir des données. Les favoris sont déplacés sans doublon. La source devient `status = merged`, `mergedInto = targetId`. Les signalements ouverts de la source sont résolus, ses propositions fermées (MOD-07), la couverture recalculée, et le journal reçoit `merge_spots` avec `{into, movedPosts}`. Écritures par lots de 500 au plus, et une relance après un échec partiel doit donner le même résultat. Vecteur en §5.4 | ⬜ | A, I |
-| MOD-16 | **Journal d'audit** : chaque action de modération écrit une ligne `{actorId, action, targetType, targetId, details, createdAt}` dans le même lot que l'action. Elle n'est jamais modifiée ni supprimée, même par un admin, et elle est lisible par les modérateurs et les admins | ⬜ (`AUDIT_LOG`, `data.js:179-184`) | A, R |
-| MOD-17 | Valeurs de `action` : `approve_edit`, `reject_edit`, `hide_post`, `unhide_post`, `auto_hide_post`, `delete_post`, `delete_comment`, `suspend_user`, `reactivate_user`, `merge_spots`, `dismiss_report`, `edit_spot` (modification directe par un modérateur d'un spot qu'il n'a pas créé), `delete_spot`, `change_role`, `update_settings` | ⬜ | A |
-| MOD-18 | `PUT /admin/settings/moderation` avec `{autoHideThreshold}` (entier de 0 à 20), **admin seulement** (403 pour un modérateur), journal `update_settings` | ⬜ proposition | A |
+| MOD-12 | Actions : masquer ou réafficher un post (`POST /admin/posts/{id}/hide` et `/unhide`), supprimer un commentaire (`DELETE /posts/{pid}/comments/{cid}` avec les droits de modérateur), suspendre ou réactiver un utilisateur, fusionner deux spots, classer sans suite (`POST /admin/reports/dismiss` avec `{targetType, targetId}`). Une action sur une cible passe **tous** ses signalements ouverts à `resolved` (ou `dismissed` pour « classer sans suite ») et envoie une notification `report_resolved` à chaque signaleur | ✅ `routes/admin_moderation.py`, `report_repository.close_and_notify` | A |
+| MOD-13 | **Réafficher** un post masqué (automatiquement ou non) : `hidden = false`, compteurs et couverture recalculés, signalements ouverts → `dismissed`, journal `unhide_post`. Seuls les signalements créés **après** ce réaffichage comptent pour un nouveau masquage automatique | ✅ `routes/admin_moderation.py:_set_hidden` | A |
+| MOD-14 | **Suspendre** (`POST /admin/users/{uid}/suspend` avec `{reason}`) / **réactiver** (`/reactivate`) : `status`, `suspendedAt`, `suspendedReason`. Un modérateur ne peut suspendre ni un modérateur ni un admin (403) ; personne ne peut se suspendre soi-même (422). Les posts existants restent visibles (proposition, §8.2) | ✅ `routes/admin_users.py` | A |
+| MOD-15 | **Fusionner** (`POST /admin/spots/{sourceId}/merge` avec `{targetId}`) : les deux spots existent et sont `active`, `source ≠ target` (422 sinon). Les posts de la source passent sur la cible (`spotId`). Les notes sont réunies par utilisateur ; si un utilisateur a noté les deux, **la note de la cible est gardée**. `postCount`, `ratingCount`, `ratingSum`, `ratingAverage` et `ratingHistogram` de la cible sont **recalculés** à partir des données. Les favoris sont déplacés sans doublon. La source devient `status = merged`, `mergedInto = targetId`. Les signalements ouverts de la source sont résolus, ses propositions fermées (MOD-07), la couverture recalculée, et le journal reçoit `merge_spots` avec `{into, movedPosts}`. Écritures par lots de 500 au plus, et une relance après un échec partiel doit donner le même résultat. Vecteur en §5.4 | ✅ `spot_repository.merge` | A, I |
+| MOD-16 | **Journal d'audit** : chaque action de modération écrit une ligne `{actorId, action, targetType, targetId, details, createdAt}` dans le même lot que l'action. Elle n'est jamais modifiée ni supprimée, même par un admin, et elle est lisible par les modérateurs et les admins | ✅ `audit_repository.log` (écrit juste après l'action), règles ✅ | A, R |
+| MOD-17 | Valeurs de `action` : `approve_edit`, `reject_edit`, `hide_post`, `unhide_post`, `auto_hide_post`, `delete_post`, `delete_comment`, `suspend_user`, `reactivate_user`, `merge_spots`, `dismiss_report`, `edit_spot` (modification directe par un modérateur d'un spot qu'il n'a pas créé), `delete_spot`, `change_role`, `update_settings` | ✅ `audit_repository.ACTIONS` (+ `resolve_report`) | A |
+| MOD-18 | `PUT /admin/settings/moderation` avec `{autoHideThreshold}` (entier de 0 à 20), **admin seulement** (403 pour un modérateur), journal `update_settings` | ✅ `routes/admin_users.py:update_settings` | A |
 | MOD-19 | Les motifs de signalement et les actions du journal sont traduits en FR et en EN | ⬜ | U |
 
 ### 3.19 ROLE : rôles et statut (v2)
 
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
-| ROLE-01 | Rôles `user` (défaut à l'inscription), `moderator`, `admin`. Source de vérité : custom claim `role` (absent = `user`), recopié dans `users/{uid}.role` (§2.7) | ⬜ proposition | A, R |
-| ROLE-02 | `isModerator(uid)` est vrai pour `moderator` et `admin`, faux sinon, et faux pour un uid inconnu (`data.js:198`) | ⬜ | U, A |
-| ROLE-03 | `canEditSpot(uid, spot)` = `spot.authorId == uid` **ou** `isModerator(uid)` (`data.js:200`). **Proposition** : faux pour un utilisateur suspendu, même créateur. Vecteurs (`data.js`) : me (admin) sur s2 → vrai ; lea (modératrice) sur s5 → vrai ; yanis sur s3 (le sien) → vrai ; sarah sur s2 (le sien) → vrai ; tom sur s2 → **faux** ; nina sur s1 → **faux** | ⬜ | U, A |
-| ROLE-04 | **Seul un admin change un rôle** : `PUT /admin/users/{uid}/role` avec `{role}`. Modérateur → 403. Rôle inconnu → 422. Retirer le rôle admin au **dernier** admin → 409 (proposition). Le claim est mis à jour, la copie dans le profil aussi, le journal reçoit `change_role`, et l'app force le rafraîchissement du jeton au prochain démarrage | ⬜ | A |
-| ROLE-05 | **Utilisateur suspendu** : **403** `"Compte suspendu"` sur la création de post et de spot, la modification de post et de spot, le commentaire, le message, la création de conversation et la proposition de modification. **Proposition** : aussi sur J'aime, note, abonnement et signalement (§8.2). La lecture et la connexion restent possibles ; un bandeau « Compte suspendu » s'affiche | ⬜ (`BRIEF.md`, statut dans `data.js:40-49`) | A, W |
-| ROLE-06 | Suspension et réactivation par un modérateur ou un admin, avec les limites de MOD-14 | ⬜ | A |
-| ROLE-07 | L'API lit `users/{uid}.status` à **chaque** écriture (pas le jeton), pour qu'une suspension s'applique immédiatement | ⬜ proposition | A |
+| ROLE-01 | Rôles `user` (défaut à l'inscription), `moderator`, `admin`. Source de vérité : custom claim `role` (absent = `user`), recopié dans `users/{uid}.role` (§2.7) | ✅ décision 23 : `users/{uid}.role` (pas de custom claim), `auth.get_member` | A, R |
+| ROLE-02 | `isModerator(uid)` est vrai pour `moderator` et `admin`, faux sinon, et faux pour un uid inconnu (`data.js:198`) | 🟡 API ✅ `auth.CurrentUser.is_moderator` ; app ⬜ | U, A |
+| ROLE-03 | `canEditSpot(uid, spot)` = `spot.authorId == uid` **ou** `isModerator(uid)` (`data.js:200`). **Proposition** : faux pour un utilisateur suspendu, même créateur. Vecteurs (`data.js`) : me (admin) sur s2 → vrai ; lea (modératrice) sur s5 → vrai ; yanis sur s3 (le sien) → vrai ; sarah sur s2 (le sien) → vrai ; tom sur s2 → **faux** ; nina sur s1 → **faux** | 🟡 API ✅ `routes/spots.py:can_edit` ; app ⬜ | U, A |
+| ROLE-04 | **Seul un admin change un rôle** : `PUT /admin/users/{uid}/role` avec `{role}`. Modérateur → 403. Rôle inconnu → 422. Retirer le rôle admin au **dernier** admin → 409 (proposition). Le claim est mis à jour, la copie dans le profil aussi, le journal reçoit `change_role`, et l'app force le rafraîchissement du jeton au prochain démarrage | ✅ `routes/admin_users.py:change_role` (rôle lu à chaque requête : rien à rafraîchir) | A |
+| ROLE-05 | **Utilisateur suspendu** : **403** `"Compte suspendu"` sur la création de post et de spot, la modification de post et de spot, le commentaire, le message, la création de conversation et la proposition de modification. **Proposition** : aussi sur J'aime, note, abonnement et signalement (§8.2). La lecture et la connexion restent possibles ; un bandeau « Compte suspendu » s'affiche | ✅ `auth.ActiveUser` | A, W |
+| ROLE-06 | Suspension et réactivation par un modérateur ou un admin, avec les limites de MOD-14 | ✅ `routes/admin_users.py` | A |
+| ROLE-07 | L'API lit `users/{uid}.status` à **chaque** écriture (pas le jeton), pour qu'une suspension s'applique immédiatement | ✅ `auth.get_member` | A |
 | ROLE-08 | Interface : l'entrée Back-office (Paramètres sur mobile, barre latérale sur desktop) n'est visible que pour un modérateur ou un admin ; le choix du rôle dans la table Utilisateurs n'est actif que pour un admin | ⬜ | W |
-| ROLE-09 | Un client ne peut jamais écrire `role`, `status`, `handle` ni les compteurs de son profil dans Firestore (PROF-13, SEC-20) | ⬜ | R |
-| ROLE-10 | Le corps d'un 403 porte un code machine : `{"detail": "...", "code": "suspended" \| "forbidden_role" \| "not_owner"}`, pour que l'app affiche le bon message | ⬜ proposition (étend API-03) | A, U |
+| ROLE-09 | Un client ne peut jamais écrire `role`, `status`, `handle` ni les compteurs de son profil dans Firestore (PROF-13, SEC-20) | ✅ `firestore.rules` | R |
+| ROLE-10 | Le corps d'un 403 porte un code machine : `{"detail": "...", "code": "suspended" \| "forbidden_role" \| "not_owner"}`, pour que l'app affiche le bon message | ✅ `errors.py` | A, U |
 
 ### 3.20 MSG : messagerie (v2)
 
@@ -926,15 +927,15 @@ Le prix à payer : un message n'est pas mis en file hors-ligne par le SDK (MSG-1
 
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
-| MSG-01 | **1-à-1** : `POST /conversations` avec `{participantIds: [autre]}`. Exactement 2 participants distincts (soi-même compris) ; se choisir soi-même → 422 ; utilisateur inconnu → 404. ID `dm_<uidMin>_<uidMax>` : si la conversation existe → **200** avec son id, sinon **201** | ⬜ | A |
-| MSG-02 | **Groupe** : 3 à 20 participants (créateur compris, ajouté automatiquement), `name` trimé de 1 à 50 caractères obligatoire (422 sinon). Toujours une nouvelle conversation (201) | ⬜ proposition (bornes) | A |
-| MSG-03 | `POST /conversations/{id}/messages` : **exactement un** contenu parmi `text` (trimé, 1 à 1000), `spotId` (spot `active`) ou `postId` (post visible). Aucun ou plusieurs → 422 ; cible absente → 404 | ⬜ (`data.js:122`) | A |
-| MSG-04 | L'expéditeur doit être participant (**403** sinon) et ne pas être suspendu (403 `suspended`) | ⬜ | A |
-| MSG-05 | Dans le même lot que le message : `lastMessage = {preview, from, createdAt}` et `updatedAt` de la conversation. `preview` = texte tronqué à 80 caractères, ou « Spot partagé » / « Post partagé » | ⬜ | A |
+| MSG-01 | **1-à-1** : `POST /conversations` avec `{participantIds: [autre]}`. Exactement 2 participants distincts (soi-même compris) ; se choisir soi-même → 422 ; utilisateur inconnu → 404. ID `dm_<uidMin>_<uidMax>` : si la conversation existe → **200** avec son id, sinon **201** | ✅ `routes/conversations.py` | A |
+| MSG-02 | **Groupe** : 3 à 20 participants (créateur compris, ajouté automatiquement), `name` trimé de 1 à 50 caractères obligatoire (422 sinon). Toujours une nouvelle conversation (201) | ✅ `routes/conversations.py` | A |
+| MSG-03 | `POST /conversations/{id}/messages` : **exactement un** contenu parmi `text` (trimé, 1 à 1000), `spotId` (spot `active`) ou `postId` (post visible). Aucun ou plusieurs → 422 ; cible absente → 404 | ✅ `entities/conversation.py` | A |
+| MSG-04 | L'expéditeur doit être participant (**403** sinon) et ne pas être suspendu (403 `suspended`) | ✅ `routes/conversations.py` | A |
+| MSG-05 | Dans le même lot que le message : `lastMessage = {preview, from, createdAt}` et `updatedAt` de la conversation. `preview` = texte tronqué à 80 caractères, ou « Spot partagé » / « Post partagé » | ✅ `conversation_repository.add_message` | A |
 | MSG-06 | Liste des conversations : triée par `lastMessage.createdAt` décroissant, avec avatar (ou nom du groupe), dernier message et heure. Une conversation non lue est en gras. Recherche par nom de groupe ou de participant | ⬜ | U, W |
 | MSG-07 | **Non lus** : un message est non lu pour `uid` si `from ≠ uid` et `createdAt > lastReadAt[uid]` (absent = jamais lu). La pastille de l'onglet Messages compte les **conversations** qui ont au moins un message non lu (proposition). Vecteurs en §5.4 | ⬜ | U |
 | MSG-08 | **« Vu »** (1-à-1) : sous mon dernier message, « Vu » si `lastReadAt[autre] ≥ createdAt` de ce message (borne incluse). Groupe : « Vu par n » (proposition) | ⬜ | U, W |
-| MSG-09 | Ouvrir une conversation appelle `POST /conversations/{id}/read`, qui met `lastReadAt[uid]` à l'heure serveur (**204**). Non-participant → 403 | ⬜ | A |
+| MSG-09 | Ouvrir une conversation appelle `POST /conversations/{id}/read`, qui met `lastReadAt[uid]` à l'heure serveur (**204**). Non-participant → 403 | ✅ `routes/conversations.py:mark_read` | A |
 | MSG-10 | Un spot ou un post partagé s'affiche en **carte cliquable** (couverture ou premier média, titre ou légende). Un tap ouvre la page Spot ou le post. Cible masquée, supprimée ou fusionnée → « Contenu indisponible », ou redirection vers le spot conservé | ⬜ | W |
 | MSG-11 | Les messages sont lus en temps réel dans Firestore (participants seulement, SEC-27), par pages de 30, `createdAt` décroissant | ⬜ | U, R |
 | MSG-12 | « Nouvelle conversation » : choix d'utilisateurs ; « Message » depuis un profil ouvre le 1-à-1 existant ou le crée (MSG-01) | ⬜ | W |
@@ -946,11 +947,11 @@ Le prix à payer : un message n'est pas mis en file hors-ligne par le SDK (MSG-1
 
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
-| NOTIF-01 | Types : `like`, `comment`, `follow`, `rating`, `mention`, `edit_approved`, `edit_rejected`, `report_resolved` (`data.js:146`). Tout autre type est refusé par l'API | ⬜ | A |
-| NOTIF-02 | Créées **uniquement par l'API** dans `users/{destinataire}/notifications`, avec `read = false` et `createdAt` = horodatage serveur | ⬜ | A, R |
-| NOTIF-03 | Jamais de notification à soi-même (`actorId == destinataire` → rien n'est écrit) | ⬜ | A |
-| NOTIF-04 | Déclencheurs : J'aime → auteur du post ; commentaire → auteur du post (`text` = extrait de 100 caractères) ; abonnement → personne suivie ; **note** → créateur du spot, à la première note et à chaque changement de valeur (`value`) ; mention → chaque utilisateur mentionné ; `edit_approved` / `edit_rejected` → auteur de la proposition ; `report_resolved` → chaque signaleur (sans détail de l'action) | ⬜ proposition (détail des déclencheurs) | A |
-| NOTIF-05 | `like` et `follow` ont un ID déterministe (`like_<acteur>_<post>`, `follow_<acteur>`) : aimer, retirer puis aimer à nouveau ne crée pas de doublon (la notification est remise à `read = false`) | ⬜ proposition | A |
+| NOTIF-01 | Types : `like`, `comment`, `follow`, `rating`, `mention`, `edit_approved`, `edit_rejected`, `report_resolved` (`data.js:146`). Tout autre type est refusé par l'API | ✅ `notification_repository.TYPES` | A |
+| NOTIF-02 | Créées **uniquement par l'API** dans `users/{destinataire}/notifications`, avec `read = false` et `createdAt` = horodatage serveur | ✅ `notification_repository.notify`, règles ✅ | A, R |
+| NOTIF-03 | Jamais de notification à soi-même (`actorId == destinataire` → rien n'est écrit) | ✅ `notification_repository.notify` | A |
+| NOTIF-04 | Déclencheurs : J'aime → auteur du post ; commentaire → auteur du post (`text` = extrait de 100 caractères) ; abonnement → personne suivie ; **note** → créateur du spot, à la première note et à chaque changement de valeur (`value`) ; mention → chaque utilisateur mentionné ; `edit_approved` / `edit_rejected` → auteur de la proposition ; `report_resolved` → chaque signaleur (sans détail de l'action) | ✅ routes (like, comment, follow, rating, mention, suggestions, reports) | A |
+| NOTIF-05 | `like` et `follow` ont un ID déterministe (`like_<acteur>_<post>`, `follow_<acteur>`) : aimer, retirer puis aimer à nouveau ne crée pas de doublon (la notification est remise à `read = false`) | ✅ `like_<acteur>_<post>`, `follow_<acteur>` | A |
 | NOTIF-06 | Pastille du ♥ : nombre de notifications `read == false`. Vecteur `data.js:148-155` : n1, n2, n3 → **3** | ⬜ | U, W |
 | NOTIF-07 | « Tout marquer comme lu » : toutes les notifications non lues passent à `read = true` (lot écrit par le client, SEC-24). La pastille passe à 0 | ⬜ | U, R |
 | NOTIF-08 | Groupes **Aujourd'hui** (même jour calendaire, heure locale), **Cette semaine** (depuis le lundi 00:00 de la semaine en cours, hors aujourd'hui), **Plus tôt**. Vecteurs avec « maintenant » = jeudi 2026-12-10 12:00 Europe/Paris : Aujourd'hui n1, n2, n3 ; Cette semaine n4, n5, n6, n7 (n7 = lundi 12-07 10:00 heure de Paris) ; Plus tôt n8 (dimanche 12-06) | ⬜ proposition (semaine commençant le lundi) | U |
@@ -962,13 +963,13 @@ Le prix à payer : un message n'est pas mis en file hors-ligne par le SDK (MSG-1
 
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
-| FOLLOW-01 | `PUT /users/{uid}/follow` et `DELETE /users/{uid}/follow`, **idempotents**, réponse 200 `{"following","followerCount"}`. Se suivre soi-même → 422 ; utilisateur inconnu → 404 | ⬜ | A |
-| FOLLOW-02 | Document `follows/{follower}_{followed}`. `followingCount` du suiveur et `followerCount` du suivi changent dans la même transaction, seulement quand le document est réellement créé ou supprimé | ⬜ | A |
-| FOLLOW-03 | Un abonnement crée une notification `follow` (NOTIF-05) | ⬜ | A |
+| FOLLOW-01 | `PUT /users/{uid}/follow` et `DELETE /users/{uid}/follow`, **idempotents**, réponse 200 `{"following","followerCount"}`. Se suivre soi-même → 422 ; utilisateur inconnu → 404 | ✅ `routes/users.py` | A |
+| FOLLOW-02 | Document `follows/{follower}_{followed}`. `followingCount` du suiveur et `followerCount` du suivi changent dans la même transaction, seulement quand le document est réellement créé ou supprimé | ✅ `follow_repository.set_follow` | A |
+| FOLLOW-03 | Un abonnement crée une notification `follow` (NOTIF-05) | ✅ `routes/users.py` | A |
 | FOLLOW-04 | Profil d'un autre utilisateur : bouton « S'abonner » / « Abonné », mise à jour optimiste ; seul le bouton et le compteur sont reconstruits | ⬜ | W |
 | FOLLOW-05 | Statistiques du profil : posts / spots créés / abonnés / abonnements. Vecteur : `FOLLOWING` de `me` = lea, yanis, nina (`data.js:119`) → abonnements = **3** | ⬜ | U |
 | FOLLOW-06 | Un tap sur « abonnés » ou « abonnements » ouvre la liste correspondante | ⬜ proposition | W |
-| FOLLOW-07 | Utilisateur suspendu → 403 sur l'abonnement (ROLE-05, proposition) | ⬜ proposition | A |
+| FOLLOW-07 | Utilisateur suspendu → 403 sur l'abonnement (ROLE-05, proposition) | ✅ `auth.ActiveUser` | A |
 
 ### 3.23 SEARCH : recherche (v2)
 
@@ -988,9 +989,9 @@ Le prix à payer : un message n'est pas mis en file hors-ligne par le SDK (MSG-1
 | ID | Règle | Statut | Niv. |
 |---|---|---|---|
 | BO-01 | Route `/admin/**` accessible seulement à un modérateur ou un admin ; sinon redirection vers `/home` (règle de redirection testable comme AUTH-18 à AUTH-21) | ⬜ | U |
-| BO-02 | **Tableau de bord** : utilisateurs, spots, posts, posts vidéo (au moins un média vidéo), signalements ouverts, propositions en attente. Vecteurs `data.js` : 7 utilisateurs, 12 spots, 17 posts (masqués compris), **7** posts vidéo (p1, p3, p6, p8, p12, p13, p15), **3** signalements ouverts (r1, r2, r3, sur 2 cibles), **3** propositions en attente (e1, e2, e3). **Proposition** : servi par `GET /admin/stats` | ⬜ | A, W |
+| BO-02 | **Tableau de bord** : utilisateurs, spots, posts, posts vidéo (au moins un média vidéo), signalements ouverts, propositions en attente. Vecteurs `data.js` : 7 utilisateurs, 12 spots, 17 posts (masqués compris), **7** posts vidéo (p1, p3, p6, p8, p12, p13, p15), **3** signalements ouverts (r1, r2, r3, sur 2 cibles), **3** propositions en attente (e1, e2, e3). **Proposition** : servi par `GET /admin/stats` | 🟡 API ✅ `GET /admin/stats` ; app ⬜ | A, W |
 | BO-03 | Graphique d'activité des 14 derniers jours (posts créés par jour), dessiné sans librairie lourde (`CustomPainter`) ; jours sans activité = 0 | ⬜ | U, W |
-| BO-04 | Top des spots, triés par `postCount` puis `ratingCount` décroissants (proposition) | ⬜ proposition | U |
+| BO-04 | Top des spots, triés par `postCount` puis `ratingCount` décroissants (proposition) | 🟡 API ✅ `stats_repository` ; app ⬜ | U |
 | BO-05 | **Propositions** : liste filtrable par statut (`pending` par défaut), diff champ par champ (avant → après ; mini-carte avant/après pour `location`), Approuver, Refuser avec motif obligatoire (MOD-04, MOD-05) | ⬜ | W |
 | BO-06 | **Signalements** regroupés par cible avec leur nombre et l'aperçu de la cible. Actions selon le type : post → masquer / réafficher ; commentaire → supprimer ; utilisateur → suspendre ; spot → fusionner, modifier ; tous → classer sans suite (MOD-12) | ⬜ | W |
 | BO-07 | **Spots** : table triable et recherchable, édition directe (formulaire et carte pour déplacer le pin), fusion (choix du spot conservé, distance entre les deux affichée, confirmation) | ⬜ | W |

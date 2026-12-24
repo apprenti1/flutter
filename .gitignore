@@ -13,3 +13,11 @@ Thumbs.db
 .idea/
 .vscode/
 maquettes/captures/
+
+# Journaux des émulateurs Firebase
+*-debug.log
+firebase-debug.log
+firestore-debug.log
+
+# Worktrees des agents Claude Code
+.claude/worktrees/
