@@ -22,3 +22,10 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// Le lint « vital » des plugins plante avec le JDK 17 (bug de lint : List.removeLast
+// n'existe qu'à partir de Java 21). On le désactive : il ne fait que des vérifications
+// et le code Dart est déjà contrôlé par `flutter analyze`.
+subprojects {
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+}
