@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/router/navigation.dart';
+import '../../../../core/router/routes.dart';
 import '../../../../core/theme/spot_colors.dart';
 import '../../../../core/widgets/app_avatar.dart';
 import '../../../../data/providers.dart';
@@ -82,7 +84,20 @@ class _ShareTargetsRowState extends ConsumerState<ShareTargetsRow> {
     );
     if (convId == null || !mounted) return;
     _sent.value = {..._sent.value, r.key: convId};
-    messenger.showSnackBar(SnackBar(content: Text(l10n.shareSentTo(r.label))));
+    // Le routeur reste valable après la fermeture de la feuille (toast « Voir »).
+    final router = GoRouter.of(context);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l10n.shareSentTo(r.label)),
+        action: SnackBarAction(
+          label: l10n.shareView,
+          onPressed: () {
+            if (mounted) Navigator.of(context).pop(); // la feuille est encore ouverte
+            router.go(Routes.conversation(convId));
+          },
+        ),
+      ),
+    );
   }
 
   @override
