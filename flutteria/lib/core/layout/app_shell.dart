@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../router/routes.dart';
+import '../startup/app_startup.dart';
 import '../router/tab_events.dart';
 import '../widgets/offline_banner.dart';
 import 'breakpoints.dart';
@@ -32,9 +33,26 @@ class AppShell extends ConsumerWidget {
     navigationShell.goBranch(tab.index, initialLocation: true);
   }
 
+  /// L'onglet a pu changer sans la barre (lien `context.go`, conversation
+  /// ouverte depuis un profil, toucher d'une notification…) : on prévient
+  /// quand même l'onglet quitté (vidéos en pause), après la frame car on ne
+  /// modifie pas un provider pendant un build.
+  void _syncTabChangedByLink(WidgetRef ref, AppTab tab) {
+    final previous = ref.read(currentTabProvider);
+    if (previous == tab) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ref.read(currentTabProvider) == tab) return;
+      ref.read(tabEventProvider.notifier).emit(previous, TabEventKind.left);
+      ref.read(currentTabProvider.notifier).set(tab);
+    });
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // File d'envoi + handler `create_post` actifs dès qu'on est connecté.
+    ref.watch(appStartupProvider);
     final tab = AppTab.values[navigationShell.currentIndex];
+    _syncTabChangedByLink(ref, tab);
     final location = GoRouterState.of(context).uri.path;
     final body = Column(children: [const OfflineBanner(), Expanded(child: navigationShell)]);
 
