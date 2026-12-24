@@ -5,10 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../data/providers.dart';
 import '../../../../domain/entities/entities.dart';
+import '../../../profile/presentation/providers/follow_providers.dart';
+import '../../../spot/presentation/providers/spot_providers.dart';
 import 'post_providers.dart';
 
 // ============================================================================
 // J'aime, signet du spot, note rapide, abonnement et commentaires.
+// (signet, note et abonnement délèguent aux providers des zones Spot et Profil)
 //
 // Les écritures passent par l'API (sauf le signet, écrit dans Firestore) :
 // on affiche tout de suite la valeur attendue (« optimiste »), puis celle du
@@ -82,53 +85,26 @@ final likeViewProvider = Provider.autoDispose.family<LikeView, String>((ref, pos
   );
 });
 
-// ---------- Signet du spot (FAV-07 : c'est le SPOT qui est enregistré) ----------
+// ---------- Signet, note, abonnement : une seule source de vérité ----------
+// Le fil, l'Immersif, la page Post, la page Spot et le profil lisent les MÊMES
+// providers (zones Spot et Profil) : un signet posé dans le fil apparaît tout
+// de suite sur la page Spot, et inversement.
 
-final isFavoriteProvider = StreamProvider.autoDispose.family<bool, String>((ref, spotId) {
-  final uid = ref.watch(currentUidProvider);
-  if (uid == null) return Stream.value(false);
-  return ref.watch(favoriteRepositoryProvider).watchIsFavorite(uid, spotId);
-});
+/// Signet du spot (FAV-07 : c'est le SPOT qui est enregistré). L'écriture est
+/// directe dans Firestore, dont le cache local met à jour le flux aussitôt.
+final favoriteViewProvider = Provider.autoDispose.family<bool, String>(
+  (ref, spotId) => ref.watch(isFavoriteProvider(spotId)).value ?? false,
+);
 
-final favoriteOverridesProvider =
-    NotifierProvider<Overrides<bool>, Map<String, bool>>(Overrides<bool>.new);
+/// Ma note du spot (0 = pas encore noté), optimiste comprise.
+final myRatingViewProvider = Provider.autoDispose.family<int, String>(
+  (ref, spotId) => ref.watch(myRatingProvider(spotId)) ?? 0,
+);
 
-final favoriteViewProvider = Provider.autoDispose.family<bool, String>((ref, spotId) {
-  final optimistic = ref.watch(favoriteOverridesProvider.select((m) => m[spotId]));
-  return optimistic ?? ref.watch(isFavoriteProvider(spotId)).value ?? false;
-});
-
-// ---------- Note rapide du spot ----------
-
-final myRatingProvider = StreamProvider.autoDispose.family<int?, String>((ref, spotId) {
-  final uid = ref.watch(currentUidProvider);
-  if (uid == null) return Stream.value(null);
-  return ref.watch(ratingRepositoryProvider).watchMyRating(spotId, uid);
-});
-
-final ratingOverridesProvider = NotifierProvider<Overrides<int>, Map<String, int>>(Overrides<int>.new);
-
-/// Ma note du spot (0 = pas encore noté).
-final myRatingViewProvider = Provider.autoDispose.family<int, String>((ref, spotId) {
-  final optimistic = ref.watch(ratingOverridesProvider.select((m) => m[spotId]));
-  return optimistic ?? ref.watch(myRatingProvider(spotId)).value ?? 0;
-});
-
-// ---------- Abonnement ----------
-
-final isFollowingProvider = StreamProvider.autoDispose.family<bool, String>((ref, uid) {
-  final me = ref.watch(currentUidProvider);
-  if (me == null || me == uid) return Stream.value(false);
-  return ref.watch(followRepositoryProvider).watchIsFollowing(me, uid);
-});
-
-final followOverridesProvider =
-    NotifierProvider<Overrides<bool>, Map<String, bool>>(Overrides<bool>.new);
-
-final followViewProvider = Provider.autoDispose.family<bool, String>((ref, uid) {
-  final optimistic = ref.watch(followOverridesProvider.select((m) => m[uid]));
-  return optimistic ?? ref.watch(isFollowingProvider(uid)).value ?? false;
-});
+/// Suis-je abonné à [uid] (optimiste comprise) ?
+final followViewProvider = Provider.autoDispose.family<bool, String>(
+  (ref, uid) => ref.watch(isFollowingProvider(uid)).value ?? false,
+);
 
 // ---------- Commentaires ----------
 
@@ -176,50 +152,21 @@ class PostActions {
   }
 
   /// Signet du spot. Retourne le nouvel état (pour le toast).
-  Future<bool> toggleFavorite(String spotId) async {
-    final uid = _ref.read(currentUidProvider);
-    if (uid == null) return false;
-    final overrides = _ref.read(favoriteOverridesProvider.notifier);
-    overrides.set(spotId, !_ref.read(favoriteViewProvider(spotId)));
-    try {
-      final saved = await _ref.read(favoriteRepositoryProvider).toggle(uid, spotId);
-      overrides.set(spotId, saved);
-      overrides.clearLater(spotId);
-      return saved;
-    } catch (_) {
-      overrides.clear(spotId);
-      rethrow;
-    }
-  }
+  Future<bool> toggleFavorite(String spotId) => _ref.read(toggleFavoriteProvider)(spotId);
 
-  /// Note de 1 à 5 sur le spot du post (`PUT /spots/{id}/rating`).
-  Future<void> rate(String spotId, int value) async {
-    final overrides = _ref.read(ratingOverridesProvider.notifier);
-    overrides.set(spotId, value);
-    try {
-      await _ref.read(ratingRepositoryProvider).rate(spotId, value);
-      overrides.clearLater(spotId);
-    } catch (_) {
-      overrides.clear(spotId);
-      rethrow;
-    }
-  }
+  /// Note de 1 à 5 sur le spot du post (`PUT /spots/{id}/rating`), par le
+  /// même contrôleur optimiste que la page Spot.
+  Future<void> rate(String spotId, int value) =>
+      _ref.read(myRatingControllerProvider(spotId).notifier).rate(value);
 
-  /// S'abonner / se désabonner. Retourne le nouvel état.
+  /// S'abonner / se désabonner (même contrôleur que le profil, qui tient
+  /// aussi le compteur d'abonnés). Retourne le nouvel état.
   Future<bool> toggleFollow(String uid) async {
-    final overrides = _ref.read(followOverridesProvider.notifier);
-    final follow = !_ref.read(followViewProvider(uid));
-    overrides.set(uid, follow);
-    try {
-      final repo = _ref.read(followRepositoryProvider);
-      final result = follow ? await repo.follow(uid) : await repo.unfollow(uid);
-      overrides.set(uid, result.following);
-      overrides.clearLater(uid);
-      return result.following;
-    } catch (_) {
-      overrides.clear(uid);
-      rethrow;
-    }
+    final result = await _ref.read(followControllerProvider(uid).notifier).toggle(
+      following: _ref.read(followViewProvider(uid)),
+      count: _ref.read(followerCountProvider(uid)),
+    );
+    return result.following;
   }
 
   Future<String> addComment(String postId, String text) =>
