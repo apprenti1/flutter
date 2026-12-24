@@ -6,6 +6,7 @@ import '../../../../domain/entities/entities.dart';
 import '../widgets/spot_actions.dart';
 import '../widgets/spot_header.dart';
 import '../widgets/spot_mini_map.dart';
+import '../widgets/spot_pending_banner.dart';
 import '../widgets/spot_posts_section.dart';
 import '../widgets/spot_rating_block.dart';
 import 'spot_screen.dart';
@@ -27,6 +28,7 @@ class SpotMobileBody extends StatelessWidget {
           slivers: [
             SliverToBoxAdapter(child: SpotCover(spot: spot)),
             SliverToBoxAdapter(child: _SpotInfo(spot: spot)),
+            SliverToBoxAdapter(child: SpotPendingBanner(spotId: spot.id)),
             SliverToBoxAdapter(child: SpotMobileActions(spot: spot)),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),

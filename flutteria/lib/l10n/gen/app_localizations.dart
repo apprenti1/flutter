@@ -1859,6 +1859,12 @@ abstract class AppLocalizations {
   /// **'Proposition envoyée aux modérateurs'**
   String get suggestionSentToast;
 
+  /// No description provided for @suggestionPendingBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre proposition de modification est en attente de validation par un modérateur.'**
+  String get suggestionPendingBanner;
+
   /// No description provided for @createTitle.
   ///
   /// In fr, this message translates to:

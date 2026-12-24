@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutteria/core/api/api_client.dart';
@@ -48,5 +49,27 @@ void main() {
   test("l'utilisateur peut modifier lui-même : 400 → ValidationFailure", () async {
     final r = repo(400, {'detail': 'Modifiez directement'});
     await expectLater(r.submit('s1', {'title': 'abc'}, 'raison'), throwsA(isA<ValidationFailure>()));
+  });
+
+  test('watchMine et watchMyPendingFor : mes propositions seulement, en attente sur ce spot', () async {
+    final db = FakeFirebaseFirestore();
+    Future<void> add(String id, String author, String spot, String status, int day) => db
+        .collection('editSuggestions')
+        .doc(id)
+        .set({
+          'spotId': spot,
+          'authorId': author,
+          'changes': {'title': 'x'},
+          'reason': 'r',
+          'status': status,
+          'createdAt': Timestamp.fromDate(DateTime(2026, 12, day)),
+        });
+    await add('e1', 'me', 's1', 'approved', 1);
+    await add('e2', 'me', 's2', 'pending', 3);
+    await add('e3', 'lea', 's1', 'pending', 2);
+    final r = SuggestionRepositoryImpl(Collections(db), ApiClient(tokenProvider: () async => null, baseUrl: 'http://api'));
+    expect((await r.watchMine('me').first).map((s) => s.id), ['e2', 'e1']);
+    expect(await r.watchMyPendingFor('s1', 'me').first, isFalse);
+    expect(await r.watchMyPendingFor('s2', 'me').first, isTrue);
   });
 }

@@ -294,6 +294,7 @@
   "suggestionSavedToast": "Spot updated",
   "suggestionSend": "Send suggestion",
   "suggestionSentToast": "Suggestion sent to moderators",
+  "suggestionPendingBanner": "Your edit suggestion is pending review by a moderator.",
   "createTitle": "New post",
   "createStepOf": "Step {n}/4",
   "createStepMedia": "Media",

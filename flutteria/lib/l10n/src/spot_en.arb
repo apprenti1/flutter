@@ -79,5 +79,6 @@
   "suggestionSave": "Save changes",
   "suggestionSavedToast": "Spot updated",
   "suggestionSend": "Send suggestion",
-  "suggestionSentToast": "Suggestion sent to moderators"
+  "suggestionSentToast": "Suggestion sent to moderators",
+  "suggestionPendingBanner": "Your edit suggestion is pending review by a moderator."
 }

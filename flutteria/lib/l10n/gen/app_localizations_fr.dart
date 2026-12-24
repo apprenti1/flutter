@@ -1019,6 +1019,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get suggestionSentToast => 'Proposition envoyée aux modérateurs';
 
   @override
+  String get suggestionPendingBanner =>
+      'Votre proposition de modification est en attente de validation par un modérateur.';
+
+  @override
   String get createTitle => 'Nouveau post';
 
   @override

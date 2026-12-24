@@ -179,5 +179,6 @@
   "suggestionSave": "Enregistrer les modifications",
   "suggestionSavedToast": "Spot mis à jour",
   "suggestionSend": "Envoyer la proposition",
-  "suggestionSentToast": "Proposition envoyée aux modérateurs"
+  "suggestionSentToast": "Proposition envoyée aux modérateurs",
+  "suggestionPendingBanner": "Votre proposition de modification est en attente de validation par un modérateur."
 }

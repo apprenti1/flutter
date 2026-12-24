@@ -10,6 +10,7 @@ import '../providers/spot_providers.dart';
 import '../widgets/spot_actions.dart';
 import '../widgets/spot_header.dart';
 import '../widgets/spot_mini_map.dart';
+import '../widgets/spot_pending_banner.dart';
 import '../widgets/spot_posts_section.dart';
 import '../widgets/spot_rating_block.dart';
 import 'spot_screen.dart';
@@ -92,6 +93,7 @@ class _DesktopTop extends StatelessWidget {
         const SizedBox(height: 14),
         SpotDesktopActions(spot: spot),
         _EditRightsNote(spotId: spot.id),
+        SpotPendingBanner(spotId: spot.id, padding: const EdgeInsets.only(top: 10)),
       ],
     );
   }

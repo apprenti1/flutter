@@ -33,4 +33,24 @@ class SuggestionRepositoryImpl implements SuggestionRepository {
           .map(ModerationDto.suggestion)
           .where((s) => status == null || s.status == status)
           .toList());
+
+  /// Les règles n'autorisent un utilisateur qu'à lire SES propositions : la
+  /// requête doit donc filtrer sur `authorId == uid` (SEC-29). Tri dans l'app
+  /// (pas d'index composite auteur + date).
+  @override
+  Stream<List<EditSuggestion>> watchMine(String uid) => col.editSuggestions
+      .where('authorId', isEqualTo: uid)
+      .snapshots()
+      .map((snap) {
+        final list = snap.docs.map(ModerationDto.suggestion).toList();
+        final epoch = DateTime.fromMillisecondsSinceEpoch(0);
+        list.sort((a, b) => (b.createdAt ?? epoch).compareTo(a.createdAt ?? epoch));
+        return list;
+      });
+
+  /// Même requête que [watchMine], filtrée sur le spot et le statut dans l'app.
+  @override
+  Stream<bool> watchMyPendingFor(String spotId, String uid) => watchMine(uid)
+      .map((list) => list.any((s) => s.spotId == spotId && s.status == SuggestionStatus.pending))
+      .distinct();
 }

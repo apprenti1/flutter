@@ -80,3 +80,10 @@ final canEditSpotProvider = Provider.autoDispose.family<bool, String>((ref, spot
   final me = ref.watch(currentUserProvider).value;
   return spot != null && canEditSpot(me, spot);
 });
+
+/// Ai-je une proposition de modification en attente sur ce spot ? (bandeau)
+final myPendingSuggestionProvider = StreamProvider.autoDispose.family<bool, String>((ref, spotId) {
+  final uid = ref.watch(currentUidProvider);
+  if (uid == null) return Stream.value(false);
+  return ref.watch(suggestionRepositoryProvider).watchMyPendingFor(spotId, uid);
+});

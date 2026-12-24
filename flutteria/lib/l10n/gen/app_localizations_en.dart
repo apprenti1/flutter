@@ -1015,6 +1015,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suggestionSentToast => 'Suggestion sent to moderators';
 
   @override
+  String get suggestionPendingBanner =>
+      'Your edit suggestion is pending review by a moderator.';
+
+  @override
   String get createTitle => 'New post';
 
   @override

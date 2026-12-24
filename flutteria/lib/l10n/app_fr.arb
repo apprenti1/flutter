@@ -620,6 +620,7 @@
   "suggestionSavedToast": "Spot mis à jour",
   "suggestionSend": "Envoyer la proposition",
   "suggestionSentToast": "Proposition envoyée aux modérateurs",
+  "suggestionPendingBanner": "Votre proposition de modification est en attente de validation par un modérateur.",
   "createTitle": "Nouveau post",
   "createStepOf": "Étape {n}/4",
   "@createStepOf": {
