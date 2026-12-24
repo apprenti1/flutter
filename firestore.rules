@@ -1,8 +1,13 @@
 rules_version = '2';
 
-// Les spots, commentaires et notes sont écrits uniquement par l'API (Admin SDK,
-// qui n'est pas soumis à ces règles). L'app ne peut que les lire.
-// L'utilisateur gère lui-même son profil et ses favoris.
+// Règles Firestore v2 (docs/README.md §3.15, matrice SEC-13 à SEC-34).
+//
+// Principe : l'app LIT Firestore directement, l'API ÉCRIT (Admin SDK, qui n'est
+// pas soumis à ces règles). Le client n'écrit que :
+//   - les champs éditables de son profil (users/{uid}) ;
+//   - ses favoris (users/{uid}/favorites) ;
+//   - le champ `read` de ses notifications.
+// Le rôle est lu dans users/{uid}.role avec get() (décision 23, pas de custom claim).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -14,34 +19,147 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
+    function myProfilePath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    // Modérateur ou admin (un profil absent vaut "user")
+    function isMod() {
+      return signedIn() && exists(myProfilePath())
+        && get(myProfilePath()).data.get('role', 'user') in ['moderator', 'admin'];
+    }
+
+    // PROF-04, PROF-05, PROF-09 : contraintes des champs éditables du profil
+    function validProfile(data) {
+      return data.get('displayName', '') is string
+        && data.get('displayName', '').size() <= 50
+        && data.get('bio', '') is string
+        && data.get('bio', '').size() <= 300
+        && data.get('avatarUrl', '') is string
+        && data.get('language', 'fr') in ['fr', 'en']
+        && data.get('themeMode', 'system') in ['system', 'light', 'dark'];
+    }
+
+    // SEC-13, SEC-14 : spots (même fusionnés) et notes lisibles par tout utilisateur connecté
     match /spots/{spotId} {
       allow read: if signedIn();
       allow write: if false;
 
+      match /ratings/{uid} {
+        allow read: if signedIn();
+        allow write: if false;
+      }
+
+      // v1 : commentaires sur les spots (conservés en lecture)
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow write: if false;
+      }
+    }
+
+    // SEC-15 : un post masqué n'est lisible que par son auteur et les modérateurs.
+    // Pour une requête (list), l'app doit filtrer where('hidden', '==', false)
+    // ou where('authorId', '==', monUid) : les règles valident la requête, elles ne filtrent pas.
+    match /posts/{postId} {
+      allow read: if signedIn()
+        && (resource.data.hidden == false || resource.data.authorId == request.auth.uid || isMod());
+      allow write: if false;
+
+      // SEC-16
       match /comments/{commentId} {
         allow read: if signedIn();
         allow write: if false;
       }
 
-      match /ratings/{uid} {
+      match /likes/{uid} {
         allow read: if signedIn();
         allow write: if false;
       }
     }
 
     match /users/{uid} {
+      // SEC-17, SEC-18
       allow read: if signedIn();
-      allow create, update: if isOwner(uid)
-        && request.resource.data.keys().hasOnly(['displayName', 'bio', 'avatarUrl', 'language', 'themeMode', 'createdAt'])
-        && request.resource.data.get('displayName', '') is string
-        && request.resource.data.get('displayName', '').size() <= 50
-        && request.resource.data.get('bio', '') is string
-        && request.resource.data.get('bio', '').size() <= 300;
       allow delete: if false;
 
+      // SEC-19 : à la création, seulement les champs éditables (l'API ajoute ensuite
+      // handle, role, status et compteurs avec POST /me/profile)
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'bio', 'avatarUrl', 'language', 'themeMode', 'createdAt'])
+        && validProfile(request.resource.data);
+
+      // SEC-19, SEC-20 : on compare avant/après ; role, status, handle, suspended*,
+      // compteurs et createdAt ne peuvent pas changer (PROF-10, PROF-13)
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['displayName', 'bio', 'avatarUrl', 'language', 'themeMode'])
+        && validProfile(request.resource.data);
+
+      // SEC-21 : favoris = signets de spot, {spotId, createdAt}
       match /favorites/{spotId} {
-        allow read, write: if isOwner(uid);
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['spotId', 'createdAt'])
+          && request.resource.data.spotId == spotId;
+      }
+
+      // SEC-22 à SEC-24 : créées par l'API ; le propriétaire ne change que `read`
+      match /notifications/{notificationId} {
+        allow read: if isOwner(uid);
+        allow update: if isOwner(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+          && request.resource.data.read is bool;
+        allow create, delete: if false;
       }
     }
+
+    // SEC-25 : abonnements et pseudos lisibles par tous les connectés
+    match /follows/{followId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /handles/{handle} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // SEC-26 à SEC-28 : seuls les participants lisent (les modérateurs non plus).
+    // Pour une requête, l'app filtre where('participants', 'array-contains', monUid).
+    match /conversations/{conversationId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.participants;
+      allow write: if false;
+
+      match /messages/{messageId} {
+        allow read: if signedIn() && request.auth.uid in
+          get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants;
+        allow write: if false;
+      }
+    }
+
+    // SEC-29 : l'auteur de la proposition et les modérateurs
+    match /editSuggestions/{suggestionId} {
+      allow read: if isMod() || (signedIn() && resource.data.authorId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // SEC-30 : le signaleur (ses propres signalements) et les modérateurs
+    match /reports/{reportId} {
+      allow read: if isMod() || (signedIn() && resource.data.reporterId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // SEC-31, SEC-32 : journal d'audit et réglages réservés aux modérateurs
+    match /auditLog/{entryId} {
+      allow read: if isMod();
+      allow write: if false;
+    }
+
+    match /settings/{settingId} {
+      allow read: if isMod();
+      allow write: if false;
+    }
+
+    // SEC-34 : tout autre chemin est refusé par défaut
   }
 }
