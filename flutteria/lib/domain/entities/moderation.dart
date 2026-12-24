@@ -244,11 +244,16 @@ class ModerationSettings with ValueEquality {
 
 /// Nombre de posts créés un jour donné (graphique 14 jours, BO-03).
 class DayActivity with ValueEquality {
-  const DayActivity({required this.day, required this.count});
+  const DayActivity({required this.day, required this.count, this.users = 0});
   final DateTime day;
+
+  /// Posts publiés ce jour-là.
   final int count;
+
+  /// Nouveaux utilisateurs inscrits ce jour-là.
+  final int users;
   @override
-  List<Object?> get props => [day, count];
+  List<Object?> get props => [day, count, users];
 }
 
 /// Spot du classement du tableau de bord (BO-04).

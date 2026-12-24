@@ -78,6 +78,7 @@ class ModerationDto {
             DayActivity(
               day: readDate(a['day'] ?? a['date']) ?? DateTime(1970),
               count: readInt(a['count'] ?? a['posts']),
+              users: readInt(a['users']),
             ),
       ],
       topSpots: [

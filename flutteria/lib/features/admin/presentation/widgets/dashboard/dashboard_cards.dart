@@ -22,8 +22,8 @@ import '../common/admin_ui.dart';
 import 'activity_chart.dart';
 import 'category_donut.dart';
 
-/// Graphique d'activité : posts par jour (`/admin/stats`) et nouveaux
-/// utilisateurs par jour (calculés depuis les profils).
+/// Graphique d'activité : posts et nouveaux utilisateurs par jour
+/// (`/admin/stats`), recalculés depuis Firestore si l'API ne répond pas.
 class ActivityCard extends ConsumerWidget {
   const ActivityCard({super.key});
 
@@ -32,7 +32,7 @@ class ActivityCard extends ConsumerWidget {
     final l10n = context.l10n;
     final stats = ref.watch(adminStatsProvider).value;
     final posts = ref.watch(adminPostsProvider);
-    final users = ref.watch(allUsersProvider).value ?? const <AppUser>[];
+    final users = ref.watch(allUsersProvider).value ?? const <AppUser>[]; // repli sans l'API
     final hidden = ref.watch(chartHiddenSeriesProvider);
     final now = ref.watch(adminClockProvider)();
     final fromApi = stats != null && stats.activity14d.length > 1;
@@ -46,7 +46,9 @@ class ActivityCard extends ConsumerWidget {
       posts: fromApi
           ? [for (final d in stats.activity14d) d.count]
           : countPerDay((posts.value ?? const <Post>[]).map((p) => p.createdAt), days),
-      users: countPerDay(users.map((u) => u.createdAt), days),
+      users: fromApi
+          ? [for (final d in stats.activity14d) d.users]
+          : countPerDay(users.map((u) => u.createdAt), days),
     );
     return AdminCard(
       child: Column(

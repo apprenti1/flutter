@@ -55,6 +55,7 @@ void main() {
       expect(stats.users, 7);
       expect(stats.videoPosts, 4);
       expect(stats.activity14d.single.count, 5);
+      expect(stats.activity14d.single.users, 1);
       expect(stats.topSpots.single.spotId, 's1');
     });
 
