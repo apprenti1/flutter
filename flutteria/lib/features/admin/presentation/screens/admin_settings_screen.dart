@@ -70,7 +70,6 @@ class _ThresholdCardState extends ConsumerState<_ThresholdCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
     final isAdmin = ref.watch(adminIsAdminProvider);
     final raw = ref.watch(thresholdDraftProvider) ?? '${widget.saved}';
     // Brouillon remis à zéro (Annuler, Défauts, enregistré) : le champ suit.
@@ -79,7 +78,6 @@ class _ThresholdCardState extends ConsumerState<_ThresholdCard> {
       if (_controller.text != text) _controller.text = text;
     });
     final value = parseThreshold(raw);
-    final changed = value != widget.saved;
     void set(String v) => ref.read(thresholdDraftProvider.notifier).set(v);
     return AdminCard(
       child: Column(
@@ -96,60 +94,102 @@ class _ThresholdCardState extends ConsumerState<_ThresholdCard> {
             runSpacing: 12,
             alignment: WrapAlignment.spaceBetween,
             children: [
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.adminSetThreshold, style: const TextStyle(fontWeight: FontWeight.w600)),
-                    Text(l10n.adminSetThresholdHelp, style: TextStyle(fontSize: 14, color: colors.muted)),
-                    Slider(
-                      value: (value ?? widget.saved).toDouble(),
-                      min: thresholdMin.toDouble(),
-                      max: thresholdMax.toDouble(),
-                      divisions: thresholdMax - thresholdMin,
-                      label: '${value ?? widget.saved}',
-                      onChanged: isAdmin ? (v) => set('${v.round()}') : null,
-                    ),
-                  ],
-                ),
-              ),
-              Tooltip(
-                message: isAdmin ? '' : l10n.adminSetAdminOnly,
-                child: SizedBox(
-                  width: 220,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: 96,
-                            child: TextField(
-                              controller: _controller,
-                              enabled: isAdmin,
-                              keyboardType: TextInputType.number,
-                              textAlign: TextAlign.right,
-                              onChanged: set,
-                              decoration: adminInputDecoration(context),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(l10n.adminSetUnitReports, style: TextStyle(fontSize: 14, color: colors.muted)),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        value == null ? l10n.adminSetErrRange(thresholdMin, thresholdMax) : (changed ? l10n.adminSetCurrent('${widget.saved}') : ''),
-                        style: TextStyle(fontSize: 12, color: value == null ? colors.like : colors.muted),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              _ThresholdSlider(value: value, saved: widget.saved, enabled: isAdmin, onChanged: set),
+              _ThresholdField(controller: _controller, value: value, saved: widget.saved, enabled: isAdmin, onChanged: set),
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Seuil de masquage : titre, aide et curseur (3 à 10).
+class _ThresholdSlider extends StatelessWidget {
+  const _ThresholdSlider({required this.value, required this.saved, required this.enabled, required this.onChanged});
+
+  /// Valeur saisie, `null` si hors bornes.
+  final int? value;
+  final int saved;
+  final bool enabled;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 520),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.adminSetThreshold, style: const TextStyle(fontWeight: FontWeight.w600)),
+          Text(l10n.adminSetThresholdHelp, style: TextStyle(fontSize: 14, color: context.colors.muted)),
+          Slider(
+            value: (value ?? saved).toDouble(),
+            min: thresholdMin.toDouble(),
+            max: thresholdMax.toDouble(),
+            divisions: thresholdMax - thresholdMin,
+            label: '${value ?? saved}',
+            onChanged: enabled ? (v) => onChanged('${v.round()}') : null,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Champ numérique du seuil, avec l'erreur de bornes ou la valeur actuelle.
+class _ThresholdField extends StatelessWidget {
+  const _ThresholdField({
+    required this.controller,
+    required this.value,
+    required this.saved,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final TextEditingController controller;
+  final int? value;
+  final int saved;
+  final bool enabled;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final changed = value != saved;
+    return Tooltip(
+      message: enabled ? '' : l10n.adminSetAdminOnly,
+      child: SizedBox(
+        width: 220,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                SizedBox(
+                  width: 96,
+                  child: TextField(
+                    controller: controller,
+                    enabled: enabled,
+                    keyboardType: TextInputType.number,
+                    textAlign: TextAlign.right,
+                    onChanged: onChanged,
+                    decoration: adminInputDecoration(context),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(l10n.adminSetUnitReports, style: TextStyle(fontSize: 14, color: colors.muted)),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              value == null ? l10n.adminSetErrRange(thresholdMin, thresholdMax) : (changed ? l10n.adminSetCurrent('$saved') : ''),
+              style: TextStyle(fontSize: 12, color: value == null ? colors.like : colors.muted),
+            ),
+          ],
+        ),
       ),
     );
   }
