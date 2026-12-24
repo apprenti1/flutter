@@ -243,5 +243,336 @@
       }
     }
   },
-  "errorInvalidLocation": "Position invalide"
+  "errorInvalidLocation": "Position invalide",
+  "searchPlaceholder": "Rechercher spots, posts, personnes, #tags",
+  "searchClear": "Effacer la recherche",
+  "searchRecent": "Récents",
+  "searchClearAll": "Tout effacer",
+  "searchRemoveRecent": "Retirer « {query} »",
+  "@searchRemoveRecent": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoRecent": "Aucune recherche récente.",
+  "searchExplore": "Explorer",
+  "searchExploreEmpty": "Aucun post à explorer pour le moment.",
+  "searchTabSpots": "Spots",
+  "searchTabPosts": "Posts",
+  "searchTabUsers": "Utilisateurs",
+  "searchTabTags": "Tags",
+  "searchNone": "Aucun résultat pour « {query} »",
+  "@searchNone": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoneHint": "Essayez un autre mot ou un autre tag.",
+  "searchMinChars": "Tapez au moins 2 caractères.",
+  "searchTagCount": "{count, plural, =1{1 publication} other{{count} publications}}",
+  "@searchTagCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchNoPostsYet": "Pas encore de post",
+  "profilePosts": "posts",
+  "profileSpotsCreated": "spots créés",
+  "profileFollowers": "abonnés",
+  "profileFollowing": "abonnements",
+  "profileFollowersCount": "{count} abonnés",
+  "@profileFollowersCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTabPosts": "Posts",
+  "profileTabCreated": "Spots créés",
+  "profileTabSaved": "Signets",
+  "profileEmptyPosts": "Aucun post",
+  "profileEmptyPostsHint": "Touchez + pour publier votre premier post.",
+  "profilePublishFirst": "Publier votre premier post",
+  "profileEmptyCreated": "Aucun spot créé",
+  "profileEmptyCreatedHint": "Créez un spot en publiant un post sur un nouveau lieu.",
+  "profileEmptyFavs": "Aucun signet",
+  "profileEmptyFavsHint": "Touchez le signet d'un spot pour le retrouver ici.",
+  "profileSpotPosts": "{count, plural, =0{aucun post} =1{1 post} other{{count} posts}}",
+  "@profileSpotPosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileEdit": "Modifier le profil",
+  "profileChangePhoto": "Modifier la photo",
+  "profileUploadingPhoto": "Envoi de la photo…",
+  "profileDisplayName": "Nom affiché",
+  "profileBio": "Bio",
+  "profileHandle": "Pseudo",
+  "profileHandleTaken": "Ce pseudo est déjà pris.",
+  "profileSaved": "Profil mis à jour",
+  "profileMemberSince": "Membre depuis {date}",
+  "@profileMemberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "profileReportUser": "Signaler l'utilisateur",
+  "profileReportTitle": "Pourquoi signalez-vous ce compte ?",
+  "profileReported": "Merci, votre signalement a été envoyé aux modérateurs",
+  "profileShare": "Partager le profil",
+  "profileShareText": "Découvrez {name} (@{handle}) sur SpotShare",
+  "@profileShareText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNotFound": "Utilisateur introuvable",
+  "profileSuspended": "Compte suspendu",
+  "profileFollowersTitle": "Abonnés",
+  "profileFollowingTitle": "Abonnements",
+  "profileNoFollowers": "Aucun abonné pour le moment.",
+  "profileNoFollowing": "Aucun abonnement pour le moment.",
+  "profileMore": "Plus d'options",
+  "followDone": "Vous suivez maintenant {user}",
+  "@followDone": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "followUndone": "Vous ne suivez plus {user}",
+  "@followUndone": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "notifLike": "{user} a aimé votre post à {spot}.",
+  "@notifLike": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "notifComment": "{user} a commenté votre post à {spot} : {text}",
+  "@notifComment": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "spot": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "notifFollow": "{user} a commencé à vous suivre.",
+  "@notifFollow": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRating": "{user} a donné {value}★ à {spot}.",
+  "@notifRating": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      },
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMention": "{user} vous a mentionné : {text}",
+  "@notifMention": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEditApproved": "{user} a accepté votre modification de {spot}.",
+  "@notifEditApproved": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEditRejected": "{user} a refusé votre modification de {spot}.",
+  "@notifEditRejected": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEditRejectedReason": "{user} a refusé votre modification de {spot} : {reason}",
+  "@notifEditRejectedReason": {
+    "placeholders": {
+      "user": {
+        "type": "String"
+      },
+      "spot": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReportResolved": "Votre signalement sur {spot} a été traité. Merci !",
+  "@notifReportResolved": {
+    "placeholders": {
+      "spot": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSomeSpot": "un spot",
+  "notifSomeone": "Quelqu'un",
+  "notifReadAll": "Tout marquer comme lu",
+  "notifAllRead": "Toutes les notifications sont lues",
+  "notifAllCaughtUp": "Tout est lu",
+  "notifUnreadCount": "{count, plural, =1{1 non lue} other{{count} non lues}}",
+  "@notifUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGroupToday": "Aujourd'hui",
+  "notifGroupWeek": "Cette semaine",
+  "notifGroupEarlier": "Plus tôt",
+  "notifEmpty": "Aucune notification pour le moment.",
+  "notifSystem": "Équipe SpotShare",
+  "settingsAppearance": "Apparence",
+  "settingsAppearanceDesc": "Personnalisez l'apparence de SpotShare. Chaque changement s'applique immédiatement et est mémorisé sur cet appareil.",
+  "settingsMode": "Mode",
+  "settingsModeDesc": "Système suit le réglage clair/sombre de votre appareil.",
+  "settingsModeSystem": "Système",
+  "settingsModeLight": "Clair",
+  "settingsModeDark": "Sombre",
+  "settingsModeSystemHint": "Suit le réglage du téléphone (actuellement : {mode}).",
+  "@settingsModeSystemHint": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTheme": "Thème de couleurs",
+  "settingsThemeHint": "Appliqué instantanément",
+  "settingsThemeDesc": "Chaque thème change la couleur d'action et le dégradé des anneaux. Les aperçus utilisent le mode actuel.",
+  "settingsPaletteSunset": "Dégradé orange-rose, bleu d'action",
+  "settingsPaletteVinyl": "Vert vif sur noir profond",
+  "settingsPaletteGhost": "Jaune électrique contrasté",
+  "settingsPaletteOcean": "Bleu ciel apaisant",
+  "settingsPaletteGrape": "Violet et rose",
+  "settingsSelected": "Sélectionné",
+  "settingsPreviewLikes": "{count} J'aime",
+  "@settingsPreviewLikes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLanguage": "Langue",
+  "settingsLanguageDesc": "Langue de l'interface. Les contenus publiés par les autres membres ne sont pas traduits.",
+  "settingsLanguageFr": "Français",
+  "settingsLanguageEn": "English",
+  "settingsAccount": "Compte",
+  "settingsAccountDesc": "Gérez votre profil et votre session, et testez le mode hors ligne.",
+  "settingsSignedInAs": "Connecté en tant que",
+  "settingsMyBookmarks": "Mes signets",
+  "settingsAdminHint": "Ouvre le back-office de modération.",
+  "settingsOfflineSection": "Hors ligne",
+  "settingsOffline": "Simuler le mode hors ligne",
+  "settingsOfflineHint": "Les posts et messages attendent le retour du réseau.",
+  "settingsOfflineOn": "Mode hors ligne activé",
+  "settingsOfflineOff": "De retour en ligne",
+  "settingsPendingOps": "{count, plural, =0{Aucune opération en attente} =1{1 opération en attente de synchro} other{{count} opérations en attente de synchro}}",
+  "@settingsPendingOps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSuggestions": "Mes propositions",
+  "settingsSuggestionsDesc": "Les modifications de spots que vous avez proposées et leur statut.",
+  "settingsNoSuggestions": "Vous n'avez proposé aucune modification. Sur une page spot, utilisez « Proposer une modification ».",
+  "settingsStatusPending": "En attente",
+  "settingsStatusApproved": "Acceptée",
+  "settingsStatusRejected": "Refusée",
+  "settingsRejectReason": "Motif du refus : {reason}",
+  "@settingsRejectReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFieldTitle": "Nom",
+  "settingsFieldDescription": "Description",
+  "settingsFieldCategory": "Catégorie",
+  "settingsFieldAddress": "Adresse",
+  "settingsFieldLocation": "Position",
+  "settingsFieldTags": "Tags",
+  "settingsBoDesc": "Modération : propositions de modification, signalements, spots, posts, utilisateurs et journal d'audit.",
+  "settingsBoOpen": "Ouvrir le back-office",
+  "settingsBoPending": "propositions en attente",
+  "settingsBoReports": "signalements ouverts",
+  "settingsBoPosts": "posts publiés",
+  "settingsLogoutTitle": "Se déconnecter de {handle} ?",
+  "@settingsLogoutTitle": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogoutBody": "Vous devrez vous reconnecter pour publier et voir vos messages.",
+  "settingsVersion": "Version 1.0"
 }
