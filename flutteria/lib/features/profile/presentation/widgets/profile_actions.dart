@@ -6,9 +6,10 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/layout/adaptive_sheet.dart';
 import '../../../../core/router/navigation.dart';
 import '../../../../core/theme/spot_colors.dart';
-import '../../../../core/widgets/error_view.dart';
 import '../../../../data/providers.dart';
 import '../../../../domain/entities/entities.dart';
+import '../../../messages/presentation/messages_routes.dart' show openDirectConversation;
+import '../../../post/presentation/post_routes.dart' show openReportSheet;
 import 'edit_profile_sheet.dart';
 import 'follow_button.dart';
 
@@ -109,16 +110,6 @@ class _GreyButton extends StatelessWidget {
   }
 }
 
-/// « Message » : crée (ou retrouve) la conversation 1-à-1 puis l'ouvre (MSG-12).
-Future<void> openDirectConversation(BuildContext context, WidgetRef ref, String uid) async {
-  try {
-    final id = await ref.read(conversationRepositoryProvider).create([uid]);
-    if (context.mounted) context.openConversation(id);
-  } catch (error) {
-    if (context.mounted) showErrorSnackBar(context, error);
-  }
-}
-
 /// Menu « ⋯ » du profil d'un autre (`openUserMenu` de la maquette).
 Future<void> showUserMenu(BuildContext context, WidgetRef ref, String uid) {
   final l10n = context.l10n;
@@ -161,42 +152,7 @@ Future<void> showUserMenu(BuildContext context, WidgetRef ref, String uid) {
   );
 }
 
-/// Signaler un utilisateur : choix du motif puis `POST /reports` (MOD-08).
-Future<void> showReportUserSheet(BuildContext context, WidgetRef ref, String uid) {
-  final l10n = context.l10n;
-  final reasons = {
-    ReportReason.spam: l10n.coreReportReasonSpam,
-    ReportReason.inappropriate: l10n.coreReportReasonInappropriate,
-    ReportReason.other: l10n.coreReportReasonOther,
-  };
-  Future<void> send(ReportReason reason) async {
-    try {
-      await ref.read(reportRepositoryProvider).report(
-        ReportDraft(targetType: ReportTargetType.user, targetId: uid, reason: reason),
-      );
-      if (context.mounted) showInfoSnackBar(context, l10n.profileReported);
-    } catch (error) {
-      if (context.mounted) showErrorSnackBar(context, error);
-    }
-  }
-
-  return showAdaptiveSheet<void>(
-    context,
-    title: l10n.profileReportTitle,
-    builder: (sheet) => Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final entry in reasons.entries)
-          ListTile(
-            title: Text(entry.value),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              Navigator.of(sheet).pop();
-              send(entry.key);
-            },
-          ),
-        const SizedBox(height: 8),
-      ],
-    ),
-  );
-}
+/// Signaler un utilisateur (MOD-08) : même feuille que pour un post ou un
+/// commentaire (motif + détails), envoyée par `ReportRepository`.
+Future<void> showReportUserSheet(BuildContext context, WidgetRef ref, String uid) =>
+    openReportSheet(context, type: ReportTargetType.user, targetId: uid);

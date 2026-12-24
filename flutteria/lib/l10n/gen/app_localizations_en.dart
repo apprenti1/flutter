@@ -1526,13 +1526,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileReportUser => 'Report user';
 
   @override
-  String get profileReportTitle => 'Why are you reporting this account?';
-
-  @override
-  String get profileReported =>
-      'Thanks, your report was sent to the moderators';
-
-  @override
   String get profileShare => 'Share profile';
 
   @override

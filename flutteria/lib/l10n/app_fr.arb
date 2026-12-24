@@ -932,8 +932,6 @@
     }
   },
   "profileReportUser": "Signaler l'utilisateur",
-  "profileReportTitle": "Pourquoi signalez-vous ce compte ?",
-  "profileReported": "Merci, votre signalement a été envoyé aux modérateurs",
   "profileShare": "Partager le profil",
   "profileShareText": "Découvrez {name} (@{handle}) sur SpotShare",
   "@profileShareText": {

@@ -2753,18 +2753,6 @@ abstract class AppLocalizations {
   /// **'Signaler l\'utilisateur'**
   String get profileReportUser;
 
-  /// No description provided for @profileReportTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pourquoi signalez-vous ce compte ?'**
-  String get profileReportTitle;
-
-  /// No description provided for @profileReported.
-  ///
-  /// In fr, this message translates to:
-  /// **'Merci, votre signalement a été envoyé aux modérateurs'**
-  String get profileReported;
-
   /// No description provided for @profileShare.
   ///
   /// In fr, this message translates to:

@@ -1538,13 +1538,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileReportUser => 'Signaler l\'utilisateur';
 
   @override
-  String get profileReportTitle => 'Pourquoi signalez-vous ce compte ?';
-
-  @override
-  String get profileReported =>
-      'Merci, votre signalement a été envoyé aux modérateurs';
-
-  @override
   String get profileShare => 'Partager le profil';
 
   @override

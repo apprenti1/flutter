@@ -43,8 +43,6 @@
   "profileSaved": "Profile updated",
   "profileMemberSince": "Member since {date}",
   "profileReportUser": "Report user",
-  "profileReportTitle": "Why are you reporting this account?",
-  "profileReported": "Thanks, your report was sent to the moderators",
   "profileShare": "Share profile",
   "profileShareText": "Check out {name} (@{handle}) on SpotShare",
   "profileNotFound": "User not found",
