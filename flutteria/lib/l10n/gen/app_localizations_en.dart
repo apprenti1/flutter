@@ -1015,6 +1015,358 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suggestionSentToast => 'Suggestion sent to moderators';
 
   @override
+  String get createTitle => 'New post';
+
+  @override
+  String createStepOf(int n) {
+    return 'Step $n/4';
+  }
+
+  @override
+  String get createStepMedia => 'Media';
+
+  @override
+  String get createStepAnnotate => 'Annotate';
+
+  @override
+  String get createStepSpot => 'Choose the spot';
+
+  @override
+  String get createStepCaption => 'Caption';
+
+  @override
+  String get createAddMedia => 'Add photos and videos';
+
+  @override
+  String createAddMediaHint(int n, int s) {
+    return 'Up to $n items · videos up to $s s';
+  }
+
+  @override
+  String get createPhoto => 'Photo';
+
+  @override
+  String get createVideo => 'Video';
+
+  @override
+  String get createGallery => 'Gallery';
+
+  @override
+  String get createOrderHint => 'Order: move the selected item or drag it';
+
+  @override
+  String get createMoveLeft => 'Move left';
+
+  @override
+  String get createMoveRight => 'Move right';
+
+  @override
+  String get createRemoveMedia => 'Remove this item';
+
+  @override
+  String createMediaN(int n) {
+    return 'Item $n';
+  }
+
+  @override
+  String get createCheckingVideo => 'Reading video…';
+
+  @override
+  String createErrorMaxMedia(int n) {
+    return '$n items maximum.';
+  }
+
+  @override
+  String createErrorVideoLong(String d, int max) {
+    return 'Video too long ($d): $max s maximum. Trim it and try again.';
+  }
+
+  @override
+  String createErrorImageBig(int n) {
+    return 'Photo too large: $n MB maximum.';
+  }
+
+  @override
+  String createErrorVideoBig(int n) {
+    return 'Video too large: $n MB maximum.';
+  }
+
+  @override
+  String createErrorVideoUnreadable(String f) {
+    return 'Can\'t read this video $f.';
+  }
+
+  @override
+  String get createErrorPick => 'Can\'t open the camera or the gallery.';
+
+  @override
+  String get createAnnotateHint =>
+      'Draw on the photo with your finger or mouse';
+
+  @override
+  String get createVideoNoAnnot => 'Videos can\'t be annotated: preview only.';
+
+  @override
+  String get createBrushColor => 'Brush color';
+
+  @override
+  String get createBrushSize => 'Size';
+
+  @override
+  String get createUndo => 'Undo last stroke';
+
+  @override
+  String get createClear => 'Clear all';
+
+  @override
+  String get createWhichMedia => 'Item to annotate';
+
+  @override
+  String get createColorRed => 'Red';
+
+  @override
+  String get createColorYellow => 'Yellow';
+
+  @override
+  String get createColorTheme => 'Theme color';
+
+  @override
+  String get createColorInk => 'Ink';
+
+  @override
+  String get createColorWhite => 'White';
+
+  @override
+  String get createOfflineNote =>
+      'You are offline: the post will be queued and sent when you are back online.';
+
+  @override
+  String get createSearchSpot => 'Search a spot by name';
+
+  @override
+  String get createNewSpot => 'Create a new spot';
+
+  @override
+  String get createNearbySpots => 'Spots near you';
+
+  @override
+  String get createTabNearby => 'Nearby spots';
+
+  @override
+  String createResults(int n) {
+    return '$n result(s)';
+  }
+
+  @override
+  String get createNoSpotFound => 'No spot found: create it!';
+
+  @override
+  String get createSelectedSpot => 'Selected spot';
+
+  @override
+  String get createChangeSpot => 'Change spot';
+
+  @override
+  String createPostsCount(int n) {
+    return '$n post(s)';
+  }
+
+  @override
+  String get createChooseExisting => 'Pick an existing spot';
+
+  @override
+  String get createSpotName => 'Spot name';
+
+  @override
+  String get createTitlePlaceholder => 'Name of the place';
+
+  @override
+  String get createFieldCategory => 'Category';
+
+  @override
+  String get createFieldPosition => 'Location';
+
+  @override
+  String get createFieldTags => 'Tags';
+
+  @override
+  String get createFieldDescription => 'Description';
+
+  @override
+  String get createDescPlaceholder => 'What makes this place special?';
+
+  @override
+  String get createTagsPlaceholder => 'e.g. rooftop';
+
+  @override
+  String get createTagsHint => 'Enter, space or comma to add · 10 max';
+
+  @override
+  String createRemoveTag(String tag) {
+    return 'Remove tag $tag';
+  }
+
+  @override
+  String get createTagDuplicate => 'This tag is already added.';
+
+  @override
+  String get createTagsMax => '10 tags maximum.';
+
+  @override
+  String get createUseGps => 'My location (GPS)';
+
+  @override
+  String get createLocating => 'Locating…';
+
+  @override
+  String get createOr => 'or';
+
+  @override
+  String get createSearchAddress => 'Search an address';
+
+  @override
+  String get createSearching => 'Searching…';
+
+  @override
+  String get createNoAddress => 'No address found';
+
+  @override
+  String get createAddressError => 'Address search unavailable';
+
+  @override
+  String get createGpsSource => 'GPS';
+
+  @override
+  String get createGpsApprox => 'GPS unavailable: approximate position';
+
+  @override
+  String get createAddressSource => 'Address';
+
+  @override
+  String get createChange => 'Change';
+
+  @override
+  String get createMapHint => 'Tap the map to adjust the pin';
+
+  @override
+  String get createDupTitle => 'This spot may already exist';
+
+  @override
+  String get createDupHint =>
+      'A spot exists less than 50 m away. Post on it instead.';
+
+  @override
+  String get createDupUse => 'Use this spot';
+
+  @override
+  String createDupDistance(int d) {
+    return '$d m from the chosen position';
+  }
+
+  @override
+  String get createDupIgnore => 'No, it\'s a different place';
+
+  @override
+  String get createErrorTitleMin => 'Name must be at least 3 characters.';
+
+  @override
+  String get createErrorTitleMax => 'Name must be 80 characters or fewer.';
+
+  @override
+  String get createErrorCategory => 'Choose a category.';
+
+  @override
+  String get createErrorLocation => 'Set the position (GPS or address).';
+
+  @override
+  String get createErrorDescMax =>
+      'Description must be 2000 characters or fewer.';
+
+  @override
+  String get createErrorDuplicate => 'Check the possible duplicate above.';
+
+  @override
+  String createMissing(String list) {
+    return 'Still needed: $list';
+  }
+
+  @override
+  String get createReqTitle => 'name';
+
+  @override
+  String get createReqCategory => 'category';
+
+  @override
+  String get createReqLocation => 'position';
+
+  @override
+  String get createReqDescription => 'description';
+
+  @override
+  String get createReqDuplicate => 'duplicate to check';
+
+  @override
+  String get createSpotReady => 'Spot ready';
+
+  @override
+  String get createCaption => 'Caption';
+
+  @override
+  String get createCaptionPlaceholder => 'Write a caption… #tags welcome';
+
+  @override
+  String get createCaptionMax => 'Caption must be 2200 characters or fewer.';
+
+  @override
+  String get createCaptionHint => '#hashtags and @mentions are recognised';
+
+  @override
+  String get createNewSpotLabel => 'New spot';
+
+  @override
+  String createMediaSummary(int p, int v) {
+    return '$p photo(s) · $v video(s)';
+  }
+
+  @override
+  String get createReady => 'All set!';
+
+  @override
+  String get createPublishOffline => 'Publish offline';
+
+  @override
+  String get createPublishing => 'Publishing…';
+
+  @override
+  String createPublished(String s) {
+    return 'Posted on $s!';
+  }
+
+  @override
+  String get createPublishedOffline => 'Published offline: waiting for sync';
+
+  @override
+  String get createSeeSpot => 'See spot';
+
+  @override
+  String createPublishFailed(String reason) {
+    return 'Post rejected: $reason';
+  }
+
+  @override
+  String get createDiscardTitle => 'Discard this post?';
+
+  @override
+  String get createDiscardBody =>
+      'If you leave now, your changes will be lost.';
+
+  @override
+  String get createDiscard => 'Discard';
+
+  @override
+  String get createKeep => 'Keep editing';
+
+  @override
   String get searchPlaceholder => 'Search spots, posts, people, #tags';
 
   @override

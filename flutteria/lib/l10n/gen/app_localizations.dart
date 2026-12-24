@@ -1859,6 +1859,636 @@ abstract class AppLocalizations {
   /// **'Proposition envoyée aux modérateurs'**
   String get suggestionSentToast;
 
+  /// No description provided for @createTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau post'**
+  String get createTitle;
+
+  /// No description provided for @createStepOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {n}/4'**
+  String createStepOf(int n);
+
+  /// No description provided for @createStepMedia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médias'**
+  String get createStepMedia;
+
+  /// No description provided for @createStepAnnotate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annoter'**
+  String get createStepAnnotate;
+
+  /// No description provided for @createStepSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir le spot'**
+  String get createStepSpot;
+
+  /// No description provided for @createStepCaption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Légende'**
+  String get createStepCaption;
+
+  /// No description provided for @createAddMedia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez photos et vidéos'**
+  String get createAddMedia;
+
+  /// No description provided for @createAddMediaHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu\'à {n} médias · vidéos de {s} s maximum'**
+  String createAddMediaHint(int n, int s);
+
+  /// No description provided for @createPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo'**
+  String get createPhoto;
+
+  /// No description provided for @createVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo'**
+  String get createVideo;
+
+  /// No description provided for @createGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Galerie'**
+  String get createGallery;
+
+  /// No description provided for @createOrderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ordre : déplacez le média sélectionné ou faites glisser'**
+  String get createOrderHint;
+
+  /// No description provided for @createMoveLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacer vers la gauche'**
+  String get createMoveLeft;
+
+  /// No description provided for @createMoveRight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacer vers la droite'**
+  String get createMoveRight;
+
+  /// No description provided for @createRemoveMedia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce média'**
+  String get createRemoveMedia;
+
+  /// No description provided for @createMediaN.
+  ///
+  /// In fr, this message translates to:
+  /// **'Média {n}'**
+  String createMediaN(int n);
+
+  /// No description provided for @createCheckingVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture de la vidéo…'**
+  String get createCheckingVideo;
+
+  /// No description provided for @createErrorMaxMedia.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} médias maximum.'**
+  String createErrorMaxMedia(int n);
+
+  /// No description provided for @createErrorVideoLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo trop longue ({d}) : {max} s maximum. Coupez-la puis réessayez.'**
+  String createErrorVideoLong(String d, int max);
+
+  /// No description provided for @createErrorImageBig.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo trop lourde : {n} Mo maximum.'**
+  String createErrorImageBig(int n);
+
+  /// No description provided for @createErrorVideoBig.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo trop lourde : {n} Mo maximum.'**
+  String createErrorVideoBig(int n);
+
+  /// No description provided for @createErrorVideoUnreadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de lire cette vidéo {f}.'**
+  String createErrorVideoUnreadable(String f);
+
+  /// No description provided for @createErrorPick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ouvrir la caméra ou la galerie.'**
+  String get createErrorPick;
+
+  /// No description provided for @createAnnotateHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dessinez sur la photo avec le doigt ou la souris'**
+  String get createAnnotateHint;
+
+  /// No description provided for @createVideoNoAnnot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les vidéos ne s\'annotent pas : aperçu seulement.'**
+  String get createVideoNoAnnot;
+
+  /// No description provided for @createBrushColor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur du pinceau'**
+  String get createBrushColor;
+
+  /// No description provided for @createBrushSize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille'**
+  String get createBrushSize;
+
+  /// No description provided for @createUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler le dernier trait'**
+  String get createUndo;
+
+  /// No description provided for @createClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout effacer'**
+  String get createClear;
+
+  /// No description provided for @createWhichMedia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Média à annoter'**
+  String get createWhichMedia;
+
+  /// No description provided for @createColorRed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rouge'**
+  String get createColorRed;
+
+  /// No description provided for @createColorYellow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jaune'**
+  String get createColorYellow;
+
+  /// No description provided for @createColorTheme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur du thème'**
+  String get createColorTheme;
+
+  /// No description provided for @createColorInk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Encre'**
+  String get createColorInk;
+
+  /// No description provided for @createColorWhite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Blanc'**
+  String get createColorWhite;
+
+  /// No description provided for @createOfflineNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes hors ligne : le post sera mis en file d\'attente et envoyé au retour du réseau.'**
+  String get createOfflineNote;
+
+  /// No description provided for @createSearchSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un spot par nom'**
+  String get createSearchSpot;
+
+  /// No description provided for @createNewSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un nouveau spot'**
+  String get createNewSpot;
+
+  /// No description provided for @createNearbySpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spots proches de vous'**
+  String get createNearbySpots;
+
+  /// No description provided for @createTabNearby.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spots à proximité'**
+  String get createTabNearby;
+
+  /// No description provided for @createResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} résultat(s)'**
+  String createResults(int n);
+
+  /// No description provided for @createNoSpotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun spot trouvé : créez-le !'**
+  String get createNoSpotFound;
+
+  /// No description provided for @createSelectedSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot sélectionné'**
+  String get createSelectedSpot;
+
+  /// No description provided for @createChangeSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer de spot'**
+  String get createChangeSpot;
+
+  /// No description provided for @createPostsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} post(s)'**
+  String createPostsCount(int n);
+
+  /// No description provided for @createChooseExisting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un spot existant'**
+  String get createChooseExisting;
+
+  /// No description provided for @createSpotName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du spot'**
+  String get createSpotName;
+
+  /// No description provided for @createTitlePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du lieu'**
+  String get createTitlePlaceholder;
+
+  /// No description provided for @createFieldCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get createFieldCategory;
+
+  /// No description provided for @createFieldPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position'**
+  String get createFieldPosition;
+
+  /// No description provided for @createFieldTags.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tags'**
+  String get createFieldTags;
+
+  /// No description provided for @createFieldDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get createFieldDescription;
+
+  /// No description provided for @createDescPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qu\'est-ce qui rend ce lieu spécial ?'**
+  String get createDescPlaceholder;
+
+  /// No description provided for @createTagsPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'ex. rooftop'**
+  String get createTagsPlaceholder;
+
+  /// No description provided for @createTagsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrée, espace ou virgule pour ajouter · 10 max'**
+  String get createTagsHint;
+
+  /// No description provided for @createRemoveTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer le tag {tag}'**
+  String createRemoveTag(String tag);
+
+  /// No description provided for @createTagDuplicate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce tag est déjà ajouté.'**
+  String get createTagDuplicate;
+
+  /// No description provided for @createTagsMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'10 tags maximum.'**
+  String get createTagsMax;
+
+  /// No description provided for @createUseGps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position (GPS)'**
+  String get createUseGps;
+
+  /// No description provided for @createLocating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation…'**
+  String get createLocating;
+
+  /// No description provided for @createOr.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get createOr;
+
+  /// No description provided for @createSearchAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une adresse'**
+  String get createSearchAddress;
+
+  /// No description provided for @createSearching.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche…'**
+  String get createSearching;
+
+  /// No description provided for @createNoAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune adresse trouvée'**
+  String get createNoAddress;
+
+  /// No description provided for @createAddressError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche d\'adresse indisponible'**
+  String get createAddressError;
+
+  /// No description provided for @createGpsSource.
+  ///
+  /// In fr, this message translates to:
+  /// **'GPS'**
+  String get createGpsSource;
+
+  /// No description provided for @createGpsApprox.
+  ///
+  /// In fr, this message translates to:
+  /// **'GPS indisponible : position approximative'**
+  String get createGpsApprox;
+
+  /// No description provided for @createAddressSource.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse'**
+  String get createAddressSource;
+
+  /// No description provided for @createChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get createChange;
+
+  /// No description provided for @createMapHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez la carte pour ajuster l\'épingle'**
+  String get createMapHint;
+
+  /// No description provided for @createDupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce spot existe peut-être déjà'**
+  String get createDupTitle;
+
+  /// No description provided for @createDupHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un spot existe à moins de 50 m. Publiez plutôt votre post dessus.'**
+  String get createDupHint;
+
+  /// No description provided for @createDupUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser ce spot'**
+  String get createDupUse;
+
+  /// No description provided for @createDupDistance.
+  ///
+  /// In fr, this message translates to:
+  /// **'à {d} m de la position choisie'**
+  String createDupDistance(int d);
+
+  /// No description provided for @createDupIgnore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non, c\'est un autre lieu'**
+  String get createDupIgnore;
+
+  /// No description provided for @createErrorTitleMin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom doit faire au moins 3 caractères.'**
+  String get createErrorTitleMin;
+
+  /// No description provided for @createErrorTitleMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom ne doit pas dépasser 80 caractères.'**
+  String get createErrorTitleMax;
+
+  /// No description provided for @createErrorCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une catégorie.'**
+  String get createErrorCategory;
+
+  /// No description provided for @createErrorLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez la position (GPS ou adresse).'**
+  String get createErrorLocation;
+
+  /// No description provided for @createErrorDescMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'La description ne doit pas dépasser 2000 caractères.'**
+  String get createErrorDescMax;
+
+  /// No description provided for @createErrorDuplicate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez le doublon possible ci-dessus.'**
+  String get createErrorDuplicate;
+
+  /// No description provided for @createMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'À compléter : {list}'**
+  String createMissing(String list);
+
+  /// No description provided for @createReqTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'nom'**
+  String get createReqTitle;
+
+  /// No description provided for @createReqCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'catégorie'**
+  String get createReqCategory;
+
+  /// No description provided for @createReqLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'position'**
+  String get createReqLocation;
+
+  /// No description provided for @createReqDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'description'**
+  String get createReqDescription;
+
+  /// No description provided for @createReqDuplicate.
+  ///
+  /// In fr, this message translates to:
+  /// **'doublon à vérifier'**
+  String get createReqDuplicate;
+
+  /// No description provided for @createSpotReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot prêt'**
+  String get createSpotReady;
+
+  /// No description provided for @createCaption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Légende'**
+  String get createCaption;
+
+  /// No description provided for @createCaptionPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez une légende… #tags bienvenus'**
+  String get createCaptionPlaceholder;
+
+  /// No description provided for @createCaptionMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'La légende ne doit pas dépasser 2200 caractères.'**
+  String get createCaptionMax;
+
+  /// No description provided for @createCaptionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'#hashtags et @mentions sont reconnus'**
+  String get createCaptionHint;
+
+  /// No description provided for @createNewSpotLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau spot'**
+  String get createNewSpotLabel;
+
+  /// No description provided for @createMediaSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{p} photo(s) · {v} vidéo(s)'**
+  String createMediaSummary(int p, int v);
+
+  /// No description provided for @createReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est prêt !'**
+  String get createReady;
+
+  /// No description provided for @createPublishOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier hors ligne'**
+  String get createPublishOffline;
+
+  /// No description provided for @createPublishing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication…'**
+  String get createPublishing;
+
+  /// No description provided for @createPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Post publié sur {s} !'**
+  String createPublished(String s);
+
+  /// No description provided for @createPublishedOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié hors ligne : en attente de synchro'**
+  String get createPublishedOffline;
+
+  /// No description provided for @createSeeSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le spot'**
+  String get createSeeSpot;
+
+  /// No description provided for @createPublishFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication refusée : {reason}'**
+  String createPublishFailed(String reason);
+
+  /// No description provided for @createDiscardTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner ce post ?'**
+  String get createDiscardTitle;
+
+  /// No description provided for @createDiscardBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si vous quittez maintenant, vos modifications seront perdues.'**
+  String get createDiscardBody;
+
+  /// No description provided for @createDiscard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner'**
+  String get createDiscard;
+
+  /// No description provided for @createKeep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get createKeep;
+
   /// No description provided for @searchPlaceholder.
   ///
   /// In fr, this message translates to:
