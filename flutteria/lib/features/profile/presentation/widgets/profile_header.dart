@@ -209,7 +209,8 @@ class _Stat extends StatelessWidget {
     final text = Text(label, style: TextStyle(fontSize: inline ? 16 : 12.5), maxLines: 1, overflow: TextOverflow.ellipsis);
     final child = inline
         ? Row(mainAxisSize: MainAxisSize.min, children: [number, const SizedBox(width: 5), text])
-        : Column(mainAxisSize: MainAxisSize.min, children: [number, text]);
+        // Sur mobile, le libellé rétrécit au lieu d'être coupé (« spots créés »).
+        : Column(mainAxisSize: MainAxisSize.min, children: [number, FittedBox(fit: BoxFit.scaleDown, child: text)]);
     return InkWell(onTap: onTap, borderRadius: BorderRadius.circular(8), child: child);
   }
 }
