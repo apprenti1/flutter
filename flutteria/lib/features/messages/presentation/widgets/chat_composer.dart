@@ -159,6 +159,8 @@ class _InputRow extends StatelessWidget {
       decoration: InputDecoration(
         hintText: l10n.chatPlaceholder,
         hintStyle: TextStyle(color: colors.muted),
+        // Fond transparent comme la maquette (le thème remplit les champs par défaut).
+        filled: false,
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         border: desktop ? InputBorder.none : _pill(colors.line),

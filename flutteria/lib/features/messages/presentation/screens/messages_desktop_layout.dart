@@ -62,7 +62,7 @@ class _ConversationPane extends ConsumerWidget {
               IconButton(
                 tooltip: l10n.messagesNew,
                 onPressed: () => openNewConversation(context),
-                icon: const Icon(Icons.edit_square),
+                icon: const Icon(Icons.rate_review_outlined),
               ),
             ],
           ),

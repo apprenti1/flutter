@@ -26,7 +26,8 @@ Future<void> openNewConversation(BuildContext context) {
       ),
     );
   }
-  return Navigator.of(context).push(
+  // Navigateur racine : page plein écran, sans la barre du haut de l'onglet.
+  return Navigator.of(context, rootNavigator: true).push(
     MaterialPageRoute<void>(builder: (_) => const NewConversationPage()),
   );
 }

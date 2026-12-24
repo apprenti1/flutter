@@ -60,7 +60,7 @@ class _MobileHeader extends ConsumerWidget {
           IconButton(
             tooltip: l10n.messagesNew,
             onPressed: () => openNewConversation(context),
-            icon: const Icon(Icons.edit_square, size: 24),
+            icon: const Icon(Icons.rate_review_outlined, size: 24),
           ),
         ],
       ),

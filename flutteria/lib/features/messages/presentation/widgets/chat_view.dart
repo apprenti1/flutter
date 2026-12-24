@@ -27,16 +27,17 @@ class ChatView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Tant que la conversation est affichée, elle est marquée lue (MSG-09).
     ref.watch(autoMarkReadProvider(conversationId));
+    // Les règles refusent la lecture d'une conversation dont on n'est pas
+    // membre (ou inexistante) : le SDK web reste alors en chargement. Si ma
+    // liste est chargée et ne la contient pas, on affiche « introuvable ».
+    final mine = ref.watch(myConversationsProvider);
+    final isMember = !mine.hasValue || mine.value!.any((c) => c.id == conversationId);
+    if (!isMember) return _NotFound(desktop: desktop);
     return AsyncValueView<Conversation?>(
       value: ref.watch(conversationProvider(conversationId)),
       onRetry: () => ref.invalidate(conversationProvider(conversationId)),
       data: (conversation) {
-        if (conversation == null) {
-          return Column(children: [
-            if (!desktop) const _BackOnlyHeader(),
-            Expanded(child: EmptyState(icon: Icons.chat_bubble_outline, message: context.l10n.convNotFound)),
-          ]);
-        }
+        if (conversation == null) return _NotFound(desktop: desktop);
         return Column(
           children: [
             ChatHeader(conversation: conversation, desktop: desktop),
@@ -116,6 +117,21 @@ class _HeaderTexts extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Conversation absente, ou dont on ne fait plus partie (groupe quitté).
+class _NotFound extends StatelessWidget {
+  const _NotFound({required this.desktop});
+
+  final bool desktop;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      if (!desktop) const _BackOnlyHeader(),
+      Expanded(child: EmptyState(icon: Icons.chat_bubble_outline, message: context.l10n.convNotFound)),
+    ],
+  );
 }
 
 class _BackOnlyHeader extends StatelessWidget {
