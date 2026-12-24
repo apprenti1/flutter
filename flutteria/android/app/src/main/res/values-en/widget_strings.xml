@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">SpotShare</string>
+    <string name="widget_description">Unread messages and notifications, latest activity and a Post button.</string>
+    <string name="widget_messages">Messages</string>
+    <string name="widget_notifications">Notifications</string>
+    <string name="widget_publish">Post</string>
+    <string name="widget_empty">You\'re all caught up. Share a new spot!</string>
+</resources>
