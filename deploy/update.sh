@@ -24,5 +24,9 @@ rsync -a --exclude .env --exclude service-account.json --exclude .venv \
 
 chown -R www-data: "$WWW" "$API"
 systemctl restart spotshare-api
-sleep 1
-curl -fsS http://127.0.0.1:8010/health && echo " API OK"
+# L'API met quelques secondes à démarrer (Firebase Admin) : on attend jusqu'à 30 s.
+for i in $(seq 30); do
+  curl -fsS http://127.0.0.1:8010/health 2>/dev/null && echo " API OK" && exit 0
+  sleep 1
+done
+echo "API injoignable : journalctl -u spotshare-api -n 50" >&2; exit 1
