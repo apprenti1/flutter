@@ -808,6 +808,486 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Position invalide'**
   String get errorInvalidLocation;
+
+  /// No description provided for @mapAroundPin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autour du signet'**
+  String get mapAroundPin;
+
+  /// No description provided for @mapCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get mapCategory;
+
+  /// No description provided for @mapCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{spots} spot(s) · {posts} post(s)'**
+  String mapCount(int spots, int posts);
+
+  /// No description provided for @mapDesktopHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clic droit ou appui long sur la carte pour poser le signet.'**
+  String get mapDesktopHint;
+
+  /// No description provided for @mapDropPin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poser un signet'**
+  String get mapDropPin;
+
+  /// No description provided for @mapLongPressHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appui long sur la carte pour poser un signet'**
+  String get mapLongPressHint;
+
+  /// No description provided for @mapNearMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autour de moi'**
+  String get mapNearMe;
+
+  /// No description provided for @mapNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun spot dans ce rayon.'**
+  String get mapNone;
+
+  /// No description provided for @mapPinAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point {lat}, {lng}'**
+  String mapPinAt(String lat, String lng);
+
+  /// No description provided for @mapPinAtMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autour de ma position'**
+  String get mapPinAtMe;
+
+  /// No description provided for @mapPinLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signet'**
+  String get mapPinLabel;
+
+  /// No description provided for @mapPlacingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliquez sur la carte pour poser le signet.'**
+  String get mapPlacingHint;
+
+  /// No description provided for @mapRadius.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rayon'**
+  String get mapRadius;
+
+  /// No description provided for @mapRadiusRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'100 m – 10 km'**
+  String get mapRadiusRange;
+
+  /// No description provided for @mapRadiusValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rayon : {radius}'**
+  String mapRadiusValue(String radius);
+
+  /// No description provided for @mapSeeSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le spot'**
+  String get mapSeeSpot;
+
+  /// No description provided for @mapTabPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Posts ({count})'**
+  String mapTabPosts(int count);
+
+  /// No description provided for @mapTabSpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spots ({count})'**
+  String mapTabSpots(int count);
+
+  /// No description provided for @mapToggleList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher ou masquer la liste'**
+  String get mapToggleList;
+
+  /// No description provided for @ratingTapToRate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une étoile pour noter ce spot'**
+  String get ratingTapToRate;
+
+  /// No description provided for @ratingThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci ! Vous avez donné {value}/5'**
+  String ratingThanks(int value);
+
+  /// No description provided for @ratingYouGave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez donné {value}/5 · touchez pour modifier'**
+  String ratingYouGave(int value);
+
+  /// No description provided for @ratingYours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre note'**
+  String get ratingYours;
+
+  /// No description provided for @spotAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos'**
+  String get spotAbout;
+
+  /// No description provided for @spotAddedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté par'**
+  String get spotAddedBy;
+
+  /// No description provided for @spotAllPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les posts ({count})'**
+  String spotAllPosts(int count);
+
+  /// No description provided for @spotCoordinates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coordonnées : {lat}, {lng}'**
+  String spotCoordinates(String lat, String lng);
+
+  /// No description provided for @spotCreatedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot créé par'**
+  String get spotCreatedBy;
+
+  /// No description provided for @spotDirectionsUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ouvrir l\'itinéraire'**
+  String get spotDirectionsUnavailable;
+
+  /// No description provided for @spotEditDirectAuthor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez créé ce spot : vos modifications s\'appliquent immédiatement.'**
+  String get spotEditDirectAuthor;
+
+  /// No description provided for @spotEditDirectMod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes modérateur : vos modifications s\'appliquent directement.'**
+  String get spotEditDirectMod;
+
+  /// No description provided for @spotEditDirectModLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes modérateur : vos modifications s\'appliquent immédiatement et sont inscrites au journal d\'audit.'**
+  String get spotEditDirectModLong;
+
+  /// No description provided for @spotEditMovePin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez la carte pour déplacer le repère.'**
+  String get spotEditMovePin;
+
+  /// No description provided for @spotEditResetLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remettre la position d\'origine'**
+  String get spotEditResetLocation;
+
+  /// No description provided for @spotLinkCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien copié'**
+  String get spotLinkCopied;
+
+  /// No description provided for @spotMergedNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce spot a été fusionné avec un autre : redirection…'**
+  String get spotMergedNotice;
+
+  /// No description provided for @spotNoPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun post pour l\'instant'**
+  String get spotNoPosts;
+
+  /// No description provided for @spotNoPostsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soyez le premier à publier ici.'**
+  String get spotNoPostsHint;
+
+  /// No description provided for @spotNoReviews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore d\'avis'**
+  String get spotNoReviews;
+
+  /// No description provided for @spotNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce spot n\'existe pas ou a été supprimé.'**
+  String get spotNotFound;
+
+  /// No description provided for @spotPostsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} post(s)'**
+  String spotPostsCount(int count);
+
+  /// No description provided for @spotPostsOfSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'POSTS DE CE SPOT · {count}'**
+  String spotPostsOfSpot(int count);
+
+  /// No description provided for @spotPropose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposer une modification'**
+  String get spotPropose;
+
+  /// No description provided for @spotProposeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce spot ne vous appartient pas : votre proposition sera validée ou refusée par un modérateur.'**
+  String get spotProposeHint;
+
+  /// No description provided for @spotPublishHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier ici'**
+  String get spotPublishHere;
+
+  /// No description provided for @spotRatingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes et avis'**
+  String get spotRatingsTitle;
+
+  /// No description provided for @spotReportDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails (facultatif)'**
+  String get spotReportDetails;
+
+  /// No description provided for @spotReportDetailsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aidez les modérateurs à comprendre le problème…'**
+  String get spotReportDetailsHint;
+
+  /// No description provided for @spotReportDuplicate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Doublon d\'un autre spot'**
+  String get spotReportDuplicate;
+
+  /// No description provided for @spotReportQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi signalez-vous ce contenu ?'**
+  String get spotReportQuestion;
+
+  /// No description provided for @spotReportSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le signalement'**
+  String get spotReportSend;
+
+  /// No description provided for @spotReportSpam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spam ou publicité'**
+  String get spotReportSpam;
+
+  /// No description provided for @spotReportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler ce spot'**
+  String get spotReportTitle;
+
+  /// No description provided for @spotReportedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci, votre signalement a été envoyé'**
+  String get spotReportedToast;
+
+  /// No description provided for @spotSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistré'**
+  String get spotSaved;
+
+  /// No description provided for @spotSavedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot ajouté à vos signets'**
+  String get spotSavedToast;
+
+  /// No description provided for @spotSeeOnMap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir sur la carte'**
+  String get spotSeeOnMap;
+
+  /// No description provided for @spotUnsavedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot retiré de vos signets'**
+  String get spotUnsavedToast;
+
+  /// No description provided for @spotVideosCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} vidéo(s)'**
+  String spotVideosCount(int count);
+
+  /// No description provided for @suggestionDiffTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} modification(s)'**
+  String suggestionDiffTitle(int count);
+
+  /// No description provided for @suggestionEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le spot'**
+  String get suggestionEditTitle;
+
+  /// No description provided for @suggestionFieldAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse'**
+  String get suggestionFieldAddress;
+
+  /// No description provided for @suggestionFieldCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get suggestionFieldCategory;
+
+  /// No description provided for @suggestionFieldDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get suggestionFieldDescription;
+
+  /// No description provided for @suggestionFieldLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position'**
+  String get suggestionFieldLocation;
+
+  /// No description provided for @suggestionFieldTags.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tags'**
+  String get suggestionFieldTags;
+
+  /// No description provided for @suggestionFieldTagsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tags (séparés par des virgules)'**
+  String get suggestionFieldTagsHint;
+
+  /// No description provided for @suggestionFieldTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du spot'**
+  String get suggestionFieldTitle;
+
+  /// No description provided for @suggestionFixErrors.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corrigez les champs en rouge.'**
+  String get suggestionFixErrors;
+
+  /// No description provided for @suggestionNoChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune modification pour l\'instant.'**
+  String get suggestionNoChange;
+
+  /// No description provided for @suggestionNoChangeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifiez au moins un champ.'**
+  String get suggestionNoChangeHint;
+
+  /// No description provided for @suggestionProposeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposer une modification'**
+  String get suggestionProposeTitle;
+
+  /// No description provided for @suggestionReadyDirect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt à enregistrer'**
+  String get suggestionReadyDirect;
+
+  /// No description provided for @suggestionReadyPropose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt à envoyer pour validation'**
+  String get suggestionReadyPropose;
+
+  /// No description provided for @suggestionReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raison de la modification'**
+  String get suggestionReason;
+
+  /// No description provided for @suggestionReasonHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. : l\'entrée est dans la cour'**
+  String get suggestionReasonHint;
+
+  /// No description provided for @suggestionSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer les modifications'**
+  String get suggestionSave;
+
+  /// No description provided for @suggestionSavedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot mis à jour'**
+  String get suggestionSavedToast;
+
+  /// No description provided for @suggestionSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer la proposition'**
+  String get suggestionSend;
+
+  /// No description provided for @suggestionSentToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposition envoyée aux modérateurs'**
+  String get suggestionSentToast;
 }
 
 class _AppLocalizationsDelegate

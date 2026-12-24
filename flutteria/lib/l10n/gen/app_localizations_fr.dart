@@ -419,4 +419,277 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorInvalidLocation => 'Position invalide';
+
+  @override
+  String get mapAroundPin => 'Autour du signet';
+
+  @override
+  String get mapCategory => 'Catégorie';
+
+  @override
+  String mapCount(int spots, int posts) {
+    return '$spots spot(s) · $posts post(s)';
+  }
+
+  @override
+  String get mapDesktopHint =>
+      'Clic droit ou appui long sur la carte pour poser le signet.';
+
+  @override
+  String get mapDropPin => 'Poser un signet';
+
+  @override
+  String get mapLongPressHint => 'Appui long sur la carte pour poser un signet';
+
+  @override
+  String get mapNearMe => 'Autour de moi';
+
+  @override
+  String get mapNone => 'Aucun spot dans ce rayon.';
+
+  @override
+  String mapPinAt(String lat, String lng) {
+    return 'Point $lat, $lng';
+  }
+
+  @override
+  String get mapPinAtMe => 'Autour de ma position';
+
+  @override
+  String get mapPinLabel => 'Signet';
+
+  @override
+  String get mapPlacingHint => 'Cliquez sur la carte pour poser le signet.';
+
+  @override
+  String get mapRadius => 'Rayon';
+
+  @override
+  String get mapRadiusRange => '100 m – 10 km';
+
+  @override
+  String mapRadiusValue(String radius) {
+    return 'Rayon : $radius';
+  }
+
+  @override
+  String get mapSeeSpot => 'Voir le spot';
+
+  @override
+  String mapTabPosts(int count) {
+    return 'Posts ($count)';
+  }
+
+  @override
+  String mapTabSpots(int count) {
+    return 'Spots ($count)';
+  }
+
+  @override
+  String get mapToggleList => 'Afficher ou masquer la liste';
+
+  @override
+  String get ratingTapToRate => 'Touchez une étoile pour noter ce spot';
+
+  @override
+  String ratingThanks(int value) {
+    return 'Merci ! Vous avez donné $value/5';
+  }
+
+  @override
+  String ratingYouGave(int value) {
+    return 'Vous avez donné $value/5 · touchez pour modifier';
+  }
+
+  @override
+  String get ratingYours => 'Votre note';
+
+  @override
+  String get spotAbout => 'À propos';
+
+  @override
+  String get spotAddedBy => 'Ajouté par';
+
+  @override
+  String spotAllPosts(int count) {
+    return 'Tous les posts ($count)';
+  }
+
+  @override
+  String spotCoordinates(String lat, String lng) {
+    return 'Coordonnées : $lat, $lng';
+  }
+
+  @override
+  String get spotCreatedBy => 'Spot créé par';
+
+  @override
+  String get spotDirectionsUnavailable => 'Impossible d\'ouvrir l\'itinéraire';
+
+  @override
+  String get spotEditDirectAuthor =>
+      'Vous avez créé ce spot : vos modifications s\'appliquent immédiatement.';
+
+  @override
+  String get spotEditDirectMod =>
+      'Vous êtes modérateur : vos modifications s\'appliquent directement.';
+
+  @override
+  String get spotEditDirectModLong =>
+      'Vous êtes modérateur : vos modifications s\'appliquent immédiatement et sont inscrites au journal d\'audit.';
+
+  @override
+  String get spotEditMovePin => 'Touchez la carte pour déplacer le repère.';
+
+  @override
+  String get spotEditResetLocation => 'Remettre la position d\'origine';
+
+  @override
+  String get spotLinkCopied => 'Lien copié';
+
+  @override
+  String get spotMergedNotice =>
+      'Ce spot a été fusionné avec un autre : redirection…';
+
+  @override
+  String get spotNoPosts => 'Aucun post pour l\'instant';
+
+  @override
+  String get spotNoPostsHint => 'Soyez le premier à publier ici.';
+
+  @override
+  String get spotNoReviews => 'Pas encore d\'avis';
+
+  @override
+  String get spotNotFound => 'Ce spot n\'existe pas ou a été supprimé.';
+
+  @override
+  String spotPostsCount(int count) {
+    return '$count post(s)';
+  }
+
+  @override
+  String spotPostsOfSpot(int count) {
+    return 'POSTS DE CE SPOT · $count';
+  }
+
+  @override
+  String get spotPropose => 'Proposer une modification';
+
+  @override
+  String get spotProposeHint =>
+      'Ce spot ne vous appartient pas : votre proposition sera validée ou refusée par un modérateur.';
+
+  @override
+  String get spotPublishHere => 'Publier ici';
+
+  @override
+  String get spotRatingsTitle => 'Notes et avis';
+
+  @override
+  String get spotReportDetails => 'Détails (facultatif)';
+
+  @override
+  String get spotReportDetailsHint =>
+      'Aidez les modérateurs à comprendre le problème…';
+
+  @override
+  String get spotReportDuplicate => 'Doublon d\'un autre spot';
+
+  @override
+  String get spotReportQuestion => 'Pourquoi signalez-vous ce contenu ?';
+
+  @override
+  String get spotReportSend => 'Envoyer le signalement';
+
+  @override
+  String get spotReportSpam => 'Spam ou publicité';
+
+  @override
+  String get spotReportTitle => 'Signaler ce spot';
+
+  @override
+  String get spotReportedToast => 'Merci, votre signalement a été envoyé';
+
+  @override
+  String get spotSaved => 'Enregistré';
+
+  @override
+  String get spotSavedToast => 'Spot ajouté à vos signets';
+
+  @override
+  String get spotSeeOnMap => 'Voir sur la carte';
+
+  @override
+  String get spotUnsavedToast => 'Spot retiré de vos signets';
+
+  @override
+  String spotVideosCount(int count) {
+    return '$count vidéo(s)';
+  }
+
+  @override
+  String suggestionDiffTitle(int count) {
+    return '$count modification(s)';
+  }
+
+  @override
+  String get suggestionEditTitle => 'Modifier le spot';
+
+  @override
+  String get suggestionFieldAddress => 'Adresse';
+
+  @override
+  String get suggestionFieldCategory => 'Catégorie';
+
+  @override
+  String get suggestionFieldDescription => 'Description';
+
+  @override
+  String get suggestionFieldLocation => 'Position';
+
+  @override
+  String get suggestionFieldTags => 'Tags';
+
+  @override
+  String get suggestionFieldTagsHint => 'Tags (séparés par des virgules)';
+
+  @override
+  String get suggestionFieldTitle => 'Nom du spot';
+
+  @override
+  String get suggestionFixErrors => 'Corrigez les champs en rouge.';
+
+  @override
+  String get suggestionNoChange => 'Aucune modification pour l\'instant.';
+
+  @override
+  String get suggestionNoChangeHint => 'Modifiez au moins un champ.';
+
+  @override
+  String get suggestionProposeTitle => 'Proposer une modification';
+
+  @override
+  String get suggestionReadyDirect => 'Prêt à enregistrer';
+
+  @override
+  String get suggestionReadyPropose => 'Prêt à envoyer pour validation';
+
+  @override
+  String get suggestionReason => 'Raison de la modification';
+
+  @override
+  String get suggestionReasonHint => 'Ex. : l\'entrée est dans la cour';
+
+  @override
+  String get suggestionSave => 'Enregistrer les modifications';
+
+  @override
+  String get suggestionSavedToast => 'Spot mis à jour';
+
+  @override
+  String get suggestionSend => 'Envoyer la proposition';
+
+  @override
+  String get suggestionSentToast => 'Proposition envoyée aux modérateurs';
 }
