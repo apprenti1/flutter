@@ -1858,6 +1858,786 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Proposition envoyée aux modérateurs'**
   String get suggestionSentToast;
+
+  /// No description provided for @searchPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher spots, posts, personnes, #tags'**
+  String get searchPlaceholder;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la recherche'**
+  String get searchClear;
+
+  /// No description provided for @searchRecent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récents'**
+  String get searchRecent;
+
+  /// No description provided for @searchClearAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout effacer'**
+  String get searchClearAll;
+
+  /// No description provided for @searchRemoveRecent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer « {query} »'**
+  String searchRemoveRecent(String query);
+
+  /// No description provided for @searchNoRecent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune recherche récente.'**
+  String get searchNoRecent;
+
+  /// No description provided for @searchExplore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explorer'**
+  String get searchExplore;
+
+  /// No description provided for @searchExploreEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun post à explorer pour le moment.'**
+  String get searchExploreEmpty;
+
+  /// No description provided for @searchTabSpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spots'**
+  String get searchTabSpots;
+
+  /// No description provided for @searchTabPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Posts'**
+  String get searchTabPosts;
+
+  /// No description provided for @searchTabUsers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateurs'**
+  String get searchTabUsers;
+
+  /// No description provided for @searchTabTags.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tags'**
+  String get searchTabTags;
+
+  /// No description provided for @searchNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat pour « {query} »'**
+  String searchNone(String query);
+
+  /// No description provided for @searchNoneHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez un autre mot ou un autre tag.'**
+  String get searchNoneHint;
+
+  /// No description provided for @searchMinChars.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tapez au moins 2 caractères.'**
+  String get searchMinChars;
+
+  /// No description provided for @searchTagCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 publication} other{{count} publications}}'**
+  String searchTagCount(int count);
+
+  /// No description provided for @searchNoPostsYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de post'**
+  String get searchNoPostsYet;
+
+  /// No description provided for @profilePosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'posts'**
+  String get profilePosts;
+
+  /// No description provided for @profileSpotsCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'spots créés'**
+  String get profileSpotsCreated;
+
+  /// No description provided for @profileFollowers.
+  ///
+  /// In fr, this message translates to:
+  /// **'abonnés'**
+  String get profileFollowers;
+
+  /// No description provided for @profileFollowing.
+  ///
+  /// In fr, this message translates to:
+  /// **'abonnements'**
+  String get profileFollowing;
+
+  /// No description provided for @profileFollowersCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} abonnés'**
+  String profileFollowersCount(String count);
+
+  /// No description provided for @profileTabPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Posts'**
+  String get profileTabPosts;
+
+  /// No description provided for @profileTabCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spots créés'**
+  String get profileTabCreated;
+
+  /// No description provided for @profileTabSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signets'**
+  String get profileTabSaved;
+
+  /// No description provided for @profileEmptyPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun post'**
+  String get profileEmptyPosts;
+
+  /// No description provided for @profileEmptyPostsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez + pour publier votre premier post.'**
+  String get profileEmptyPostsHint;
+
+  /// No description provided for @profilePublishFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier votre premier post'**
+  String get profilePublishFirst;
+
+  /// No description provided for @profileEmptyCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun spot créé'**
+  String get profileEmptyCreated;
+
+  /// No description provided for @profileEmptyCreatedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez un spot en publiant un post sur un nouveau lieu.'**
+  String get profileEmptyCreatedHint;
+
+  /// No description provided for @profileEmptyFavs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun signet'**
+  String get profileEmptyFavs;
+
+  /// No description provided for @profileEmptyFavsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez le signet d\'un spot pour le retrouver ici.'**
+  String get profileEmptyFavsHint;
+
+  /// No description provided for @profileSpotPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun post} =1{1 post} other{{count} posts}}'**
+  String profileSpotPosts(int count);
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le profil'**
+  String get profileEdit;
+
+  /// No description provided for @profileChangePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la photo'**
+  String get profileChangePhoto;
+
+  /// No description provided for @profileUploadingPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi de la photo…'**
+  String get profileUploadingPhoto;
+
+  /// No description provided for @profileDisplayName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom affiché'**
+  String get profileDisplayName;
+
+  /// No description provided for @profileBio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bio'**
+  String get profileBio;
+
+  /// No description provided for @profileHandle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pseudo'**
+  String get profileHandle;
+
+  /// No description provided for @profileHandleTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce pseudo est déjà pris.'**
+  String get profileHandleTaken;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil mis à jour'**
+  String get profileSaved;
+
+  /// No description provided for @profileMemberSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre depuis {date}'**
+  String profileMemberSince(String date);
+
+  /// No description provided for @profileReportUser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler l\'utilisateur'**
+  String get profileReportUser;
+
+  /// No description provided for @profileReportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi signalez-vous ce compte ?'**
+  String get profileReportTitle;
+
+  /// No description provided for @profileReported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci, votre signalement a été envoyé aux modérateurs'**
+  String get profileReported;
+
+  /// No description provided for @profileShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager le profil'**
+  String get profileShare;
+
+  /// No description provided for @profileShareText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrez {name} (@{handle}) sur SpotShare'**
+  String profileShareText(String name, String handle);
+
+  /// No description provided for @profileNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur introuvable'**
+  String get profileNotFound;
+
+  /// No description provided for @profileSuspended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte suspendu'**
+  String get profileSuspended;
+
+  /// No description provided for @profileFollowersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnés'**
+  String get profileFollowersTitle;
+
+  /// No description provided for @profileFollowingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements'**
+  String get profileFollowingTitle;
+
+  /// No description provided for @profileNoFollowers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun abonné pour le moment.'**
+  String get profileNoFollowers;
+
+  /// No description provided for @profileNoFollowing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun abonnement pour le moment.'**
+  String get profileNoFollowing;
+
+  /// No description provided for @profileMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus d\'options'**
+  String get profileMore;
+
+  /// No description provided for @followDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous suivez maintenant {user}'**
+  String followDone(String user);
+
+  /// No description provided for @followUndone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne suivez plus {user}'**
+  String followUndone(String user);
+
+  /// No description provided for @notifLike.
+  ///
+  /// In fr, this message translates to:
+  /// **'{user} a aimé votre post à {spot}.'**
+  String notifLike(String user, String spot);
+
+  /// No description provided for @notifComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'{user} a commenté votre post à {spot} : {text}'**
+  String notifComment(String user, String spot, String text);
+
+  /// No description provided for @notifFollow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{user} a commencé à vous suivre.'**
+  String notifFollow(String user);
+
+  /// No description provided for @notifRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'{user} a donné {value}★ à {spot}.'**
+  String notifRating(String user, int value, String spot);
+
+  /// No description provided for @notifMention.
+  ///
+  /// In fr, this message translates to:
+  /// **'{user} vous a mentionné : {text}'**
+  String notifMention(String user, String text);
+
+  /// No description provided for @notifEditApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'{user} a accepté votre modification de {spot}.'**
+  String notifEditApproved(String user, String spot);
+
+  /// No description provided for @notifEditRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'{user} a refusé votre modification de {spot}.'**
+  String notifEditRejected(String user, String spot);
+
+  /// No description provided for @notifEditRejectedReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'{user} a refusé votre modification de {spot} : {reason}'**
+  String notifEditRejectedReason(String user, String spot, String reason);
+
+  /// No description provided for @notifReportResolved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre signalement sur {spot} a été traité. Merci !'**
+  String notifReportResolved(String spot);
+
+  /// No description provided for @notifSomeSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'un spot'**
+  String get notifSomeSpot;
+
+  /// No description provided for @notifSomeone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelqu\'un'**
+  String get notifSomeone;
+
+  /// No description provided for @notifReadAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout marquer comme lu'**
+  String get notifReadAll;
+
+  /// No description provided for @notifAllRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les notifications sont lues'**
+  String get notifAllRead;
+
+  /// No description provided for @notifAllCaughtUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est lu'**
+  String get notifAllCaughtUp;
+
+  /// No description provided for @notifUnreadCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 non lue} other{{count} non lues}}'**
+  String notifUnreadCount(int count);
+
+  /// No description provided for @notifGroupToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get notifGroupToday;
+
+  /// No description provided for @notifGroupWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette semaine'**
+  String get notifGroupWeek;
+
+  /// No description provided for @notifGroupEarlier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tôt'**
+  String get notifGroupEarlier;
+
+  /// No description provided for @notifEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification pour le moment.'**
+  String get notifEmpty;
+
+  /// No description provided for @notifSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe SpotShare'**
+  String get notifSystem;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apparence'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsAppearanceDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalisez l\'apparence de SpotShare. Chaque changement s\'applique immédiatement et est mémorisé sur cet appareil.'**
+  String get settingsAppearanceDesc;
+
+  /// No description provided for @settingsMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode'**
+  String get settingsMode;
+
+  /// No description provided for @settingsModeDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Système suit le réglage clair/sombre de votre appareil.'**
+  String get settingsModeDesc;
+
+  /// No description provided for @settingsModeSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Système'**
+  String get settingsModeSystem;
+
+  /// No description provided for @settingsModeLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get settingsModeLight;
+
+  /// No description provided for @settingsModeDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get settingsModeDark;
+
+  /// No description provided for @settingsModeSystemHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suit le réglage du téléphone (actuellement : {mode}).'**
+  String settingsModeSystemHint(String mode);
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème de couleurs'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appliqué instantanément'**
+  String get settingsThemeHint;
+
+  /// No description provided for @settingsThemeDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque thème change la couleur d\'action et le dégradé des anneaux. Les aperçus utilisent le mode actuel.'**
+  String get settingsThemeDesc;
+
+  /// No description provided for @settingsPaletteSunset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dégradé orange-rose, bleu d\'action'**
+  String get settingsPaletteSunset;
+
+  /// No description provided for @settingsPaletteVinyl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vert vif sur noir profond'**
+  String get settingsPaletteVinyl;
+
+  /// No description provided for @settingsPaletteGhost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jaune électrique contrasté'**
+  String get settingsPaletteGhost;
+
+  /// No description provided for @settingsPaletteOcean.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bleu ciel apaisant'**
+  String get settingsPaletteOcean;
+
+  /// No description provided for @settingsPaletteGrape.
+  ///
+  /// In fr, this message translates to:
+  /// **'Violet et rose'**
+  String get settingsPaletteGrape;
+
+  /// No description provided for @settingsSelected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sélectionné'**
+  String get settingsSelected;
+
+  /// No description provided for @settingsPreviewLikes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} J\'aime'**
+  String settingsPreviewLikes(String count);
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue de l\'interface. Les contenus publiés par les autres membres ne sont pas traduits.'**
+  String get settingsLanguageDesc;
+
+  /// No description provided for @settingsLanguageFr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get settingsLanguageFr;
+
+  /// No description provided for @settingsLanguageEn.
+  ///
+  /// In fr, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEn;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsAccountDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérez votre profil et votre session, et testez le mode hors ligne.'**
+  String get settingsAccountDesc;
+
+  /// No description provided for @settingsSignedInAs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecté en tant que'**
+  String get settingsSignedInAs;
+
+  /// No description provided for @settingsMyBookmarks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes signets'**
+  String get settingsMyBookmarks;
+
+  /// No description provided for @settingsAdminHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre le back-office de modération.'**
+  String get settingsAdminHint;
+
+  /// No description provided for @settingsOfflineSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne'**
+  String get settingsOfflineSection;
+
+  /// No description provided for @settingsOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Simuler le mode hors ligne'**
+  String get settingsOffline;
+
+  /// No description provided for @settingsOfflineHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les posts et messages attendent le retour du réseau.'**
+  String get settingsOfflineHint;
+
+  /// No description provided for @settingsOfflineOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode hors ligne activé'**
+  String get settingsOfflineOn;
+
+  /// No description provided for @settingsOfflineOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'De retour en ligne'**
+  String get settingsOfflineOff;
+
+  /// No description provided for @settingsPendingOps.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune opération en attente} =1{1 opération en attente de synchro} other{{count} opérations en attente de synchro}}'**
+  String settingsPendingOps(int count);
+
+  /// No description provided for @settingsSuggestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes propositions'**
+  String get settingsSuggestions;
+
+  /// No description provided for @settingsSuggestionsDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les modifications de spots que vous avez proposées et leur statut.'**
+  String get settingsSuggestionsDesc;
+
+  /// No description provided for @settingsNoSuggestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez proposé aucune modification. Sur une page spot, utilisez « Proposer une modification ».'**
+  String get settingsNoSuggestions;
+
+  /// No description provided for @settingsStatusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get settingsStatusPending;
+
+  /// No description provided for @settingsStatusApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acceptée'**
+  String get settingsStatusApproved;
+
+  /// No description provided for @settingsStatusRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusée'**
+  String get settingsStatusRejected;
+
+  /// No description provided for @settingsRejectReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif du refus : {reason}'**
+  String settingsRejectReason(String reason);
+
+  /// No description provided for @settingsFieldTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get settingsFieldTitle;
+
+  /// No description provided for @settingsFieldDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get settingsFieldDescription;
+
+  /// No description provided for @settingsFieldCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get settingsFieldCategory;
+
+  /// No description provided for @settingsFieldAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse'**
+  String get settingsFieldAddress;
+
+  /// No description provided for @settingsFieldLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position'**
+  String get settingsFieldLocation;
+
+  /// No description provided for @settingsFieldTags.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tags'**
+  String get settingsFieldTags;
+
+  /// No description provided for @settingsBoDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modération : propositions de modification, signalements, spots, posts, utilisateurs et journal d\'audit.'**
+  String get settingsBoDesc;
+
+  /// No description provided for @settingsBoOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le back-office'**
+  String get settingsBoOpen;
+
+  /// No description provided for @settingsBoPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'propositions en attente'**
+  String get settingsBoPending;
+
+  /// No description provided for @settingsBoReports.
+  ///
+  /// In fr, this message translates to:
+  /// **'signalements ouverts'**
+  String get settingsBoReports;
+
+  /// No description provided for @settingsBoPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'posts publiés'**
+  String get settingsBoPosts;
+
+  /// No description provided for @settingsLogoutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter de {handle} ?'**
+  String settingsLogoutTitle(String handle);
+
+  /// No description provided for @settingsLogoutBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous devrez vous reconnecter pour publier et voir vos messages.'**
+  String get settingsLogoutBody;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version 1.0'**
+  String get settingsVersion;
 }
 
 class _AppLocalizationsDelegate

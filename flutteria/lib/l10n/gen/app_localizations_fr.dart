@@ -1017,4 +1017,482 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suggestionSentToast => 'Proposition envoyée aux modérateurs';
+
+  @override
+  String get searchPlaceholder => 'Rechercher spots, posts, personnes, #tags';
+
+  @override
+  String get searchClear => 'Effacer la recherche';
+
+  @override
+  String get searchRecent => 'Récents';
+
+  @override
+  String get searchClearAll => 'Tout effacer';
+
+  @override
+  String searchRemoveRecent(String query) {
+    return 'Retirer « $query »';
+  }
+
+  @override
+  String get searchNoRecent => 'Aucune recherche récente.';
+
+  @override
+  String get searchExplore => 'Explorer';
+
+  @override
+  String get searchExploreEmpty => 'Aucun post à explorer pour le moment.';
+
+  @override
+  String get searchTabSpots => 'Spots';
+
+  @override
+  String get searchTabPosts => 'Posts';
+
+  @override
+  String get searchTabUsers => 'Utilisateurs';
+
+  @override
+  String get searchTabTags => 'Tags';
+
+  @override
+  String searchNone(String query) {
+    return 'Aucun résultat pour « $query »';
+  }
+
+  @override
+  String get searchNoneHint => 'Essayez un autre mot ou un autre tag.';
+
+  @override
+  String get searchMinChars => 'Tapez au moins 2 caractères.';
+
+  @override
+  String searchTagCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count publications',
+      one: '1 publication',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchNoPostsYet => 'Pas encore de post';
+
+  @override
+  String get profilePosts => 'posts';
+
+  @override
+  String get profileSpotsCreated => 'spots créés';
+
+  @override
+  String get profileFollowers => 'abonnés';
+
+  @override
+  String get profileFollowing => 'abonnements';
+
+  @override
+  String profileFollowersCount(String count) {
+    return '$count abonnés';
+  }
+
+  @override
+  String get profileTabPosts => 'Posts';
+
+  @override
+  String get profileTabCreated => 'Spots créés';
+
+  @override
+  String get profileTabSaved => 'Signets';
+
+  @override
+  String get profileEmptyPosts => 'Aucun post';
+
+  @override
+  String get profileEmptyPostsHint =>
+      'Touchez + pour publier votre premier post.';
+
+  @override
+  String get profilePublishFirst => 'Publier votre premier post';
+
+  @override
+  String get profileEmptyCreated => 'Aucun spot créé';
+
+  @override
+  String get profileEmptyCreatedHint =>
+      'Créez un spot en publiant un post sur un nouveau lieu.';
+
+  @override
+  String get profileEmptyFavs => 'Aucun signet';
+
+  @override
+  String get profileEmptyFavsHint =>
+      'Touchez le signet d\'un spot pour le retrouver ici.';
+
+  @override
+  String profileSpotPosts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+      zero: 'aucun post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileEdit => 'Modifier le profil';
+
+  @override
+  String get profileChangePhoto => 'Modifier la photo';
+
+  @override
+  String get profileUploadingPhoto => 'Envoi de la photo…';
+
+  @override
+  String get profileDisplayName => 'Nom affiché';
+
+  @override
+  String get profileBio => 'Bio';
+
+  @override
+  String get profileHandle => 'Pseudo';
+
+  @override
+  String get profileHandleTaken => 'Ce pseudo est déjà pris.';
+
+  @override
+  String get profileSaved => 'Profil mis à jour';
+
+  @override
+  String profileMemberSince(String date) {
+    return 'Membre depuis $date';
+  }
+
+  @override
+  String get profileReportUser => 'Signaler l\'utilisateur';
+
+  @override
+  String get profileReportTitle => 'Pourquoi signalez-vous ce compte ?';
+
+  @override
+  String get profileReported =>
+      'Merci, votre signalement a été envoyé aux modérateurs';
+
+  @override
+  String get profileShare => 'Partager le profil';
+
+  @override
+  String profileShareText(String name, String handle) {
+    return 'Découvrez $name (@$handle) sur SpotShare';
+  }
+
+  @override
+  String get profileNotFound => 'Utilisateur introuvable';
+
+  @override
+  String get profileSuspended => 'Compte suspendu';
+
+  @override
+  String get profileFollowersTitle => 'Abonnés';
+
+  @override
+  String get profileFollowingTitle => 'Abonnements';
+
+  @override
+  String get profileNoFollowers => 'Aucun abonné pour le moment.';
+
+  @override
+  String get profileNoFollowing => 'Aucun abonnement pour le moment.';
+
+  @override
+  String get profileMore => 'Plus d\'options';
+
+  @override
+  String followDone(String user) {
+    return 'Vous suivez maintenant $user';
+  }
+
+  @override
+  String followUndone(String user) {
+    return 'Vous ne suivez plus $user';
+  }
+
+  @override
+  String notifLike(String user, String spot) {
+    return '$user a aimé votre post à $spot.';
+  }
+
+  @override
+  String notifComment(String user, String spot, String text) {
+    return '$user a commenté votre post à $spot : $text';
+  }
+
+  @override
+  String notifFollow(String user) {
+    return '$user a commencé à vous suivre.';
+  }
+
+  @override
+  String notifRating(String user, int value, String spot) {
+    return '$user a donné $value★ à $spot.';
+  }
+
+  @override
+  String notifMention(String user, String text) {
+    return '$user vous a mentionné : $text';
+  }
+
+  @override
+  String notifEditApproved(String user, String spot) {
+    return '$user a accepté votre modification de $spot.';
+  }
+
+  @override
+  String notifEditRejected(String user, String spot) {
+    return '$user a refusé votre modification de $spot.';
+  }
+
+  @override
+  String notifEditRejectedReason(String user, String spot, String reason) {
+    return '$user a refusé votre modification de $spot : $reason';
+  }
+
+  @override
+  String notifReportResolved(String spot) {
+    return 'Votre signalement sur $spot a été traité. Merci !';
+  }
+
+  @override
+  String get notifSomeSpot => 'un spot';
+
+  @override
+  String get notifSomeone => 'Quelqu\'un';
+
+  @override
+  String get notifReadAll => 'Tout marquer comme lu';
+
+  @override
+  String get notifAllRead => 'Toutes les notifications sont lues';
+
+  @override
+  String get notifAllCaughtUp => 'Tout est lu';
+
+  @override
+  String notifUnreadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count non lues',
+      one: '1 non lue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifGroupToday => 'Aujourd\'hui';
+
+  @override
+  String get notifGroupWeek => 'Cette semaine';
+
+  @override
+  String get notifGroupEarlier => 'Plus tôt';
+
+  @override
+  String get notifEmpty => 'Aucune notification pour le moment.';
+
+  @override
+  String get notifSystem => 'Équipe SpotShare';
+
+  @override
+  String get settingsAppearance => 'Apparence';
+
+  @override
+  String get settingsAppearanceDesc =>
+      'Personnalisez l\'apparence de SpotShare. Chaque changement s\'applique immédiatement et est mémorisé sur cet appareil.';
+
+  @override
+  String get settingsMode => 'Mode';
+
+  @override
+  String get settingsModeDesc =>
+      'Système suit le réglage clair/sombre de votre appareil.';
+
+  @override
+  String get settingsModeSystem => 'Système';
+
+  @override
+  String get settingsModeLight => 'Clair';
+
+  @override
+  String get settingsModeDark => 'Sombre';
+
+  @override
+  String settingsModeSystemHint(String mode) {
+    return 'Suit le réglage du téléphone (actuellement : $mode).';
+  }
+
+  @override
+  String get settingsTheme => 'Thème de couleurs';
+
+  @override
+  String get settingsThemeHint => 'Appliqué instantanément';
+
+  @override
+  String get settingsThemeDesc =>
+      'Chaque thème change la couleur d\'action et le dégradé des anneaux. Les aperçus utilisent le mode actuel.';
+
+  @override
+  String get settingsPaletteSunset => 'Dégradé orange-rose, bleu d\'action';
+
+  @override
+  String get settingsPaletteVinyl => 'Vert vif sur noir profond';
+
+  @override
+  String get settingsPaletteGhost => 'Jaune électrique contrasté';
+
+  @override
+  String get settingsPaletteOcean => 'Bleu ciel apaisant';
+
+  @override
+  String get settingsPaletteGrape => 'Violet et rose';
+
+  @override
+  String get settingsSelected => 'Sélectionné';
+
+  @override
+  String settingsPreviewLikes(String count) {
+    return '$count J\'aime';
+  }
+
+  @override
+  String get settingsLanguage => 'Langue';
+
+  @override
+  String get settingsLanguageDesc =>
+      'Langue de l\'interface. Les contenus publiés par les autres membres ne sont pas traduits.';
+
+  @override
+  String get settingsLanguageFr => 'Français';
+
+  @override
+  String get settingsLanguageEn => 'English';
+
+  @override
+  String get settingsAccount => 'Compte';
+
+  @override
+  String get settingsAccountDesc =>
+      'Gérez votre profil et votre session, et testez le mode hors ligne.';
+
+  @override
+  String get settingsSignedInAs => 'Connecté en tant que';
+
+  @override
+  String get settingsMyBookmarks => 'Mes signets';
+
+  @override
+  String get settingsAdminHint => 'Ouvre le back-office de modération.';
+
+  @override
+  String get settingsOfflineSection => 'Hors ligne';
+
+  @override
+  String get settingsOffline => 'Simuler le mode hors ligne';
+
+  @override
+  String get settingsOfflineHint =>
+      'Les posts et messages attendent le retour du réseau.';
+
+  @override
+  String get settingsOfflineOn => 'Mode hors ligne activé';
+
+  @override
+  String get settingsOfflineOff => 'De retour en ligne';
+
+  @override
+  String settingsPendingOps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opérations en attente de synchro',
+      one: '1 opération en attente de synchro',
+      zero: 'Aucune opération en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsSuggestions => 'Mes propositions';
+
+  @override
+  String get settingsSuggestionsDesc =>
+      'Les modifications de spots que vous avez proposées et leur statut.';
+
+  @override
+  String get settingsNoSuggestions =>
+      'Vous n\'avez proposé aucune modification. Sur une page spot, utilisez « Proposer une modification ».';
+
+  @override
+  String get settingsStatusPending => 'En attente';
+
+  @override
+  String get settingsStatusApproved => 'Acceptée';
+
+  @override
+  String get settingsStatusRejected => 'Refusée';
+
+  @override
+  String settingsRejectReason(String reason) {
+    return 'Motif du refus : $reason';
+  }
+
+  @override
+  String get settingsFieldTitle => 'Nom';
+
+  @override
+  String get settingsFieldDescription => 'Description';
+
+  @override
+  String get settingsFieldCategory => 'Catégorie';
+
+  @override
+  String get settingsFieldAddress => 'Adresse';
+
+  @override
+  String get settingsFieldLocation => 'Position';
+
+  @override
+  String get settingsFieldTags => 'Tags';
+
+  @override
+  String get settingsBoDesc =>
+      'Modération : propositions de modification, signalements, spots, posts, utilisateurs et journal d\'audit.';
+
+  @override
+  String get settingsBoOpen => 'Ouvrir le back-office';
+
+  @override
+  String get settingsBoPending => 'propositions en attente';
+
+  @override
+  String get settingsBoReports => 'signalements ouverts';
+
+  @override
+  String get settingsBoPosts => 'posts publiés';
+
+  @override
+  String settingsLogoutTitle(String handle) {
+    return 'Se déconnecter de $handle ?';
+  }
+
+  @override
+  String get settingsLogoutBody =>
+      'Vous devrez vous reconnecter pour publier et voir vos messages.';
+
+  @override
+  String get settingsVersion => 'Version 1.0';
 }
