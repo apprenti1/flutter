@@ -20,6 +20,7 @@ class PostMedia extends ConsumerStatefulWidget {
     this.heroTag,
     this.fit = BoxFit.cover,
     this.showCounter = true,
+    this.videoProgressOnly = false,
   });
 
   final String postId;
@@ -28,6 +29,9 @@ class PostMedia extends ConsumerStatefulWidget {
   final String? heroTag;
   final BoxFit fit;
   final bool showCounter;
+
+  /// Vidéos : seulement la barre de progression (Immersif).
+  final bool videoProgressOnly;
 
   @override
   ConsumerState<PostMedia> createState() => _PostMediaState();
@@ -66,6 +70,7 @@ class _PostMediaState extends ConsumerState<PostMedia> {
             fit: widget.fit,
             heroTag: widget.heroTag,
             showCounter: widget.showCounter,
+            videoProgressOnly: widget.videoProgressOnly,
             onPageChanged: (i) => widget.page.value = i,
             onTap: widget.onTapMedia,
             onDoubleTap: _onDoubleTap,

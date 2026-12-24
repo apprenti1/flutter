@@ -39,6 +39,7 @@ class _ReelPageState extends ConsumerState<ReelPage> {
           postId: widget.postId,
           page: _page,
           showCounter: false,
+          videoProgressOnly: true,
           onTapMedia: (_) => ref.read(videoMutedProvider.notifier).toggle(),
         ),
         const IgnorePointer(child: _Scrim()),

@@ -20,6 +20,7 @@ class MediaCarousel extends StatelessWidget {
     this.fit = BoxFit.cover,
     this.showCounter = true,
     this.currentIndex = 0,
+    this.videoProgressOnly = false,
   });
 
   final List<Media> media;
@@ -40,6 +41,9 @@ class MediaCarousel extends StatelessWidget {
   /// Index affiché par le compteur (fourni par le parent qui suit la page).
   final int currentIndex;
 
+  /// Vidéos : seulement la barre de progression (Immersif).
+  final bool videoProgressOnly;
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -52,7 +56,7 @@ class MediaCarousel extends StatelessWidget {
           itemBuilder: (context, i) => GestureDetector(
             onTap: onTap == null ? null : () => onTap!(i),
             onDoubleTap: onDoubleTap,
-            child: _MediaPage(media: media[i], fit: fit, heroTag: i == 0 ? heroTag : null),
+            child: _MediaPage(media: media[i], fit: fit, heroTag: i == 0 ? heroTag : null, progressOnly: videoProgressOnly),
           ),
         ),
         if (showCounter && media.length > 1)
@@ -63,18 +67,28 @@ class MediaCarousel extends StatelessWidget {
 }
 
 class _MediaPage extends StatelessWidget {
-  const _MediaPage({required this.media, required this.fit, this.heroTag});
+  const _MediaPage({required this.media, required this.fit, this.heroTag, this.progressOnly = false});
 
   final Media media;
   final BoxFit fit;
   final String? heroTag;
+  final bool progressOnly;
 
   @override
   Widget build(BuildContext context) {
     final child = media.isVideo
-        ? VideoAutoPlayer(media: media, fit: fit)
+        ? VideoAutoPlayer(media: media, fit: fit, progressOnly: progressOnly)
         : NetworkMedia(url: media.url, fit: fit);
-    return heroTag == null ? child : Hero(tag: heroTag!, child: child);
+    if (heroTag == null) return child;
+    return Hero(
+      tag: heroTag!,
+      // Pendant le vol, une vidéo est remplacée par son poster : le lecteur
+      // n'est pas encore prêt et donnerait une image noire (web surtout).
+      flightShuttleBuilder: media.isVideo
+          ? (_, _, _, _, _) => NetworkMedia(url: media.posterUrl, fit: fit)
+          : null,
+      child: child,
+    );
   }
 }
 

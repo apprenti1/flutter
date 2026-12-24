@@ -24,11 +24,21 @@ final videoMutedProvider = NotifierProvider<VideoMutedNotifier, bool>(VideoMuted
 /// Affiche le poster tant qu'elle n'est pas prête (MEDIA-10), un bouton son,
 /// une barre de progression et la durée restante. Lecture en boucle.
 class VideoAutoPlayer extends ConsumerStatefulWidget {
-  const VideoAutoPlayer({super.key, required this.media, this.fit = BoxFit.cover, this.showControls = true});
+  const VideoAutoPlayer({
+    super.key,
+    required this.media,
+    this.fit = BoxFit.cover,
+    this.showControls = true,
+    this.progressOnly = false,
+  });
 
   final Media media;
   final BoxFit fit;
   final bool showControls;
+
+  /// Seulement la barre de progression (Immersif : son et durée sont
+  /// déjà affichés par l'écran, en haut à droite).
+  final bool progressOnly;
 
   @override
   ConsumerState<VideoAutoPlayer> createState() => _VideoAutoPlayerState();
@@ -105,7 +115,7 @@ class _VideoAutoPlayerState extends ConsumerState<VideoAutoPlayer> {
           NetworkMedia(url: widget.media.posterUrl, fit: widget.fit, fallbackIcon: Icons.play_circle_outline),
           if (ready) _VideoView(controller: c, fit: widget.fit),
           if (!ready && _failed) const Center(child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 56)),
-          if (ready && widget.showControls) _VideoControls(controller: c),
+          if (ready && widget.showControls) _VideoControls(controller: c, progressOnly: widget.progressOnly),
         ],
       ),
     );
@@ -132,9 +142,10 @@ class _VideoView extends StatelessWidget {
 
 /// Durée restante (en haut à gauche), bouton son et barre de progression.
 class _VideoControls extends ConsumerWidget {
-  const _VideoControls({required this.controller});
+  const _VideoControls({required this.controller, this.progressOnly = false});
 
   final VideoPlayerController controller;
+  final bool progressOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -142,31 +153,31 @@ class _VideoControls extends ConsumerWidget {
     final l10n = context.l10n;
     return Stack(
       children: [
-        Positioned(
-          left: 10,
-          top: 10,
-          child: ValueListenableBuilder(
-            valueListenable: controller,
-            builder: (context, value, _) => _Pill(
-              text: formatDuration(value.duration - value.position),
+        if (!progressOnly)
+          Positioned(
+            left: 10,
+            top: 10,
+            child: ValueListenableBuilder(
+              valueListenable: controller,
+              builder: (context, value, _) => _Pill(text: formatDuration(value.duration - value.position)),
             ),
           ),
-        ),
-        Positioned(
-          right: 10,
-          bottom: 14,
-          child: Material(
-            color: Colors.black54,
-            shape: const CircleBorder(),
-            child: IconButton(
-              iconSize: 18,
-              color: Colors.white,
-              tooltip: muted ? l10n.coreUnmute : l10n.coreMute,
-              icon: Icon(muted ? Icons.volume_off : Icons.volume_up),
-              onPressed: ref.read(videoMutedProvider.notifier).toggle,
+        if (!progressOnly)
+          Positioned(
+            right: 10,
+            bottom: 14,
+            child: Material(
+              color: Colors.black54,
+              shape: const CircleBorder(),
+              child: IconButton(
+                iconSize: 18,
+                color: Colors.white,
+                tooltip: muted ? l10n.coreUnmute : l10n.coreMute,
+                icon: Icon(muted ? Icons.volume_off : Icons.volume_up),
+                onPressed: ref.read(videoMutedProvider.notifier).toggle,
+              ),
             ),
           ),
-        ),
         Positioned(
           left: 0,
           right: 0,
@@ -197,7 +208,10 @@ class _Pill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(999)),
-      child: Text(text, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
+      child: Text(
+        text,
+        style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }
