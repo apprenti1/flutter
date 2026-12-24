@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
+import '../../../../core/notifications/push_providers.dart';
 import '../../../../core/router/navigation.dart';
 import '../../../../core/theme/spot_colors.dart';
 import '../../../../core/widgets/app_avatar.dart';
@@ -82,6 +83,7 @@ class DesktopAccountSection extends ConsumerWidget {
             ),
           ),
           const _Card(child: OfflineSwitchTile()),
+          if (ref.watch(pushSupportedProvider)) const _Card(child: PushSwitchTile()),
           _Card(
             onTap: () => confirmLogout(context, ref),
             child: Row(

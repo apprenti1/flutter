@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/l10n/l10n.dart';
+import '../../../../../core/notifications/push_providers.dart';
 import '../../../../../core/router/routes.dart';
 import '../../../../../core/theme/palettes.dart';
 import '../../../../../core/theme/preferences.dart';
@@ -325,7 +326,7 @@ class _AccountMenu extends ConsumerWidget {
           title: Text(l10n.authLogout),
           onTap: () {
             close();
-            ref.read(signOutProvider)();
+            ref.read(pushAwareSignOutProvider)();
           },
         ),
       ],

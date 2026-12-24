@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/layout/adaptive_sheet.dart';
+import '../../../../core/notifications/push_providers.dart';
 import '../../../../core/offline/offline_providers.dart';
 import '../../../../core/router/navigation.dart';
 import '../../../../core/theme/spot_colors.dart';
@@ -103,7 +104,7 @@ Future<void> confirmLogout(BuildContext context, WidgetRef ref) async {
   final confirmed = await showAdaptiveSheet<bool>(context, builder: (_) => const LogoutConfirmation());
   if (confirmed != true) return;
   try {
-    await ref.read(signOutProvider)();
+    await ref.read(pushAwareSignOutProvider)();
   } catch (error) {
     if (context.mounted) showErrorSnackBar(context, error);
   }
@@ -190,6 +191,43 @@ class OfflineSwitchTile extends ConsumerWidget {
               if (context.mounted) showInfoSnackBar(context, message);
             },
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// « Notifications push » (zone Système) : rien sur le web et le bureau
+/// (`pushSupportedProvider`). Sous-titre d'alerte si le téléphone les bloque.
+class PushSwitchTile extends ConsumerWidget {
+  const PushSwitchTile({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(pushSupportedProvider)) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final enabled = ref.watch(pushEnabledProvider);
+    final blocked = ref.watch(pushBlockedProvider).value ?? false;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        children: [
+          Icon(enabled ? Icons.notifications_active_outlined : Icons.notifications_off_outlined, size: 22),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.systemPushToggle, style: const TextStyle(fontSize: 15)),
+                Text(
+                  blocked ? l10n.systemPushBlocked : l10n.systemPushToggleSubtitle,
+                  style: TextStyle(fontSize: 12, color: blocked ? colors.like : colors.muted),
+                ),
+              ],
+            ),
+          ),
+          Switch(value: enabled, onChanged: ref.read(pushEnabledProvider.notifier).set),
         ],
       ),
     );

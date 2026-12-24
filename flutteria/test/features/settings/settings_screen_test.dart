@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutteria/core/notifications/push_providers.dart';
 import 'package:flutteria/core/offline/offline_providers.dart';
 import 'package:flutteria/core/theme/palettes.dart';
 import 'package:flutteria/core/theme/preferences.dart';
@@ -43,6 +44,9 @@ void main() {
           mySuggestionsProvider.overrideWithValue(const AsyncData([])),
           pendingOpsProvider.overrideWithValue(const AsyncData([])),
           signOutProvider.overrideWithValue(() async => signedOut = true),
+          // Déconnexion « propre » (jeton push retiré) : ici, simple déconnexion.
+          pushAwareSignOutProvider.overrideWithValue(() async => signedOut = true),
+          pushSupportedProvider.overrideWithValue(false),
           offlineSimulationProvider.overrideWith(_FakeOfflineSimulation.new),
         ],
         child: const PeopleTestApp(child: SettingsScreen()),

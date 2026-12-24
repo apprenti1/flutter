@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/layout/breakpoints.dart';
+import '../../../../core/notifications/push_providers.dart';
 import '../../../../core/theme/spot_colors.dart';
 import '../../../../core/widgets/spotshare_logo.dart';
 import '../../../../data/providers.dart';
@@ -48,10 +49,29 @@ class _MobileSettings extends StatelessWidget {
         const SizedBox(height: 28),
         SectionLabel(l10n.settingsOfflineSection),
         const SettingsGroup(children: [OfflineSwitchTile()]),
+        const _PushSection(),
         const SizedBox(height: 28),
         const SuggestionsSection(),
         const SizedBox(height: 32),
         const _Footer(),
+      ],
+    );
+  }
+}
+
+/// Section « Notifications » (mobile seulement : pas de push sur le web).
+class _PushSection extends ConsumerWidget {
+  const _PushSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(pushSupportedProvider)) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 28),
+        SectionLabel(context.l10n.navNotifications),
+        const SettingsGroup(children: [PushSwitchTile()]),
       ],
     );
   }

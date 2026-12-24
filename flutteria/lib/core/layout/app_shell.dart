@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../router/routes.dart';
-import '../startup/app_startup.dart';
 import '../router/tab_events.dart';
 import '../widgets/offline_banner.dart';
 import 'breakpoints.dart';
@@ -49,8 +48,6 @@ class AppShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // File d'envoi + handler `create_post` actifs dès qu'on est connecté.
-    ref.watch(appStartupProvider);
     final tab = AppTab.values[navigationShell.currentIndex];
     _syncTabChangedByLink(ref, tab);
     final location = GoRouterState.of(context).uri.path;
