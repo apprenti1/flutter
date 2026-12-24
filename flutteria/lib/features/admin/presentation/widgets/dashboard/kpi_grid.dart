@@ -59,19 +59,22 @@ class KpiGrid extends ConsumerWidget {
     final pending = (ref.watch(adminSuggestionsProvider).value ?? const <EditSuggestion>[])
         .where((s) => s.status == SuggestionStatus.pending);
     final videos = posts.where((p) => p.hasVideo);
+    // Sans réponse de l'API (hors ligne, erreur), on compte dans les flux temps réel.
+    int? live<T>(AsyncValue<List<T>> v, [bool Function(T)? where]) =>
+        v.whenOrNull(data: (list) => where == null ? list.length : list.where(where).length);
     final kpis = [
-      Kpi(label: l10n.adminKpiUsers, icon: Icons.people_outline, value: stats?.users, window: 30,
+      Kpi(label: l10n.adminKpiUsers, icon: Icons.people_outline, value: stats?.users ?? live(ref.watch(allUsersProvider)), window: 30,
           trend: trendPercent(users.map((u) => u.createdAt), 30, now), route: Routes.adminUsers),
-      Kpi(label: l10n.adminKpiSpots, icon: Icons.place_outlined, value: stats?.spots, window: 30,
+      Kpi(label: l10n.adminKpiSpots, icon: Icons.place_outlined, value: stats?.spots ?? live(ref.watch(allSpotsProvider)), window: 30,
           trend: trendPercent(spots.map((s) => s.createdAt), 30, now), route: Routes.adminSpots),
-      Kpi(label: l10n.adminKpiPosts, icon: Icons.photo_library_outlined, value: stats?.posts,
+      Kpi(label: l10n.adminKpiPosts, icon: Icons.photo_library_outlined, value: stats?.posts ?? live(ref.watch(adminPostsProvider)),
           trend: trendPercent(posts.map((p) => p.createdAt), 7, now), route: Routes.adminPosts),
-      Kpi(label: l10n.adminKpiVideos, icon: Icons.videocam_outlined, value: stats?.videoPosts,
+      Kpi(label: l10n.adminKpiVideos, icon: Icons.videocam_outlined, value: stats?.videoPosts ?? live(ref.watch(adminPostsProvider), (Post p) => p.hasVideo),
           trend: trendPercent(videos.map((p) => p.createdAt), 7, now), route: Routes.adminPosts,
           preset: ('posts', 'media', 'video')),
-      Kpi(label: l10n.adminKpiReports, icon: Icons.outlined_flag, value: stats?.openReports, invert: true,
+      Kpi(label: l10n.adminKpiReports, icon: Icons.outlined_flag, value: stats?.openReports ?? live(ref.watch(adminReportsProvider), (Report r) => r.status == ReportStatus.open), invert: true,
           trend: trendPercent(reports.map((r) => r.createdAt), 7, now), route: Routes.adminReports),
-      Kpi(label: l10n.adminKpiSuggestions, icon: Icons.merge_type, value: stats?.pendingSuggestions, invert: true,
+      Kpi(label: l10n.adminKpiSuggestions, icon: Icons.merge_type, value: stats?.pendingSuggestions ?? live(ref.watch(adminSuggestionsProvider), (EditSuggestion s) => s.status == SuggestionStatus.pending), invert: true,
           trend: trendPercent(pending.map((s) => s.createdAt), 7, now), route: Routes.adminSuggestions),
     ];
     return LayoutBuilder(

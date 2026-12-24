@@ -30,42 +30,40 @@ class ActivityCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final stats = ref.watch(adminStatsProvider);
+    final stats = ref.watch(adminStatsProvider).value;
+    final posts = ref.watch(adminPostsProvider);
     final users = ref.watch(allUsersProvider).value ?? const <AppUser>[];
     final hidden = ref.watch(chartHiddenSeriesProvider);
+    final now = ref.watch(adminClockProvider)();
+    final fromApi = stats != null && stats.activity14d.length > 1;
+    // Les 14 jours : ceux de l'API, sinon les 14 derniers jours locaux.
+    final days = fromApi
+        ? [for (final d in stats.activity14d) DateTime(d.day.year, d.day.month, d.day.day)]
+        : [for (var i = 13; i >= 0; i--) DateTime(now.year, now.month, now.day - i)];
+    final series = ChartSeries(
+      days: days,
+      // Sans l'API, posts comptés dans le flux temps réel.
+      posts: fromApi
+          ? [for (final d in stats.activity14d) d.count]
+          : countPerDay((posts.value ?? const <Post>[]).map((p) => p.createdAt), days),
+      users: countPerDay(users.map((u) => u.createdAt), days),
+    );
     return AdminCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          stats.when(
-            loading: () => const SizedBox(height: 260, child: Center(child: CircularProgressIndicator())),
-            error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(adminStatsProvider)),
-            data: (s) {
-              final days = [for (final d in s.activity14d) DateTime(d.day.year, d.day.month, d.day.day)];
-              final series = ChartSeries(
-                days: days,
-                posts: [for (final d in s.activity14d) d.count],
-                users: countPerDay(users.map((u) => u.createdAt), days),
-              );
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      AdminSectionTitle(l10n.adminChartTitle, bottom: 0),
-                      _Legend(series: series, hidden: hidden),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  ActivityChart(series: series, showPosts: !hidden.contains('posts'), showUsers: !hidden.contains('users')),
-                ],
-              );
-            },
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [AdminSectionTitle(l10n.adminChartTitle, bottom: 0), _Legend(series: series, hidden: hidden)],
           ),
+          const SizedBox(height: 12),
+          if (!fromApi && posts.isLoading)
+            const SizedBox(height: 260, child: Center(child: CircularProgressIndicator()))
+          else
+            ActivityChart(series: series, showPosts: !hidden.contains('posts'), showUsers: !hidden.contains('users')),
         ],
       ),
     );
@@ -227,7 +225,13 @@ class TopSpotsCard extends ConsumerWidget {
     final stats = ref.watch(adminStatsProvider).value;
     final rows = byRating
         ? [for (final s in topSpotsByRating(spotsById.values.where((s) => !s.isMerged))) (s.id, s.title, s.ratingAverage)]
-        : [for (final t in stats?.topSpots ?? const <TopSpot>[]) (t.spotId, t.title, t.postCount.toDouble())];
+        : (stats?.topSpots.isNotEmpty ?? false)
+            ? [for (final t in stats!.topSpots) (t.spotId, t.title, t.postCount.toDouble())]
+            // Sans l'API : nombre de posts tenu à jour sur chaque spot.
+            : [
+                for (final s in sortedBy(spotsById.values.where((s) => !s.isMerged), (s) => s.postCount, ascending: false).take(5))
+                  (s.id, s.title, s.postCount.toDouble()),
+              ];
     final max = rows.fold<double>(1, (m, r) => r.$3 > m ? r.$3 : m);
     return AdminCard(
       child: Column(
