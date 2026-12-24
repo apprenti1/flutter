@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs de la maquette (thème clair) ; values-night/ pour le thème sombre. -->
+<resources>
+    <color name="spotshare_accent">#FFDD2A7B</color>
+    <color name="spotshare_like">#FFFF3040</color>
+    <color name="widget_bg">#FFFFFFFF</color>
+    <color name="widget_surface2">#FFEFEFEF</color>
+    <color name="widget_line">#FFDBDBDB</color>
+    <color name="widget_fg">#FF000000</color>
+    <color name="widget_muted">#FF737373</color>
+    <dimen name="widget_radius">20dp</dimen>
+</resources>
