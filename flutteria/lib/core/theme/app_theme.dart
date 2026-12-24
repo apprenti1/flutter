@@ -38,6 +38,9 @@ ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
     dividerColor: c.line,
     extensions: [c],
     splashFactory: InkSparkle.splashFactory,
+    // Icônes noires (ou blanches en sombre) comme la maquette, pas grisées.
+    iconTheme: IconThemeData(color: c.fg),
+    iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(foregroundColor: c.fg)),
     appBarTheme: AppBarTheme(
       backgroundColor: c.bg,
       foregroundColor: c.fg,
