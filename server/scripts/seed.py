@@ -276,6 +276,34 @@ def seed_emulators() -> int:
     return len(docs)
 
 
+def _swap(token: str, new_uid: str) -> str:
+    """Remplace l'uid de démo « me » dans un identifiant composé (ex. follows me_lea, dm_lea_me)."""
+    parts = [new_uid if p == "me" else p for p in token.split("_")]
+    if parts[0] == "dm" and len(parts) == 3:  # conversation à deux : dm_<uidMin>_<uidMax> (MSG-01)
+        parts = ["dm", *sorted(parts[1:])]
+    return "_".join(parts)
+
+
+def remap_me(value, new_uid: str):
+    """Remplace partout l'utilisateur de démo « me » par un vrai compte (valeurs, clés et listes)."""
+    if isinstance(value, str):
+        return new_uid if value == "me" else value
+    if isinstance(value, list):
+        return [remap_me(v, new_uid) for v in value]
+    if isinstance(value, dict):
+        return {(new_uid if k == "me" else k): remap_me(v, new_uid) for k, v in value.items()}
+    return value
+
+
+def build_for(new_uid: str) -> dict[str, dict]:
+    """Données de démo où « me » (Elias, admin) devient le compte réel `new_uid`."""
+    docs = {}
+    for path, document in build().items():
+        new_path = "/".join(_swap(segment, new_uid) for segment in path.split("/"))
+        docs[new_path] = remap_me(document, new_uid)
+    return docs
+
+
 def require_emulators() -> None:
     if not (os.environ.get("FIRESTORE_EMULATOR_HOST") and os.environ.get("FIREBASE_AUTH_EMULATOR_HOST")):
         sys.exit("Refusé : FIRESTORE_EMULATOR_HOST et FIREBASE_AUTH_EMULATOR_HOST doivent pointer vers les "
@@ -285,6 +313,8 @@ def require_emulators() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--prod", action="store_true", help="écrire dans la VRAIE base (confirmation demandée)")
+    parser.add_argument("--as-uid", help="avec --prod : uid d'un vrai compte qui remplace l'utilisateur de démo "
+                                         "« me » ; aucun compte de test n'est alors créé dans Firebase Auth")
     args = parser.parse_args()
     os.chdir(SERVER_DIR)  # .env et service-account.json sont relatifs à server/
     os.environ.setdefault("PUBLIC_URL", "http://127.0.0.1:8000")
@@ -302,8 +332,13 @@ def main() -> None:
         sys.exit("Annulé.")
     from firebase import db
     wipe_firestore(db)
-    create_auth_users()
-    docs = build()
+    if args.as_uid:
+        # Pas de comptes à mot de passe connu en production : les autres utilisateurs
+        # de démo n'existent que comme profils.
+        docs = build_for(args.as_uid)
+    else:
+        create_auth_users()
+        docs = build()
     write(db, docs)
     print(f"Production remplie : {len(docs)} documents.")
 
