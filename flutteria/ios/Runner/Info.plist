@@ -2,12 +2,27 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>SpotShare utilise l'appareil photo pour photographier ou filmer un spot.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>SpotShare accède à vos photos et vidéos pour les publier.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>SpotShare utilise le micro pour enregistrer le son de vos vidéos.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>SpotShare utilise votre position pour afficher les spots proches et placer vos nouveaux spots.</string>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Flutteria</string>
+	<string>SpotShare</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

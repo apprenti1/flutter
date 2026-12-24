@@ -1,6 +1,6 @@
 {
-    "name": "flutteria",
-    "short_name": "flutteria",
+    "name": "SpotShare",
+    "short_name": "SpotShare",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
