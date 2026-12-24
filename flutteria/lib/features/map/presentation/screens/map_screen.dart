@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/layout/breakpoints.dart';
@@ -27,6 +28,7 @@ class MapScreen extends ConsumerWidget {
         ref.read(mapStateProvider.notifier).reset();
       }
     });
+    _focusSpotFromLink(context, ref);
     final spots = ref.watch(mapSpotsProvider.select((v) => v.hasError ? v.error : null));
     if (spots != null) {
       return ErrorView(error: spots, onRetry: () => ref.invalidate(allSpotsIncludingMergedProvider));
@@ -37,6 +39,22 @@ class MapScreen extends ConsumerWidget {
           : _MobileMap(height: constraints.maxHeight),
     );
   }
+}
+
+/// `/map?spot=<id>` (menu d'un post « Voir sur la carte », notification) :
+/// centre la carte sur ce spot et ouvre son aperçu, une seule fois, puis
+/// retire le paramètre de l'adresse.
+void _focusSpotFromLink(BuildContext context, WidgetRef ref) {
+  if (GoRouter.maybeOf(context) == null) return; // tests sans routeur
+  final spotId = GoRouterState.of(context).uri.queryParameters['spot'];
+  if (spotId == null) return;
+  final spot = ref.watch(spotsByIdProvider.select((m) => m[spotId]));
+  if (spot == null) return; // spots pas encore chargés : on réessaiera au prochain build
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!context.mounted) return;
+    ref.read(mapStateProvider.notifier).focusSpot(spot);
+    context.go(Routes.map);
+  });
 }
 
 class _MobileMap extends StatelessWidget {

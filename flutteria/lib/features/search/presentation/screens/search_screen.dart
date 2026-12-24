@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/layout/breakpoints.dart';
+import '../../../../core/router/routes.dart';
 import '../providers/search_providers.dart';
 import '../widgets/explore_view.dart';
 import '../widgets/search_field.dart';
@@ -14,6 +16,7 @@ class SearchScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    _applyQueryFromLink(context, ref);
     // Seul « la requête est-elle vide ? » reconstruit cet écran.
     final hasQuery = ref.watch(searchQueryProvider.select((q) => q.trim().isNotEmpty));
     final desktop = context.isDesktop;
@@ -45,4 +48,23 @@ class SearchScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// `/search?q=%23tag` (hashtag touché dans une légende, lien) : remplit la
+/// recherche une fois, puis retire `q` de l'adresse. Un `#tag` passe par
+/// [openTag] (onglet qui a des résultats, recherche récente).
+void _applyQueryFromLink(BuildContext context, WidgetRef ref) {
+  if (GoRouter.maybeOf(context) == null) return; // tests sans routeur
+  final q = GoRouterState.of(context).uri.queryParameters['q'];
+  if (q == null || q.trim().isEmpty) return;
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!context.mounted) return;
+    final query = q.trim();
+    if (query.startsWith('#')) {
+      openTag(ref, query.substring(1));
+    } else {
+      ref.read(searchQueryProvider.notifier).set(query);
+    }
+    context.go(Routes.search);
+  });
 }
