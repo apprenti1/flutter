@@ -25,7 +25,10 @@ class FollowButton extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final name = ref.read(userProvider(uid)).value?.label ?? '';
     try {
-      final result = await ref.read(followControllerProvider(uid).notifier).toggle();
+      final result = await ref.read(followControllerProvider(uid).notifier).toggle(
+        following: ref.read(isFollowingProvider(uid)).value ?? false,
+        count: ref.read(followerCountProvider(uid)),
+      );
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(result.following ? l10n.followDone(name) : l10n.followUndone(name))));

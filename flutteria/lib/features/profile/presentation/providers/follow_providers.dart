@@ -30,12 +30,12 @@ class FollowController extends Notifier<FollowOverride?> {
   @override
   FollowOverride? build() => null;
 
-  /// Bascule l'abonnement. En cas d'erreur, on revient à l'état d'avant et
-  /// l'erreur remonte à l'écran (SnackBar traduite).
-  Future<FollowResult> toggle() async {
+  /// Bascule l'abonnement à partir de l'état affiché ([following], [count]),
+  /// passé par le bouton : le contrôleur ne peut pas relire les providers
+  /// qui dépendent de lui (Riverpod l'interdit). En cas d'erreur, on revient
+  /// à l'état d'avant et l'erreur remonte à l'écran (SnackBar traduite).
+  Future<FollowResult> toggle({required bool following, required int count}) async {
     final before = state;
-    final following = ref.read(isFollowingProvider(uid)).value ?? false;
-    final count = ref.read(followerCountProvider(uid));
     state = FollowOverride(
       following: !following,
       followerCount: (count + (following ? -1 : 1)).clamp(0, 1 << 31),
