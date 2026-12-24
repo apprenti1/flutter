@@ -1,1 +1,229 @@
-{"@@locale":"fr"}
+{
+  "@@locale": "fr",
+  "createTitle": "Nouveau post",
+  "createStepOf": "Étape {n}/4",
+  "@createStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "createStepMedia": "Médias",
+  "createStepAnnotate": "Annoter",
+  "createStepSpot": "Choisir le spot",
+  "createStepCaption": "Légende",
+  "createAddMedia": "Ajoutez photos et vidéos",
+  "createAddMediaHint": "Jusqu'à {n} médias · vidéos de {s} s maximum",
+  "@createAddMediaHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "createPhoto": "Photo",
+  "createVideo": "Vidéo",
+  "createGallery": "Galerie",
+  "createOrderHint": "Ordre : déplacez le média sélectionné ou faites glisser",
+  "createMoveLeft": "Déplacer vers la gauche",
+  "createMoveRight": "Déplacer vers la droite",
+  "createRemoveMedia": "Retirer ce média",
+  "createMediaN": "Média {n}",
+  "@createMediaN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "createCheckingVideo": "Lecture de la vidéo…",
+  "createErrorMaxMedia": "{n} médias maximum.",
+  "@createErrorMaxMedia": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "createErrorVideoLong": "Vidéo trop longue ({d}) : {max} s maximum. Coupez-la puis réessayez.",
+  "@createErrorVideoLong": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "createErrorImageBig": "Photo trop lourde : {n} Mo maximum.",
+  "@createErrorImageBig": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "createErrorVideoBig": "Vidéo trop lourde : {n} Mo maximum.",
+  "@createErrorVideoBig": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "createErrorVideoUnreadable": "Impossible de lire cette vidéo {f}.",
+  "@createErrorVideoUnreadable": {
+    "placeholders": {
+      "f": {
+        "type": "String"
+      }
+    }
+  },
+  "createErrorPick": "Impossible d'ouvrir la caméra ou la galerie.",
+  "createAnnotateHint": "Dessinez sur la photo avec le doigt ou la souris",
+  "createVideoNoAnnot": "Les vidéos ne s'annotent pas : aperçu seulement.",
+  "createBrushColor": "Couleur du pinceau",
+  "createBrushSize": "Taille",
+  "createUndo": "Annuler le dernier trait",
+  "createClear": "Tout effacer",
+  "createWhichMedia": "Média à annoter",
+  "createColorRed": "Rouge",
+  "createColorYellow": "Jaune",
+  "createColorTheme": "Couleur du thème",
+  "createColorInk": "Encre",
+  "createColorWhite": "Blanc",
+  "createOfflineNote": "Vous êtes hors ligne : le post sera mis en file d'attente et envoyé au retour du réseau.",
+  "createSearchSpot": "Rechercher un spot par nom",
+  "createNewSpot": "Créer un nouveau spot",
+  "createNearbySpots": "Spots proches de vous",
+  "createTabNearby": "Spots à proximité",
+  "createResults": "{n} résultat(s)",
+  "@createResults": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "createNoSpotFound": "Aucun spot trouvé : créez-le !",
+  "createSelectedSpot": "Spot sélectionné",
+  "createChangeSpot": "Changer de spot",
+  "createPostsCount": "{n} post(s)",
+  "@createPostsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "createChooseExisting": "Choisir un spot existant",
+  "createSpotName": "Nom du spot",
+  "createTitlePlaceholder": "Nom du lieu",
+  "createFieldCategory": "Catégorie",
+  "createFieldPosition": "Position",
+  "createFieldTags": "Tags",
+  "createFieldDescription": "Description",
+  "createDescPlaceholder": "Qu'est-ce qui rend ce lieu spécial ?",
+  "createTagsPlaceholder": "ex. rooftop",
+  "createTagsHint": "Entrée, espace ou virgule pour ajouter · 10 max",
+  "createRemoveTag": "Retirer le tag {tag}",
+  "@createRemoveTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "createTagDuplicate": "Ce tag est déjà ajouté.",
+  "createTagsMax": "10 tags maximum.",
+  "createUseGps": "Ma position (GPS)",
+  "createLocating": "Localisation…",
+  "createOr": "ou",
+  "createSearchAddress": "Rechercher une adresse",
+  "createSearching": "Recherche…",
+  "createNoAddress": "Aucune adresse trouvée",
+  "createAddressError": "Recherche d'adresse indisponible",
+  "createGpsSource": "GPS",
+  "createGpsApprox": "GPS indisponible : position approximative",
+  "createAddressSource": "Adresse",
+  "createChange": "Modifier",
+  "createMapHint": "Touchez la carte pour ajuster l'épingle",
+  "createDupTitle": "Ce spot existe peut-être déjà",
+  "createDupHint": "Un spot existe à moins de 50 m. Publiez plutôt votre post dessus.",
+  "createDupUse": "Utiliser ce spot",
+  "createDupDistance": "à {d} m de la position choisie",
+  "@createDupDistance": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      }
+    }
+  },
+  "createDupIgnore": "Non, c'est un autre lieu",
+  "createErrorTitleMin": "Le nom doit faire au moins 3 caractères.",
+  "createErrorTitleMax": "Le nom ne doit pas dépasser 80 caractères.",
+  "createErrorCategory": "Choisissez une catégorie.",
+  "createErrorLocation": "Indiquez la position (GPS ou adresse).",
+  "createErrorDescMax": "La description ne doit pas dépasser 2000 caractères.",
+  "createErrorDuplicate": "Vérifiez le doublon possible ci-dessus.",
+  "createMissing": "À compléter : {list}",
+  "@createMissing": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "createReqTitle": "nom",
+  "createReqCategory": "catégorie",
+  "createReqLocation": "position",
+  "createReqDescription": "description",
+  "createReqDuplicate": "doublon à vérifier",
+  "createSpotReady": "Spot prêt",
+  "createCaption": "Légende",
+  "createCaptionPlaceholder": "Écrivez une légende… #tags bienvenus",
+  "createCaptionMax": "La légende ne doit pas dépasser 2200 caractères.",
+  "createCaptionHint": "#hashtags et @mentions sont reconnus",
+  "createNewSpotLabel": "Nouveau spot",
+  "createMediaSummary": "{p} photo(s) · {v} vidéo(s)",
+  "@createMediaSummary": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      },
+      "v": {
+        "type": "int"
+      }
+    }
+  },
+  "createReady": "Tout est prêt !",
+  "createPublishOffline": "Publier hors ligne",
+  "createPublishing": "Publication…",
+  "createPublished": "Post publié sur {s} !",
+  "@createPublished": {
+    "placeholders": {
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "createPublishedOffline": "Publié hors ligne : en attente de synchro",
+  "createSeeSpot": "Voir le spot",
+  "createPublishFailed": "Publication refusée : {reason}",
+  "@createPublishFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "createDiscardTitle": "Abandonner ce post ?",
+  "createDiscardBody": "Si vous quittez maintenant, vos modifications seront perdues.",
+  "createDiscard": "Abandonner",
+  "createKeep": "Continuer"
+}

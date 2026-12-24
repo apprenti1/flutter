@@ -419,4 +419,362 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorInvalidLocation => 'Position invalide';
+
+  @override
+  String get createTitle => 'Nouveau post';
+
+  @override
+  String createStepOf(int n) {
+    return 'Étape $n/4';
+  }
+
+  @override
+  String get createStepMedia => 'Médias';
+
+  @override
+  String get createStepAnnotate => 'Annoter';
+
+  @override
+  String get createStepSpot => 'Choisir le spot';
+
+  @override
+  String get createStepCaption => 'Légende';
+
+  @override
+  String get createAddMedia => 'Ajoutez photos et vidéos';
+
+  @override
+  String createAddMediaHint(int n, int s) {
+    return 'Jusqu\'à $n médias · vidéos de $s s maximum';
+  }
+
+  @override
+  String get createPhoto => 'Photo';
+
+  @override
+  String get createVideo => 'Vidéo';
+
+  @override
+  String get createGallery => 'Galerie';
+
+  @override
+  String get createOrderHint =>
+      'Ordre : déplacez le média sélectionné ou faites glisser';
+
+  @override
+  String get createMoveLeft => 'Déplacer vers la gauche';
+
+  @override
+  String get createMoveRight => 'Déplacer vers la droite';
+
+  @override
+  String get createRemoveMedia => 'Retirer ce média';
+
+  @override
+  String createMediaN(int n) {
+    return 'Média $n';
+  }
+
+  @override
+  String get createCheckingVideo => 'Lecture de la vidéo…';
+
+  @override
+  String createErrorMaxMedia(int n) {
+    return '$n médias maximum.';
+  }
+
+  @override
+  String createErrorVideoLong(String d, int max) {
+    return 'Vidéo trop longue ($d) : $max s maximum. Coupez-la puis réessayez.';
+  }
+
+  @override
+  String createErrorImageBig(int n) {
+    return 'Photo trop lourde : $n Mo maximum.';
+  }
+
+  @override
+  String createErrorVideoBig(int n) {
+    return 'Vidéo trop lourde : $n Mo maximum.';
+  }
+
+  @override
+  String createErrorVideoUnreadable(String f) {
+    return 'Impossible de lire cette vidéo $f.';
+  }
+
+  @override
+  String get createErrorPick => 'Impossible d\'ouvrir la caméra ou la galerie.';
+
+  @override
+  String get createAnnotateHint =>
+      'Dessinez sur la photo avec le doigt ou la souris';
+
+  @override
+  String get createVideoNoAnnot =>
+      'Les vidéos ne s\'annotent pas : aperçu seulement.';
+
+  @override
+  String get createBrushColor => 'Couleur du pinceau';
+
+  @override
+  String get createBrushSize => 'Taille';
+
+  @override
+  String get createUndo => 'Annuler le dernier trait';
+
+  @override
+  String get createClear => 'Tout effacer';
+
+  @override
+  String get createWhichMedia => 'Média à annoter';
+
+  @override
+  String get createColorRed => 'Rouge';
+
+  @override
+  String get createColorYellow => 'Jaune';
+
+  @override
+  String get createColorTheme => 'Couleur du thème';
+
+  @override
+  String get createColorInk => 'Encre';
+
+  @override
+  String get createColorWhite => 'Blanc';
+
+  @override
+  String get createOfflineNote =>
+      'Vous êtes hors ligne : le post sera mis en file d\'attente et envoyé au retour du réseau.';
+
+  @override
+  String get createSearchSpot => 'Rechercher un spot par nom';
+
+  @override
+  String get createNewSpot => 'Créer un nouveau spot';
+
+  @override
+  String get createNearbySpots => 'Spots proches de vous';
+
+  @override
+  String get createTabNearby => 'Spots à proximité';
+
+  @override
+  String createResults(int n) {
+    return '$n résultat(s)';
+  }
+
+  @override
+  String get createNoSpotFound => 'Aucun spot trouvé : créez-le !';
+
+  @override
+  String get createSelectedSpot => 'Spot sélectionné';
+
+  @override
+  String get createChangeSpot => 'Changer de spot';
+
+  @override
+  String createPostsCount(int n) {
+    return '$n post(s)';
+  }
+
+  @override
+  String get createChooseExisting => 'Choisir un spot existant';
+
+  @override
+  String get createSpotName => 'Nom du spot';
+
+  @override
+  String get createTitlePlaceholder => 'Nom du lieu';
+
+  @override
+  String get createFieldCategory => 'Catégorie';
+
+  @override
+  String get createFieldPosition => 'Position';
+
+  @override
+  String get createFieldTags => 'Tags';
+
+  @override
+  String get createFieldDescription => 'Description';
+
+  @override
+  String get createDescPlaceholder => 'Qu\'est-ce qui rend ce lieu spécial ?';
+
+  @override
+  String get createTagsPlaceholder => 'ex. rooftop';
+
+  @override
+  String get createTagsHint =>
+      'Entrée, espace ou virgule pour ajouter · 10 max';
+
+  @override
+  String createRemoveTag(String tag) {
+    return 'Retirer le tag $tag';
+  }
+
+  @override
+  String get createTagDuplicate => 'Ce tag est déjà ajouté.';
+
+  @override
+  String get createTagsMax => '10 tags maximum.';
+
+  @override
+  String get createUseGps => 'Ma position (GPS)';
+
+  @override
+  String get createLocating => 'Localisation…';
+
+  @override
+  String get createOr => 'ou';
+
+  @override
+  String get createSearchAddress => 'Rechercher une adresse';
+
+  @override
+  String get createSearching => 'Recherche…';
+
+  @override
+  String get createNoAddress => 'Aucune adresse trouvée';
+
+  @override
+  String get createAddressError => 'Recherche d\'adresse indisponible';
+
+  @override
+  String get createGpsSource => 'GPS';
+
+  @override
+  String get createGpsApprox => 'GPS indisponible : position approximative';
+
+  @override
+  String get createAddressSource => 'Adresse';
+
+  @override
+  String get createChange => 'Modifier';
+
+  @override
+  String get createMapHint => 'Touchez la carte pour ajuster l\'épingle';
+
+  @override
+  String get createDupTitle => 'Ce spot existe peut-être déjà';
+
+  @override
+  String get createDupHint =>
+      'Un spot existe à moins de 50 m. Publiez plutôt votre post dessus.';
+
+  @override
+  String get createDupUse => 'Utiliser ce spot';
+
+  @override
+  String createDupDistance(int d) {
+    return 'à $d m de la position choisie';
+  }
+
+  @override
+  String get createDupIgnore => 'Non, c\'est un autre lieu';
+
+  @override
+  String get createErrorTitleMin => 'Le nom doit faire au moins 3 caractères.';
+
+  @override
+  String get createErrorTitleMax =>
+      'Le nom ne doit pas dépasser 80 caractères.';
+
+  @override
+  String get createErrorCategory => 'Choisissez une catégorie.';
+
+  @override
+  String get createErrorLocation => 'Indiquez la position (GPS ou adresse).';
+
+  @override
+  String get createErrorDescMax =>
+      'La description ne doit pas dépasser 2000 caractères.';
+
+  @override
+  String get createErrorDuplicate => 'Vérifiez le doublon possible ci-dessus.';
+
+  @override
+  String createMissing(String list) {
+    return 'À compléter : $list';
+  }
+
+  @override
+  String get createReqTitle => 'nom';
+
+  @override
+  String get createReqCategory => 'catégorie';
+
+  @override
+  String get createReqLocation => 'position';
+
+  @override
+  String get createReqDescription => 'description';
+
+  @override
+  String get createReqDuplicate => 'doublon à vérifier';
+
+  @override
+  String get createSpotReady => 'Spot prêt';
+
+  @override
+  String get createCaption => 'Légende';
+
+  @override
+  String get createCaptionPlaceholder => 'Écrivez une légende… #tags bienvenus';
+
+  @override
+  String get createCaptionMax =>
+      'La légende ne doit pas dépasser 2200 caractères.';
+
+  @override
+  String get createCaptionHint => '#hashtags et @mentions sont reconnus';
+
+  @override
+  String get createNewSpotLabel => 'Nouveau spot';
+
+  @override
+  String createMediaSummary(int p, int v) {
+    return '$p photo(s) · $v vidéo(s)';
+  }
+
+  @override
+  String get createReady => 'Tout est prêt !';
+
+  @override
+  String get createPublishOffline => 'Publier hors ligne';
+
+  @override
+  String get createPublishing => 'Publication…';
+
+  @override
+  String createPublished(String s) {
+    return 'Post publié sur $s !';
+  }
+
+  @override
+  String get createPublishedOffline =>
+      'Publié hors ligne : en attente de synchro';
+
+  @override
+  String get createSeeSpot => 'Voir le spot';
+
+  @override
+  String createPublishFailed(String reason) {
+    return 'Publication refusée : $reason';
+  }
+
+  @override
+  String get createDiscardTitle => 'Abandonner ce post ?';
+
+  @override
+  String get createDiscardBody =>
+      'Si vous quittez maintenant, vos modifications seront perdues.';
+
+  @override
+  String get createDiscard => 'Abandonner';
+
+  @override
+  String get createKeep => 'Continuer';
 }
